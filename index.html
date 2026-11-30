@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>국내 1박 2일 골프상품 카탈로그 (내부 참고용)</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">G</div>
+        <div class="brand-text">
+          <h1 class="brand-title">국내 1박 2일 골프상품 카탈로그</h1>
+          <div class="brand-sub">투어링스 · 자이언트골프 국내 6개 권역 통합 비교 (내부 참고용)</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div class="snapshot-wrap">
+          <label class="snapshot-label" for="snapshotSelect">수집일</label>
+          <select id="snapshotSelect" class="snapshot-select" aria-label="수집 스냅샷 날짜 선택"></select>
+        </div>
+        <a id="csvDownloadBtn" class="csv-btn" href="./data/products.csv" download="domestic_golf_1n2d_products.csv">CSV 다운로드</a>
+      </div>
+    </div>
+  </header>
+
+  <nav class="region-nav" aria-label="권역 카테고리">
+    <div id="regionTabs" class="container region-tabs"></div>
+  </nav>
+
+  <main class="container main-content">
+    <section class="stats-bar" aria-label="수집 요약 통계">
+      <div class="stat-card">
+        <div class="stat-label">표시 상품 수</div>
+        <div id="statCount" class="stat-value accent">-</div>
+        <div id="statD053" class="stat-sub">-</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">사이트별 비중</div>
+        <div id="statSplit" class="stat-value">-</div>
+        <div id="statSplitSub" class="stat-sub">투어링스 vs 자이언트골프</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">평균 최저가 (1인 비회원가)</div>
+        <div id="statAvg" class="stat-value">-</div>
+        <div id="statPricedCount" class="stat-sub">-</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">최저가 ~ 최고가</div>
+        <div id="statMinMax" class="stat-value">-</div>
+        <div class="stat-sub">가격 표기 상품 기준</div>
+      </div>
+    </section>
+
+    <section class="filter-panel" aria-label="검색 및 상세 필터">
+      <div class="filter-row">
+        <div class="filter-group search-group">
+          <label class="filter-label" for="searchInput">실시간 검색</label>
+          <input id="searchInput" class="search-input" type="search" placeholder="상품명, 골프장명, 숙소명, 세부지역 검색..." autocomplete="off" />
+        </div>
+        <div class="filter-group">
+          <label class="filter-label" for="sourceFilter">출처 사이트</label>
+          <select id="sourceFilter" class="filter-select">
+            <option value="all">전체</option>
+            <option value="tourlinks">투어링스</option>
+            <option value="giantgolf">자이언트골프</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label class="filter-label" for="priceFilter">가격대 (비회원가)</label>
+          <select id="priceFilter" class="filter-select">
+            <option value="all">전체</option>
+            <option value="under30">30만원 미만</option>
+            <option value="30to45">30~45만원</option>
+            <option value="45to60">45~60만원</option>
+            <option value="over60">60만원 이상</option>
+            <option value="inquiry">요금문의 (가격 미표기)</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label class="filter-label" for="d053Filter">D-053 스크리닝</label>
+          <select id="d053Filter" class="filter-select">
+            <option value="all">전체</option>
+            <option value="PASS">D-053 통과</option>
+            <option value="REVIEW_HOLD">정보 보류</option>
+            <option value="EXCLUDED">조건 미달</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label class="filter-label" for="conditionFilter">캐디 / 인원 조건</label>
+          <select id="conditionFilter" class="filter-select">
+            <option value="all">전체</option>
+            <option value="4p_caddie">4인 1팀 · 양일 캐디</option>
+            <option value="2p_only">2인 단독</option>
+            <option value="no_caddie">노캐디/셀프</option>
+            <option value="partial_caddie">일부 노캐디 (선택)</option>
+            <option value="multi_course">2색 골프</option>
+          </select>
+        </div>
+        <button id="resetBtn" class="reset-btn" type="button">초기화</button>
+      </div>
+    </section>
+
+    <div class="sort-bar">
+      <div id="resultSummary" class="result-summary">데이터를 불러오는 중입니다...</div>
+      <div id="sortButtons" class="sort-buttons" role="group" aria-label="정렬 기준">
+        <button class="sort-btn active" type="button" data-sort="price_asc">낮은 가격순</button>
+        <button class="sort-btn" type="button" data-sort="price_desc">높은 가격순</button>
+        <button class="sort-btn" type="button" data-sort="title_asc">상품명순</button>
+        <button class="sort-btn" type="button" data-sort="course_asc">골프장명순</button>
+      </div>
+    </div>
+
+    <section id="cardGrid" class="card-grid" aria-live="polite"></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <span>출처: tourlinks.co.kr · giantgolf.co.kr</span>
+        <span> · </span>
+        <span id="footerDate">수집일: -</span>
+      </div>
+      <div class="footer-notice">내부 참고용 자료 (외부 배포 금지)</div>
+    </div>
+  </footer>
+
+  <script>
+    const REGIONS = ['전체', '경기', '강원', '충청', '경상', '전라', '제주'];
+
+    const D053_LABELS = {
+      PASS: 'D-053 통과',
+      REVIEW_HOLD: '정보 보류',
+      EXCLUDED: '조건 미달'
+    };
+
+    const FLAG_LABELS = {
+      UNDER_300K: '30만원 미만',
+      INQUIRY_ONLY: '요금 별도문의',
+      MULTI_COURSE: '2색/상이구장',
+      NON_36_HOLES: '36홀 아님',
+      TWO_PLAYER_ONLY: '2인 단독',
+      GROUP_ONLY: '단체/다팀 전용',
+      NO_CADDIE: '노캐디/셀프',
+      OPTIONAL_NO_CADDIE: '일부 셀프선택',
+      HOTEL_UNCLEAR: '숙소명 미기재/상이',
+      ROOM_UNCLEAR: '객실배정 불명확',
+      EXTRA_COST_AMOUNT_MISSING: '현장비용 금액 미표기'
+    };
+
+    const state = {
+      snapshots: [],
+      activeSnapshot: null,
+      products: [],
+      region: '전체',
+      source: 'all',
+      price: 'all',
+      d053: 'all',
+      condition: 'all',
+      search: '',
+      sort: 'price_asc'
+    };
+
+    const els = {
+      snapshotSelect: document.getElementById('snapshotSelect'),
+      csvDownloadBtn: document.getElementById('csvDownloadBtn'),
+      regionTabs: document.getElementById('regionTabs'),
+      statCount: document.getElementById('statCount'),
+      statD053: document.getElementById('statD053'),
+      statSplit: document.getElementById('statSplit'),
+      statSplitSub: document.getElementById('statSplitSub'),
+      statAvg: document.getElementById('statAvg'),
+      statPricedCount: document.getElementById('statPricedCount'),
+      statMinMax: document.getElementById('statMinMax'),
+      searchInput: document.getElementById('searchInput'),
+      sourceFilter: document.getElementById('sourceFilter'),
+      priceFilter: document.getElementById('priceFilter'),
+      d053Filter: document.getElementById('d053Filter'),
+      conditionFilter: document.getElementById('conditionFilter'),
+      resetBtn: document.getElementById('resetBtn'),
+      resultSummary: document.getElementById('resultSummary'),
+      sortButtons: document.getElementById('sortButtons'),
+      cardGrid: document.getElementById('cardGrid'),
+      footerDate: document.getElementById('footerDate')
+    };
+
+    function formatWon(n) {
+      if (typeof n !== 'number' || Number.isNaN(n)) return '-';
+      return n.toLocaleString('ko-KR') + '원';
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function matchesNonRegionFilters(item) {
+      if (state.source !== 'all' && item.source_site !== state.source) return false;
+
+      if (state.price !== 'all') {
+        const p = item.price_min;
+        if (state.price === 'inquiry') {
+          if (p !== null) return false;
+        } else if (p === null) {
+          return false;
+        } else if (state.price === 'under30' && !(p < 300000)) return false;
+        else if (state.price === '30to45' && !(p >= 300000 && p < 450000)) return false;
+        else if (state.price === '45to60' && !(p >= 450000 && p < 600000)) return false;
+        else if (state.price === 'over60' && !(p >= 600000)) return false;
+      }
+
+      if (state.d053 !== 'all' && item.d053_status !== state.d053) return false;
+
+      if (state.condition !== 'all') {
+        const is2p = item.team_size === '2인 단독' || (item.badges || []).includes('2인단독');
+        const isNoCad = item.caddie_condition === '노캐디/셀프';
+        const isPartialCad = item.caddie_condition === '일부 노캐디';
+        const isMulti = item.same_course_both_days === false || (item.golf_courses || []).length > 1;
+        if (state.condition === '4p_caddie') {
+          if (is2p || item.caddie_condition !== '양일 캐디 동반') return false;
+        } else if (state.condition === '2p_only' && !is2p) return false;
+        else if (state.condition === 'no_caddie' && !isNoCad) return false;
+        else if (state.condition === 'partial_caddie' && !isPartialCad) return false;
+        else if (state.condition === 'multi_course' && !isMulti) return false;
+      }
+
+      if (state.search.trim() !== '') {
+        const q = state.search.trim().toLowerCase();
+        const hay = [
+          item.title,
+          item.region,
+          item.sub_region || '',
+          item.hotel || '',
+          item.room_assignment || '',
+          ...(item.golf_courses || [])
+        ].join(' ').toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+
+      return true;
+    }
+
+    function getFilteredProducts() {
+      const list = state.products.filter((item) => {
+        if (state.region !== '전체' && item.region !== state.region) return false;
+        return matchesNonRegionFilters(item);
+      });
+
+      const sorted = [...list];
+      if (state.sort === 'price_asc') {
+        sorted.sort((a, b) => {
+          const an = a.price_min === null ? Number.MAX_SAFE_INTEGER : a.price_min;
+          const bn = b.price_min === null ? Number.MAX_SAFE_INTEGER : b.price_min;
+          if (an !== bn) return an - bn;
+          return a.title.localeCompare(b.title, 'ko');
+        });
+      } else if (state.sort === 'price_desc') {
+        sorted.sort((a, b) => {
+          const an = a.price_min === null ? -1 : a.price_min;
+          const bn = b.price_min === null ? -1 : b.price_min;
+          if (an !== bn) return bn - an;
+          return a.title.localeCompare(b.title, 'ko');
+        });
+      } else if (state.sort === 'title_asc') {
+        sorted.sort((a, b) => a.title.localeCompare(b.title, 'ko'));
+      } else if (state.sort === 'course_asc') {
+        sorted.sort((a, b) => {
+          const ac = (a.golf_courses && a.golf_courses[0]) || a.title;
+          const bc = (b.golf_courses && b.golf_courses[0]) || b.title;
+          return ac.localeCompare(bc, 'ko');
+        });
+      }
+      return sorted;
+    }
+
+    function renderRegionTabs() {
+      const counts = {};
+      REGIONS.forEach((r) => (counts[r] = 0));
+      state.products.forEach((item) => {
+        if (!matchesNonRegionFilters(item)) return;
+        counts['전체'] += 1;
+        if (counts[item.region] !== undefined) counts[item.region] += 1;
+      });
+
+      els.regionTabs.innerHTML = REGIONS.map((r) => {
+        const active = state.region === r ? ' active' : '';
+        return `<button type="button" class="region-tab${active}" data-region="${r}">
+          <span>${r}</span>
+          <span class="tab-count">${counts[r]}</span>
+        </button>`;
+      }).join('');
+    }
+
+    function renderStats(list) {
+      const total = list.length;
+      const tlCount = list.filter((x) => x.source_site === 'tourlinks').length;
+      const ggCount = list.filter((x) => x.source_site === 'giantgolf').length;
+      const passCount = list.filter((x) => x.d053_status === 'PASS').length;
+      const holdCount = list.filter((x) => x.d053_status === 'REVIEW_HOLD').length;
+      const exclCount = list.filter((x) => x.d053_status === 'EXCLUDED').length;
+
+      const priced = list.map((x) => x.price_min).filter((v) => typeof v === 'number');
+      els.statCount.textContent = `${total}개`;
+      els.statD053.textContent = `통과 ${passCount} · 보류 ${holdCount} · 미달 ${exclCount}`;
+      els.statSplit.textContent = `투어링스 ${tlCount} · 자이언트 ${ggCount}`;
+      els.statSplitSub.textContent = total
+        ? `투어링스 ${Math.round((tlCount / total) * 100)}% / 자이언트 ${Math.round((ggCount / total) * 100)}%`
+        : '조건에 맞는 상품 없음';
+
+      if (priced.length > 0) {
+        const avg = Math.round(priced.reduce((a, b) => a + b, 0) / priced.length);
+        const minP = Math.min(...priced);
+        const maxP = Math.max(...priced);
+        els.statAvg.textContent = formatWon(avg);
+        els.statPricedCount.textContent = `가격 표기 ${priced.length}개 / 문의 ${total - priced.length}개`;
+        els.statMinMax.textContent = `${formatWon(minP)} ~ ${formatWon(maxP)}`;
+      } else {
+        els.statAvg.textContent = '-';
+        els.statPricedCount.textContent = `가격 표기 0개 / 문의 ${total}개`;
+        els.statMinMax.textContent = '-';
+      }
+
+      els.resultSummary.innerHTML = `전체 ${state.products.length}개 중 <strong>${total}개</strong> 상품 표시`;
+    }
+
+    function renderCards(list) {
+      if (list.length === 0) {
+        els.cardGrid.innerHTML = `<div class="state-box" style="grid-column: 1 / -1;">조건에 맞는 국내 1박 2일 상품이 없습니다. 필터를 변경하거나 초기화해 보세요.</div>`;
+        return;
+      }
+
+      els.cardGrid.innerHTML = list.map((item) => {
+        const coursesText = (item.golf_courses && item.golf_courses.length)
+          ? item.golf_courses.join(' + ')
+          : '골프장 정보 확인';
+        const hotelSummary = item.hotel
+          ? (item.room_assignment ? `${item.hotel} · ${item.room_assignment}` : item.hotel)
+          : (item.room_assignment ? `숙소명 미기재 · ${item.room_assignment}` : '숙소/객실 정보 미기재');
+        const hotelMutedClass = item.hotel ? '' : ' muted';
+
+        const statusLabel = D053_LABELS[item.d053_status] || item.d053_status;
+        const flagKor = (item.d053_flags || []).map((f) => FLAG_LABELS[f] || f);
+        const flagTitle = flagKor.length ? flagKor.join(', ') : 'D-053 기준 충족';
+
+        const chips = [];
+        chips.push(`<span class="chip chip-green">${escapeHtml(item.duration || '1박 2일')}</span>`);
+        if (item.rounds) chips.push(`<span class="chip">${escapeHtml(item.rounds.replace(' (18홀×2)', ''))}</span>`);
+        if (item.team_size) {
+          const c = item.team_size.includes('2인 단독') ? 'chip chip-warn' : 'chip';
+          chips.push(`<span class="${c}">${escapeHtml(item.team_size)}</span>`);
+        }
+        if (item.caddie_condition) {
+          const c = item.caddie_condition.includes('노캐디') ? 'chip chip-alert' : 'chip';
+          chips.push(`<span class="${c}">${escapeHtml(item.caddie_condition)}</span>`);
+        }
+        if (item.same_course_both_days === false) {
+          chips.push(`<span class="chip chip-warn">2색골프</span>`);
+        }
+        if ((item.badges || []).includes('항공X')) {
+          chips.push(`<span class="chip">항공X</span>`);
+        }
+
+        const priceHtml = item.price_min !== null
+          ? `<div class="price-value">${formatWon(item.price_min)}~</div>`
+          : `<div class="price-value inquiry">${escapeHtml(item.price_raw || '요금문의')}</div>`;
+
+        const regionBadge = item.sub_region
+          ? `${item.region}(${item.sub_region}) · ${item.source_name}`
+          : `${item.region} · ${item.source_name}`;
+
+        return `
+          <a class="product-card" href="${escapeHtml(item.detail_url)}" target="_blank" rel="noopener noreferrer">
+            <div class="card-thumb-wrap">
+              <img class="card-thumb" src="${escapeHtml(item.thumbnail_url)}" alt="${escapeHtml(item.title)}" loading="lazy" referrerpolicy="no-referrer" />
+              <span class="badge-region-source source-${escapeHtml(item.source_site)}">${escapeHtml(regionBadge)}</span>
+              <span class="badge-d053 status-${escapeHtml(item.d053_status)}" title="${escapeHtml(flagTitle)}">${escapeHtml(statusLabel)}</span>
+            </div>
+            <div class="card-body">
+              <h2 class="card-title">${escapeHtml(item.title)}</h2>
+              <div class="card-chips">${chips.join('')}</div>
+              <div class="card-meta-list">
+                <div class="meta-line">
+                  <span class="meta-key">구장</span>
+                  <span class="meta-val" title="${escapeHtml(coursesText)}">${escapeHtml(coursesText)}</span>
+                </div>
+                <div class="meta-line">
+                  <span class="meta-key">숙소</span>
+                  <span class="meta-val${hotelMutedClass}" title="${escapeHtml(hotelSummary)}">${escapeHtml(hotelSummary)}</span>
+                </div>
+              </div>
+              ${flagKor.length ? `<div class="card-flags">${escapeHtml(flagKor.slice(0, 3).join(' · '))}${flagKor.length > 3 ? ` 외 ${flagKor.length - 3}` : ''}</div>` : ''}
+              <div class="card-price-row">
+                <span class="price-label">비회원 1인 최저가</span>
+                ${priceHtml}
+              </div>
+            </div>
+          </a>`;
+      }).join('');
+    }
+
+    function renderAll() {
+      renderRegionTabs();
+      const filtered = getFilteredProducts();
+      renderStats(filtered);
+      renderCards(filtered);
+    }
+
+    async function loadSnapshot(snap) {
+      state.activeSnapshot = snap;
+      els.footerDate.textContent = `수집일: ${snap.date}`;
+      els.csvDownloadBtn.href = snap.csv;
+      els.csvDownloadBtn.setAttribute('download', `domestic_golf_1n2d_${snap.date}.csv`);
+      els.cardGrid.innerHTML = `<div class="state-box" style="grid-column: 1 / -1;">${escapeHtml(snap.date)} 스냅샷 데이터를 불러오는 중...</div>`;
+
+      const res = await fetch(snap.json, { cache: 'no-store' });
+      if (!res.ok) throw new Error(`스냅샷 JSON 로드 실패 (${res.status})`);
+      state.products = await res.json();
+      renderAll();
+    }
+
+    async function init() {
+      try {
+        const res = await fetch('./data/snapshots.json', { cache: 'no-store' });
+        if (!res.ok) throw new Error(`snapshots.json 로드 실패 (${res.status})`);
+        state.snapshots = await res.json();
+        if (!state.snapshots.length) throw new Error('등록된 수집 스냅샷이 없습니다.');
+
+        els.snapshotSelect.innerHTML = state.snapshots.map((s, idx) =>
+          `<option value="${idx}">${escapeHtml(s.date)} (${s.count}개)</option>`
+        ).join('');
+
+        await loadSnapshot(state.snapshots[0]);
+      } catch (err) {
+        els.cardGrid.innerHTML = `<div class="state-box" style="grid-column: 1 / -1;">데이터 로드 오류: ${escapeHtml(err.message)}</div>`;
+      }
+    }
+
+    // Event bindings
+    els.snapshotSelect.addEventListener('change', (e) => {
+      const snap = state.snapshots[Number(e.target.value)];
+      if (snap) loadSnapshot(snap);
+    });
+
+    els.regionTabs.addEventListener('click', (e) => {
+      const btn = e.target.closest('.region-tab');
+      if (!btn) return;
+      state.region = btn.dataset.region;
+      renderAll();
+    });
+
+    els.searchInput.addEventListener('input', (e) => {
+      state.search = e.target.value;
+      renderAll();
+    });
+
+    els.sourceFilter.addEventListener('change', (e) => {
+      state.source = e.target.value;
+      renderAll();
+    });
+
+    els.priceFilter.addEventListener('change', (e) => {
+      state.price = e.target.value;
+      renderAll();
+    });
+
+    els.d053Filter.addEventListener('change', (e) => {
+      state.d053 = e.target.value;
+      renderAll();
+    });
+
+    els.conditionFilter.addEventListener('change', (e) => {
+      state.condition = e.target.value;
+      renderAll();
+    });
+
+    els.resetBtn.addEventListener('click', () => {
+      state.region = '전체';
+      state.source = 'all';
+      state.price = 'all';
+      state.d053 = 'all';
+      state.condition = 'all';
+      state.search = '';
+      els.searchInput.value = '';
+      els.sourceFilter.value = 'all';
+      els.priceFilter.value = 'all';
+      els.d053Filter.value = 'all';
+      els.conditionFilter.value = 'all';
+      renderAll();
+    });
+
+    els.sortButtons.addEventListener('click', (e) => {
+      const btn = e.target.closest('.sort-btn');
+      if (!btn) return;
+      state.sort = btn.dataset.sort;
+      els.sortButtons.querySelectorAll('.sort-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderAll();
+    });
+
+    init();
+  </script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+data/products.partial.json
+*.log
+.DS_Store
+Thumbs.db
+__pycache__/
