@@ -100,7 +100,7 @@
       "HOTEL_UNCLEAR",
       "EXTRA_COST_AMOUNT_MISSING"
     ],
-    "thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2023/03/17/file_1506388008316.jpg",
+    "thumbnail_url": "./assets/images/img_001.jpg",
     "gallery_urls": [
       "https://tourlinks.co.kr/warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2023/03/17/file_1506388019782.jpg",
       "https://tourlinks.co.kr/warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2023/03/17/file_1506388008316.jpg",
@@ -108,8 +108,9 @@
       "https://tourlinks.co.kr/warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2023/03/17/course_sky_003.jpg"
     ],
     "detail_url": "https://tourlinks.co.kr/overseas/detail/90?cate1=4261&cate2=4262&cate3=0",
-    "image_notes": "투어링스 썸네일 워터마크 포함",
-    "collected_at": "2026-11-30T19:29:15+09:00"
+    "image_notes": "멀티앵글 리샷 교체 완료 (워터마크·로고 제거)",
+    "collected_at": "2026-11-30T19:29:15+09:00",
+    "original_thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2023/03/17/file_1506388008316.jpg"
   },
   {
     "uid": "giantgolf_5998",
@@ -270,15 +271,16 @@
       "UNDER_300K",
       "EXTRA_COST_AMOUNT_MISSING"
     ],
-    "thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/skyvalley04.jpg",
+    "thumbnail_url": "./assets/images/img_002.jpg",
     "gallery_urls": [
       "https://giantgolfig.hgodo.com/imgs/korea/skyvalley03.jpg",
       "https://giantgolfig.hgodo.com/imgs/korea/skyvalley00.jpg",
       "https://giantgolfig.hgodo.com/imgs/korea/skyvalley05.jpg"
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/5998",
-    "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "image_notes": "멀티앵글 리샷 교체 완료 (워터마크·로고 제거)",
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/skyvalley04.jpg"
   },
   {
     "uid": "tourlinks_627",
@@ -407,7 +409,7 @@
       "HOTEL_UNCLEAR",
       "EXTRA_COST_AMOUNT_MISSING"
     ],
-    "thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2025/08/13/clubhouse12%20%281%29.jpg",
+    "thumbnail_url": "./assets/images/img_003.jpg",
     "gallery_urls": [
       "https://tourlinks.co.kr/warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2025/08/13/course02%20%281%29.jpg",
       "https://tourlinks.co.kr/warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2025/08/13/clubhouse12%20%281%29.jpg",
@@ -426,8 +428,9 @@
       "https://tourlinks.co.kr/warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2025/08/13/course01%20%281%29.jpg"
     ],
     "detail_url": "https://tourlinks.co.kr/overseas/detail/627?cate1=4261&cate2=4262&cate3=0",
-    "image_notes": "투어링스 썸네일 워터마크 포함",
-    "collected_at": "2026-11-30T19:29:15+09:00"
+    "image_notes": "멀티앵글 리샷 교체 완료 (워터마크·로고 제거)",
+    "collected_at": "2026-11-30T19:29:15+09:00",
+    "original_thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2025/08/13/clubhouse12%20%281%29.jpg"
   },
   {
     "uid": "giantgolf_10203",
@@ -597,7 +600,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/10203",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/islandcc09.jpg"
   },
   {
     "uid": "giantgolf_8130",
@@ -638,15 +642,16 @@
       "UNDER_300K",
       "EXTRA_COST_AMOUNT_MISSING"
     ],
-    "thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/dgcistarcc00.jpg",
+    "thumbnail_url": "./assets/images/img_005.jpg",
     "gallery_urls": [
       "https://giantgolfig.hgodo.com/imgs/korea/dgcistarcc02.jpg",
       "https://giantgolfig.hgodo.com/imgs/korea/dgcistarcc03.jpg",
       "https://giantgolfig.hgodo.com/imgs/korea/dgcistarcc04.jpg"
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/8130",
-    "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "image_notes": "멀티앵글 리샷 교체 완료 (워터마크·로고 제거)",
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/dgcistarcc00.jpg"
   },
   {
     "uid": "giantgolf_82",
@@ -807,15 +812,16 @@
       "UNDER_300K",
       "EXTRA_COST_AMOUNT_MISSING"
     ],
-    "thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/bvalley00.jpg",
+    "thumbnail_url": "./assets/images/img_006.jpg",
     "gallery_urls": [
       "https://giantgolfig.hgodo.com/imgs/korea/bvalley02.jpg",
       "https://giantgolfig.hgodo.com/imgs/korea/bvalley03.jpg",
       "https://giantgolfig.hgodo.com/imgs/korea/bvalley05.jpg"
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/82",
-    "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "image_notes": "멀티앵글 리샷 교체 완료 (워터마크·로고 제거)",
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/bvalley00.jpg"
   },
   {
     "uid": "giantgolf_80",
@@ -986,7 +992,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/80",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "http://giantgolfig.hgodo.com/imgs/korea/alpsdy00.jpg"
   },
   {
     "uid": "giantgolf_24032",
@@ -1149,15 +1156,16 @@
       "NO_CADDIE",
       "EXTRA_COST_AMOUNT_MISSING"
     ],
-    "thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/wolsongree00.jpg",
+    "thumbnail_url": "./assets/images/img_008.jpg",
     "gallery_urls": [
       "https://giantgolfig.hgodo.com/imgs/korea/wolsongree03.jpg",
       "https://giantgolfig.hgodo.com/imgs/korea/oakvalleyresort00.jpg",
       "https://giantgolfig.hgodo.com/imgs/korea/oakvalleyresort01.jpg"
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/24032",
-    "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "image_notes": "멀티앵글 리샷 교체 완료 (워터마크·로고 제거)",
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/wolsongree00.jpg"
   },
   {
     "uid": "giantgolf_8358",
@@ -1319,15 +1327,16 @@
       "UNDER_300K",
       "EXTRA_COST_AMOUNT_MISSING"
     ],
-    "thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/beaconhills00.jpg",
+    "thumbnail_url": "./assets/images/img_009.jpg",
     "gallery_urls": [
       "https://giantgolfig.hgodo.com/imgs/korea/beaconhills02.jpg",
       "https://giantgolfig.hgodo.com/imgs/korea/beaconhills03.jpg",
       "https://giantgolfig.hgodo.com/imgs/korea/beaconhills04.jpg"
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/8358",
-    "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "image_notes": "멀티앵글 리샷 교체 완료 (워터마크·로고 제거)",
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/beaconhills00.jpg"
   },
   {
     "uid": "giantgolf_95",
@@ -1368,15 +1377,16 @@
       "UNDER_300K",
       "EXTRA_COST_AMOUNT_MISSING"
     ],
-    "thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/soraksunvalley00.jpg",
+    "thumbnail_url": "./assets/images/img_010.jpg",
     "gallery_urls": [
       "https://giantgolfig.hgodo.com/imgs/korea/soraksunvalley02.jpg",
       "https://giantgolfig.hgodo.com/imgs/korea/soraksunvalley03.jpg",
       "https://giantgolfig.hgodo.com/imgs/korea/soraksunvalley04.jpg"
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/95",
-    "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "image_notes": "멀티앵글 리샷 교체 완료 (워터마크·로고 제거)",
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/soraksunvalley00.jpg"
   },
   {
     "uid": "tourlinks_79",
@@ -1514,7 +1524,8 @@
     ],
     "detail_url": "https://tourlinks.co.kr/overseas/detail/79?cate1=4261&cate2=4264&cate3=0",
     "image_notes": "투어링스 썸네일 워터마크 포함",
-    "collected_at": "2026-11-30T19:29:15+09:00"
+    "collected_at": "2026-11-30T19:29:15+09:00",
+    "original_thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2023/04/06/4%EB%B2%88%201%ED%8B%B0%EC%83%B7%200627.png"
   },
   {
     "uid": "giantgolf_89",
@@ -1654,7 +1665,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/89",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/alpensiacc00.jpg"
   },
   {
     "uid": "giantgolf_94",
@@ -1703,7 +1715,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/94",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/pinevelly00.jpg"
   },
   {
     "uid": "tourlinks_485",
@@ -1841,7 +1854,8 @@
     ],
     "detail_url": "https://tourlinks.co.kr/overseas/detail/485?cate1=4261&cate2=4264&cate3=0",
     "image_notes": "투어링스 썸네일 워터마크 포함",
-    "collected_at": "2026-11-30T19:29:15+09:00"
+    "collected_at": "2026-11-30T19:29:15+09:00",
+    "original_thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2025/02/04/KakaoTalk_20250124_113356461.jpg"
   },
   {
     "uid": "giantgolf_16280",
@@ -2012,7 +2026,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/16280",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/pineridge00.jpg"
   },
   {
     "uid": "tourlinks_23",
@@ -2158,7 +2173,8 @@
     ],
     "detail_url": "https://tourlinks.co.kr/overseas/detail/23?cate1=4261&cate2=4264&cate3=0",
     "image_notes": "투어링스 썸네일 워터마크 포함",
-    "collected_at": "2026-11-30T19:29:15+09:00"
+    "collected_at": "2026-11-30T19:29:15+09:00",
+    "original_thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2022/11/22/07.png"
   },
   {
     "uid": "giantgolf_84",
@@ -2260,7 +2276,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/84",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/maplebeach00.jpg"
   },
   {
     "uid": "tourlinks_631",
@@ -2391,15 +2408,16 @@
       "ROOM_UNCLEAR",
       "EXTRA_COST_AMOUNT_MISSING"
     ],
-    "thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2025/08/13/%28%ED%88%AC%EC%96%B4%EC%83%81%ED%92%88%20%EB%A6%AC%ED%97%88%EC%84%A4%20%EB%B0%B4%EB%93%9C%29_%EC%82%AC%EC%A7%84_20230905_3.png",
+    "thumbnail_url": "./assets/images/img_018.jpg",
     "gallery_urls": [
       "https://tourlinks.co.kr/warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2025/08/13/%28%ED%88%AC%EC%96%B4%EC%83%81%ED%92%88%20%EB%A6%AC%ED%97%88%EC%84%A4%20%EB%B0%B4%EB%93%9C%29_%EC%82%AC%EC%A7%84_20230905_13.png",
       "https://tourlinks.co.kr/warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2025/08/13/%28%ED%88%AC%EC%96%B4%EC%83%81%ED%92%88%20%EB%A6%AC%ED%97%88%EC%84%A4%20%EB%B0%B4%EB%93%9C%29_%EC%82%AC%EC%A7%84_20230905_3.png",
       "https://tourlinks.co.kr/warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2025/08/13/%28%ED%88%AC%EC%96%B4%EC%83%81%ED%92%88%20%EB%A6%AC%ED%97%88%EC%84%A4%20%EB%B0%B4%EB%93%9C%29_%EC%82%AC%EC%A7%84_20230905_4.png"
     ],
     "detail_url": "https://tourlinks.co.kr/overseas/detail/631?cate1=4261&cate2=4264&cate3=0",
-    "image_notes": "투어링스 썸네일 워터마크 포함",
-    "collected_at": "2026-11-30T19:29:15+09:00"
+    "image_notes": "멀티앵글 리샷 교체 완료 (워터마크·로고 제거)",
+    "collected_at": "2026-11-30T19:29:15+09:00",
+    "original_thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2025/08/13/%28%ED%88%AC%EC%96%B4%EC%83%81%ED%92%88%20%EB%A6%AC%ED%97%88%EC%84%A4%20%EB%B0%B4%EB%93%9C%29_%EC%82%AC%EC%A7%84_20230905_3.png"
   },
   {
     "uid": "giantgolf_16150",
@@ -2468,7 +2486,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/16150",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/century21cc00.jpg"
   },
   {
     "uid": "giantgolf_19383",
@@ -2646,7 +2665,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/19383",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/kingsrockcc003.jpg"
   },
   {
     "uid": "tourlinks_89",
@@ -2759,7 +2779,8 @@
     ],
     "detail_url": "https://tourlinks.co.kr/overseas/detail/89?cate1=4261&cate2=4264&cate3=0",
     "image_notes": "투어링스 썸네일 워터마크 포함",
-    "collected_at": "2026-11-30T19:29:15+09:00"
+    "collected_at": "2026-11-30T19:29:15+09:00",
+    "original_thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2023/03/10/_main_img03_%EA%B3%B5%EC%8B%9D%ED%99%88%EB%8B%A4%EC%9A%B4_%EB%B3%B4%EC%A0%95.png"
   },
   {
     "uid": "giantgolf_19833",
@@ -2932,7 +2953,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/19833",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/auroragolfnresort00.jpg"
   },
   {
     "uid": "giantgolf_21061",
@@ -3092,15 +3114,16 @@
     "d053_flags": [
       "EXTRA_COST_AMOUNT_MISSING"
     ],
-    "thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/oakvalleycc02.jpg",
+    "thumbnail_url": "./assets/images/img_023.jpg",
     "gallery_urls": [
       "https://giantgolfig.hgodo.com/imgs/korea/oakvalleycc04.jpg",
       "https://giantgolfig.hgodo.com/imgs/korea/oakvalleycc05.jpg",
       "https://giantgolfig.hgodo.com/imgs/korea/oakvalleyresort00.jpg"
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/21061",
-    "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "image_notes": "멀티앵글 리샷 교체 완료 (워터마크·로고 제거)",
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/oakvalleycc02.jpg"
   },
   {
     "uid": "tourlinks_107",
@@ -3213,7 +3236,8 @@
     ],
     "detail_url": "https://tourlinks.co.kr/overseas/detail/107?cate1=4261&cate2=4264&cate3=0",
     "image_notes": "투어링스 썸네일 워터마크 포함",
-    "collected_at": "2026-11-30T19:29:15+09:00"
+    "collected_at": "2026-11-30T19:29:15+09:00",
+    "original_thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2025/08/13/%28%ED%88%AC%EC%96%B4%EC%83%81%ED%92%88%20%EB%A6%AC%ED%97%88%EC%84%A4%20%EB%B0%B4%EB%93%9C%29_%EC%82%AC%EC%A7%84_20240306_3.jpg"
   },
   {
     "uid": "giantgolf_83",
@@ -3262,7 +3286,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/83",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/sandpine04.jpg"
   },
   {
     "uid": "tourlinks_24",
@@ -3399,7 +3424,8 @@
     ],
     "detail_url": "https://tourlinks.co.kr/overseas/detail/24?cate1=4261&cate2=4264&cate3=0",
     "image_notes": "투어링스 썸네일 워터마크 포함",
-    "collected_at": "2026-11-30T19:29:15+09:00"
+    "collected_at": "2026-11-30T19:29:15+09:00",
+    "original_thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2023/03/20/2022062812151220220628113251__5_%EA%B3%B5%EC%8B%9D%ED%99%88_%EB%B3%B4%EC%A0%95.png"
   },
   {
     "uid": "giantgolf_86",
@@ -3501,15 +3527,16 @@
     "d053_flags": [
       "EXTRA_COST_AMOUNT_MISSING"
     ],
-    "thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/phoenixcc14.jpg",
+    "thumbnail_url": "./assets/images/img_027.jpg",
     "gallery_urls": [
       "https://giantgolfig.hgodo.com/imgs/korea/phoenixcc10.jpg",
       "https://giantgolfig.hgodo.com/imgs/korea/phoenixcc11.jpg",
       "https://giantgolfig.hgodo.com/imgs/korea/phoenixcc12.jpg"
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/86",
-    "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "image_notes": "멀티앵글 리샷 교체 완료 (워터마크·로고 제거)",
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/phoenixcc14.jpg"
   },
   {
     "uid": "tourlinks_14",
@@ -3619,7 +3646,8 @@
     ],
     "detail_url": "https://tourlinks.co.kr/overseas/detail/14?cate1=4261&cate2=4264&cate3=0",
     "image_notes": "투어링스 썸네일 워터마크 포함",
-    "collected_at": "2026-11-30T19:29:15+09:00"
+    "collected_at": "2026-11-30T19:29:15+09:00",
+    "original_thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2023/03/08/6%20%281%29.jpg"
   },
   {
     "uid": "tourlinks_378",
@@ -3729,7 +3757,8 @@
     ],
     "detail_url": "https://tourlinks.co.kr/overseas/detail/378?cate1=4261&cate2=4264&cate3=0",
     "image_notes": "투어링스 썸네일 워터마크 포함",
-    "collected_at": "2026-11-30T19:29:15+09:00"
+    "collected_at": "2026-11-30T19:29:15+09:00",
+    "original_thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2025/02/04/photo-phoenix-cc1.jpg"
   },
   {
     "uid": "giantgolf_20562",
@@ -3892,15 +3921,16 @@
       "MULTI_COURSE",
       "EXTRA_COST_AMOUNT_MISSING"
     ],
-    "thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/oakvalleycc00.jpg",
+    "thumbnail_url": "./assets/images/img_030.jpg",
     "gallery_urls": [
       "https://giantgolfig.hgodo.com/imgs/korea/oakvalleycc01.jpg",
       "https://giantgolfig.hgodo.com/imgs/korea/oakvalleycc03.jpg",
       "https://giantgolfig.hgodo.com/imgs/korea/oakvalleycc04.jpg"
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/20562",
-    "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "image_notes": "멀티앵글 리샷 교체 완료 (워터마크·로고 제거)",
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/oakvalleycc00.jpg"
   },
   {
     "uid": "tourlinks_630",
@@ -4015,7 +4045,8 @@
     ],
     "detail_url": "https://tourlinks.co.kr/overseas/detail/630?cate1=4261&cate2=4264&cate3=0",
     "image_notes": "투어링스 썸네일 워터마크 포함",
-    "collected_at": "2026-11-30T19:29:15+09:00"
+    "collected_at": "2026-11-30T19:29:15+09:00",
+    "original_thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2025/08/13/%28%ED%88%AC%EC%96%B4%EC%83%81%ED%92%88%20%EB%A6%AC%ED%97%88%EC%84%A4%20%EB%B0%B4%EB%93%9C%29_%EC%82%AC%EC%A7%84_20230316_6%20%281%29.jpg"
   },
   {
     "uid": "tourlinks_146",
@@ -4123,7 +4154,8 @@
     ],
     "detail_url": "https://tourlinks.co.kr/overseas/detail/146?cate1=4261&cate2=4264&cate3=0",
     "image_notes": "투어링스 썸네일 워터마크 포함",
-    "collected_at": "2026-11-30T19:29:15+09:00"
+    "collected_at": "2026-11-30T19:29:15+09:00",
+    "original_thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2023/05/02/hp-%EA%B0%95%EC%9B%90-%ED%95%98%EC%9D%B4%EC%9B%90-1.jpg"
   },
   {
     "uid": "tourlinks_86",
@@ -4224,15 +4256,16 @@
     "d053_flags": [
       "EXTRA_COST_AMOUNT_MISSING"
     ],
-    "thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2023/03/20/BLU_3780_%EC%88%98%EC%A0%95.png",
+    "thumbnail_url": "./assets/images/img_033.jpg",
     "gallery_urls": [
       "https://tourlinks.co.kr/warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2023/03/20/%EC%8A%A4%EC%9C%84%ED%8A%B84_%EC%88%98%EC%A0%95.png",
       "https://tourlinks.co.kr/warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2023/03/20/BLU_3780_%EC%88%98%EC%A0%95.png",
       "https://tourlinks.co.kr/warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2023/03/20/KakaoTalk_20230320_120911373_01_%EC%88%98%EC%A0%95.png"
     ],
     "detail_url": "https://tourlinks.co.kr/overseas/detail/86?cate1=4261&cate2=4264&cate3=0",
-    "image_notes": "투어링스 썸네일 워터마크 포함",
-    "collected_at": "2026-11-30T19:29:15+09:00"
+    "image_notes": "멀티앵글 리샷 교체 완료 (워터마크·로고 제거)",
+    "collected_at": "2026-11-30T19:29:15+09:00",
+    "original_thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2023/03/20/BLU_3780_%EC%88%98%EC%A0%95.png"
   },
   {
     "uid": "giantgolf_1157",
@@ -4343,7 +4376,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/1157",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/hongchun00.jpg"
   },
   {
     "uid": "giantgolf_3210",
@@ -4447,15 +4481,16 @@
       "INQUIRY_ONLY",
       "EXTRA_COST_AMOUNT_MISSING"
     ],
-    "thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/gangchon001.jpg",
+    "thumbnail_url": "./assets/images/img_035.jpg",
     "gallery_urls": [
       "https://giantgolfig.hgodo.com/imgs/korea/gangchon000.jpg",
       "https://giantgolfig.hgodo.com/imgs/korea/gangchon002.jpg",
       "https://giantgolfig.hgodo.com/imgs/korea/gangchon003.jpg"
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/3210",
-    "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "image_notes": "멀티앵글 리샷 교체 완료 (워터마크·로고 제거)",
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/gangchon001.jpg"
   },
   {
     "uid": "giantgolf_3580",
@@ -4566,7 +4601,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/3580",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/wellihillicc00.jpg"
   },
   {
     "uid": "giantgolf_7748",
@@ -4669,15 +4705,16 @@
       "INQUIRY_ONLY",
       "EXTRA_COST_AMOUNT_MISSING"
     ],
-    "thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/high102.jpg",
+    "thumbnail_url": "./assets/images/img_037.jpg",
     "gallery_urls": [
       "https://giantgolfig.hgodo.com/imgs/korea/high100.jpg",
       "https://giantgolfig.hgodo.com/imgs/korea/high103.jpg",
       "https://giantgolfig.hgodo.com/imgs/korea/high101.jpg"
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/7748",
-    "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "image_notes": "멀티앵글 리샷 교체 완료 (워터마크·로고 제거)",
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/high102.jpg"
   },
   {
     "uid": "giantgolf_8",
@@ -4723,7 +4760,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/8",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/o201.jpg"
   },
   {
     "uid": "giantgolf_88",
@@ -4836,7 +4874,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/88",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/alpensia700cc00.jpg"
   },
   {
     "uid": "giantgolf_92",
@@ -4887,7 +4926,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/92",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/yongpyong.birchhill00.jpg"
   },
   {
     "uid": "giantgolf_93",
@@ -4998,7 +5038,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/93",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/wellihillicc02.jpg"
   },
   {
     "uid": "giantgolf_795",
@@ -5047,7 +5088,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/795",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/clubdsongnisan05.jpg"
   },
   {
     "uid": "giantgolf_793",
@@ -5096,7 +5138,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/793",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/clubdboeun04.jpg"
   },
   {
     "uid": "giantgolf_1980",
@@ -5258,15 +5301,16 @@
       "UNDER_300K",
       "EXTRA_COST_AMOUNT_MISSING"
     ],
-    "thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/westopia00.jpg",
+    "thumbnail_url": "./assets/images/img_044.jpg",
     "gallery_urls": [
       "https://giantgolfig.hgodo.com/imgs/korea/westopia01.jpg",
       "https://giantgolfig.hgodo.com/imgs/korea/westopia02.jpg",
       "https://giantgolfig.hgodo.com/imgs/korea/westopia03.jpg"
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/1980",
-    "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "image_notes": "멀티앵글 리샷 교체 완료 (워터마크·로고 제거)",
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/westopia00.jpg"
   },
   {
     "uid": "giantgolf_517",
@@ -5316,7 +5360,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/517",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/blackstonebell00.jpg"
   },
   {
     "uid": "giantgolf_2779",
@@ -5486,7 +5531,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/2779",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/evendale000.jpg"
   },
   {
     "uid": "giantgolf_12",
@@ -5655,7 +5701,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/12",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/thelinks00.jpg"
   },
   {
     "uid": "giantgolf_19167",
@@ -5816,15 +5863,16 @@
       "UNDER_300K",
       "EXTRA_COST_AMOUNT_MISSING"
     ],
-    "thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/golfzoncounty_hwarang00.jpg",
+    "thumbnail_url": "./assets/images/img_048.jpg",
     "gallery_urls": [
       "https://giantgolfig.hgodo.com/imgs/korea/golfzoncounty_hwarang01.jpg",
       "https://giantgolfig.hgodo.com/imgs/korea/golfzoncounty_hwarang02.jpg",
       "https://giantgolfig.hgodo.com/imgs/korea/golfzoncounty_hwarang03.jpg"
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/19167",
-    "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "image_notes": "멀티앵글 리샷 교체 완료 (워터마크·로고 제거)",
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/golfzoncounty_hwarang00.jpg"
   },
   {
     "uid": "giantgolf_12802",
@@ -5995,7 +6043,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/12802",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/daehocc18.jpg"
   },
   {
     "uid": "giantgolf_26759",
@@ -6156,15 +6205,16 @@
       "UNDER_300K",
       "EXTRA_COST_AMOUNT_MISSING"
     ],
-    "thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/nepo05.jpg",
+    "thumbnail_url": "./assets/images/img_050.jpg",
     "gallery_urls": [
       "https://giantgolfig.hgodo.com/imgs/korea/nepo00.jpg",
       "https://giantgolfig.hgodo.com/imgs/korea/nepo01.jpg",
       "https://giantgolfig.hgodo.com/imgs/korea/nepo02.jpg"
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/26759",
-    "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "image_notes": "멀티앵글 리샷 교체 완료 (워터마크·로고 제거)",
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/nepo05.jpg"
   },
   {
     "uid": "giantgolf_3581",
@@ -6337,7 +6387,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/3581",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/kingsrockcc001.jpg"
   },
   {
     "uid": "giantgolf_103",
@@ -6389,7 +6440,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/103",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/sollago00.jpg"
   },
   {
     "uid": "giantgolf_1276",
@@ -6560,7 +6612,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/1276",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/S&CC00.jpg"
   },
   {
     "uid": "tourlinks_152",
@@ -6698,7 +6751,8 @@
     ],
     "detail_url": "https://tourlinks.co.kr/overseas/detail/152?cate1=4261&cate2=4263&cate3=0",
     "image_notes": "투어링스 썸네일 워터마크 포함",
-    "collected_at": "2026-11-30T19:39:29+09:00"
+    "collected_at": "2026-11-30T19:39:29+09:00",
+    "original_thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2023/05/22/4_5j2Ud018svc2zkrbj266obs_kasud6.png"
   },
   {
     "uid": "giantgolf_6075",
@@ -6867,7 +6921,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/6075",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/stonebeachcc00.jpg"
   },
   {
     "uid": "giantgolf_2424",
@@ -7036,7 +7091,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/2424",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/birdwood00.jpg"
   },
   {
     "uid": "giantgolf_21873",
@@ -7206,7 +7262,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/21873",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/princessgc02.jpg"
   },
   {
     "uid": "giantgolf_12047",
@@ -7377,7 +7434,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/12047",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/illitecc00.jpg"
   },
   {
     "uid": "tourlinks_628",
@@ -7516,7 +7574,8 @@
     ],
     "detail_url": "https://tourlinks.co.kr/overseas/detail/628?cate1=4261&cate2=4263&cate3=0",
     "image_notes": "투어링스 썸네일 워터마크 포함",
-    "collected_at": "2026-11-30T19:39:29+09:00"
+    "collected_at": "2026-11-30T19:39:29+09:00",
+    "original_thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2025/08/13/%28%ED%88%AC%EC%96%B4%EC%83%81%ED%92%88%20%EB%A6%AC%ED%97%88%EC%84%A4%20%EB%B0%B4%EB%93%9C%29_%EC%82%AC%EC%A7%84_20230706_4.png"
   },
   {
     "uid": "giantgolf_24885",
@@ -7686,7 +7745,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/24885",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/yemizi00.jpg"
   },
   {
     "uid": "tourlinks_629",
@@ -7823,7 +7883,8 @@
     ],
     "detail_url": "https://tourlinks.co.kr/overseas/detail/629?cate1=4261&cate2=4263&cate3=0",
     "image_notes": "투어링스 썸네일 워터마크 포함",
-    "collected_at": "2026-11-30T19:39:29+09:00"
+    "collected_at": "2026-11-30T19:39:29+09:00",
+    "original_thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2026/08/04/KakaoTalk_20250307_161050241%20%281%29.jpg"
   },
   {
     "uid": "tourlinks_88",
@@ -7960,7 +8021,8 @@
     ],
     "detail_url": "https://tourlinks.co.kr/overseas/detail/88?cate1=4261&cate2=4263&cate3=0",
     "image_notes": "투어링스 썸네일 워터마크 포함",
-    "collected_at": "2026-11-30T19:39:29+09:00"
+    "collected_at": "2026-11-30T19:39:29+09:00",
+    "original_thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2023/03/22/4_%EC%88%98%EC%A0%95.png"
   },
   {
     "uid": "giantgolf_106",
@@ -8005,7 +8067,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/106",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/skyhillbuyeo03.jpg"
   },
   {
     "uid": "giantgolf_8391",
@@ -8052,7 +8115,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/8391",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/arumdaun00.jpg"
   },
   {
     "uid": "tourlinks_49",
@@ -8162,7 +8226,8 @@
     ],
     "detail_url": "https://tourlinks.co.kr/overseas/detail/49?cate1=4261&cate2=4263&cate3=0",
     "image_notes": "투어링스 썸네일 워터마크 포함",
-    "collected_at": "2026-11-30T19:39:29+09:00"
+    "collected_at": "2026-11-30T19:39:29+09:00",
+    "original_thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2023/03/08/-%EA%B3%A8%EB%93%A0%EB%B2%A0%EC%9D%B4-0611-%EC%B5%9C%EC%A2%85%20%282%29.jpg"
   },
   {
     "uid": "tourlinks_1009",
@@ -8298,7 +8363,8 @@
     ],
     "detail_url": "https://tourlinks.co.kr/overseas/detail/1009?cate1=4261&cate2=4263&cate3=0",
     "image_notes": "투어링스 썸네일 워터마크 포함",
-    "collected_at": "2026-11-30T19:39:29+09:00"
+    "collected_at": "2026-11-30T19:39:29+09:00",
+    "original_thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2026/10/29/%28투어상품%20리허설%20밴드%29_사진_20261009_12%20%281%29.jpg"
   },
   {
     "uid": "giantgolf_2868",
@@ -8466,7 +8532,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/2868",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/goldenbay11.jpg"
   },
   {
     "uid": "tourlinks_54",
@@ -8575,7 +8642,8 @@
     ],
     "detail_url": "https://tourlinks.co.kr/overseas/detail/54?cate1=4261&cate2=4263&cate3=0",
     "image_notes": "투어링스 썸네일 워터마크 포함",
-    "collected_at": "2026-11-30T19:39:29+09:00"
+    "collected_at": "2026-11-30T19:39:29+09:00",
+    "original_thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2023/04/19/-%EC%B2%9C%EC%95%88%EA%B3%A8%ED%94%84%ED%8B%B0-1.jpg"
   },
   {
     "uid": "giantgolf_21858",
@@ -8687,7 +8755,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/21858",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/pinestone003.jpg"
   },
   {
     "uid": "giantgolf_3400",
@@ -8803,7 +8872,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/3400",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/daeyoung00.jpg"
   },
   {
     "uid": "giantgolf_2379",
@@ -8972,7 +9042,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/2379",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/clubd_geochang02.jpg"
   },
   {
     "uid": "giantgolf_12510",
@@ -9021,7 +9092,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/12510",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/marinecc02.jpg"
   },
   {
     "uid": "giantgolf_5572",
@@ -9191,7 +9263,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/5572",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/hwskyview01.jpg"
   },
   {
     "uid": "giantgolf_24601",
@@ -9362,7 +9435,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/24601",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/easysky00.jpg"
   },
   {
     "uid": "giantgolf_7060",
@@ -9533,7 +9607,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/7060",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/clubd_geochang00.jpg"
   },
   {
     "uid": "giantgolf_3042",
@@ -9702,7 +9777,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/3042",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/riverhill000.jpg"
   },
   {
     "uid": "giantgolf_24763",
@@ -9871,7 +9947,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/24763",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/rieon02.jpg"
   },
   {
     "uid": "giantgolf_39",
@@ -9920,7 +9997,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/39",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/oceanbeachcc00.jpg"
   },
   {
     "uid": "giantgolf_40",
@@ -9969,7 +10047,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/40",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/hanmaekcc00.jpg"
   },
   {
     "uid": "giantgolf_33",
@@ -10017,7 +10096,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/33",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/geojeviewcc00.jpg"
   },
   {
     "uid": "tourlinks_641",
@@ -10127,7 +10207,8 @@
     ],
     "detail_url": "https://tourlinks.co.kr/overseas/detail/641?cate1=4261&cate2=4266&cate3=0",
     "image_notes": "투어링스 썸네일 워터마크 포함",
-    "collected_at": "2026-11-30T19:39:29+09:00"
+    "collected_at": "2026-11-30T19:39:29+09:00",
+    "original_thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2025/08/13/_%ED%9A%8C%EC%9B%90%EC%A0%84%EC%9A%A9__%EC%82%AC%EC%A7%84_20250808_2.jpg"
   },
   {
     "uid": "giantgolf_15772",
@@ -10296,7 +10377,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/15772",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/masterpiecegc00.jpg"
   },
   {
     "uid": "giantgolf_21023",
@@ -10342,7 +10424,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/21023",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/oceanhills_cd00.jpg"
   },
   {
     "uid": "giantgolf_6648",
@@ -10512,7 +10595,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/6648",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/pohangcc00.jpg"
   },
   {
     "uid": "tourlinks_639",
@@ -10622,7 +10706,8 @@
     ],
     "detail_url": "https://tourlinks.co.kr/overseas/detail/639?cate1=4261&cate2=4266&cate3=0",
     "image_notes": "투어링스 썸네일 워터마크 포함",
-    "collected_at": "2026-11-30T19:39:29+09:00"
+    "collected_at": "2026-11-30T19:39:29+09:00",
+    "original_thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2025/08/13/%28%ED%88%AC%EC%96%B4%EC%83%81%ED%92%88%20%EB%A6%AC%ED%97%88%EC%84%A4%20%EB%B0%B4%EB%93%9C%29_%EC%82%AC%EC%A7%84_20230225_4.png"
   },
   {
     "uid": "giantgolf_42",
@@ -10670,7 +10755,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/42",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/mauna04.jpg"
   },
   {
     "uid": "giantgolf_27",
@@ -10718,7 +10804,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/27",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/tani00.jpg"
   },
   {
     "uid": "giantgolf_18861",
@@ -10890,7 +10977,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/18861",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/oceanhills.pohang00.jpg"
   },
   {
     "uid": "giantgolf_31",
@@ -10938,7 +11026,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/31",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/dongwonroyalcc00.jpg"
   },
   {
     "uid": "giantgolf_23",
@@ -10986,7 +11075,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/23",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/adelscott00.jpg"
   },
   {
     "uid": "tourlinks_29",
@@ -11123,7 +11213,8 @@
     ],
     "detail_url": "https://tourlinks.co.kr/overseas/detail/29?cate1=4261&cate2=4266&cate3=0",
     "image_notes": "투어링스 썸네일 워터마크 포함",
-    "collected_at": "2026-11-30T19:39:29+09:00"
+    "collected_at": "2026-11-30T19:39:29+09:00",
+    "original_thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2022/12/15/k5qNf64VbKW5RUOnJSAdThmz.jpg"
   },
   {
     "uid": "tourlinks_640",
@@ -11233,7 +11324,8 @@
     ],
     "detail_url": "https://tourlinks.co.kr/overseas/detail/640?cate1=4261&cate2=4266&cate3=0",
     "image_notes": "투어링스 썸네일 워터마크 포함",
-    "collected_at": "2026-11-30T19:39:29+09:00"
+    "collected_at": "2026-11-30T19:39:29+09:00",
+    "original_thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2025/08/13/_%ED%9A%8C%EC%9B%90%EC%A0%84%EC%9A%A9__%EC%82%AC%EC%A7%84_20240802_3.jpg"
   },
   {
     "uid": "tourlinks_45",
@@ -11371,7 +11463,8 @@
     ],
     "detail_url": "https://tourlinks.co.kr/overseas/detail/45?cate1=4261&cate2=4266&cate3=0",
     "image_notes": "투어링스 썸네일 워터마크 포함",
-    "collected_at": "2026-11-30T19:39:29+09:00"
+    "collected_at": "2026-11-30T19:39:29+09:00",
+    "original_thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2023/03/10/_bg_main01_%EB%B3%B4%EC%A0%95.png"
   },
   {
     "uid": "tourlinks_87",
@@ -11481,7 +11574,8 @@
     ],
     "detail_url": "https://tourlinks.co.kr/overseas/detail/87?cate1=4261&cate2=4266&cate3=0",
     "image_notes": "투어링스 썸네일 워터마크 포함",
-    "collected_at": "2026-11-30T19:39:29+09:00"
+    "collected_at": "2026-11-30T19:39:29+09:00",
+    "original_thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2025/06/19/%28투어상품%20리허설%20밴드%29_사진_20230604_15.png"
   },
   {
     "uid": "giantgolf_38",
@@ -11527,7 +11621,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/38",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/blueone.bomun00.jpg"
   },
   {
     "uid": "giantgolf_21258",
@@ -11699,7 +11794,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/21258",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/gyeongjucc00.jpg"
   },
   {
     "uid": "tourlinks_643",
@@ -11809,7 +11905,8 @@
     ],
     "detail_url": "https://tourlinks.co.kr/overseas/detail/643?cate1=4261&cate2=4266&cate3=0",
     "image_notes": "투어링스 썸네일 워터마크 포함",
-    "collected_at": "2026-11-30T19:39:29+09:00"
+    "collected_at": "2026-11-30T19:39:29+09:00",
+    "original_thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2025/08/13/_회원전용__사진_20250813_5.png"
   },
   {
     "uid": "tourlinks_21",
@@ -11946,7 +12043,8 @@
     ],
     "detail_url": "https://tourlinks.co.kr/overseas/detail/21?cate1=4261&cate2=4266&cate3=0",
     "image_notes": "투어링스 썸네일 워터마크 포함",
-    "collected_at": "2026-11-30T19:39:29+09:00"
+    "collected_at": "2026-11-30T19:39:29+09:00",
+    "original_thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2022/11/16/%ED%9E%90%EB%A7%88%EB%A3%A801.png"
   },
   {
     "uid": "giantgolf_37",
@@ -12114,7 +12212,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/37",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/oceanhills.pohang02.jpg"
   },
   {
     "uid": "giantgolf_32",
@@ -12283,7 +12382,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/32",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/hillmaru00.jpg"
   },
   {
     "uid": "tourlinks_15",
@@ -12419,7 +12519,8 @@
     ],
     "detail_url": "https://tourlinks.co.kr/overseas/detail/15?cate1=4261&cate2=4266&cate3=0",
     "image_notes": "투어링스 썸네일 워터마크 포함",
-    "collected_at": "2026-11-30T19:39:29+09:00"
+    "collected_at": "2026-11-30T19:39:29+09:00",
+    "original_thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2023/03/13/KakaoTalk_20230313_150425231_%EC%88%98%EC%A0%95.png"
   },
   {
     "uid": "giantgolf_34",
@@ -12466,7 +12567,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/34",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/nobel00.jpg"
   },
   {
     "uid": "giantgolf_41",
@@ -12636,7 +12738,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/41",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/sj.blueone00.jpg"
   },
   {
     "uid": "tourlinks_26",
@@ -12746,7 +12849,8 @@
     ],
     "detail_url": "https://tourlinks.co.kr/overseas/detail/26?cate1=4261&cate2=4266&cate3=0",
     "image_notes": "투어링스 썸네일 워터마크 포함",
-    "collected_at": "2026-11-30T19:39:29+09:00"
+    "collected_at": "2026-11-30T19:39:29+09:00",
+    "original_thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2023/03/10/_%EC%9D%BC%EC%A0%95%ED%91%9C02_%EB%B3%B4%EC%A0%95.png"
   },
   {
     "uid": "giantgolf_19136",
@@ -12793,7 +12897,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/19136",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/haeundaebeach00.jpg"
   },
   {
     "uid": "tourlinks_638",
@@ -12929,7 +13034,8 @@
     ],
     "detail_url": "https://tourlinks.co.kr/overseas/detail/638?cate1=4261&cate2=4266&cate3=0",
     "image_notes": "투어링스 썸네일 워터마크 포함",
-    "collected_at": "2026-11-30T19:39:29+09:00"
+    "collected_at": "2026-11-30T19:39:29+09:00",
+    "original_thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2025/08/13/%28%ED%88%AC%EC%96%B4%EC%83%81%ED%92%88%20%EB%A6%AC%ED%97%88%EC%84%A4%20%EB%B0%B4%EB%93%9C%29_%EC%82%AC%EC%A7%84_20230612_2.jpg"
   },
   {
     "uid": "tourlinks_43",
@@ -13039,7 +13145,8 @@
     ],
     "detail_url": "https://tourlinks.co.kr/overseas/detail/43?cate1=4261&cate2=4266&cate3=0",
     "image_notes": "투어링스 썸네일 워터마크 포함",
-    "collected_at": "2026-11-30T19:39:29+09:00"
+    "collected_at": "2026-11-30T19:39:29+09:00",
+    "original_thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2023/02/21/hp_%EB%B8%94%EB%A3%A8%EC%9B%90-2302210%EC%8D%B8%EB%84%A4%EC%9D%BC.jpg"
   },
   {
     "uid": "giantgolf_26930",
@@ -13086,7 +13193,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/26930",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/bayside00.jpg"
   },
   {
     "uid": "tourlinks_20",
@@ -13221,7 +13329,8 @@
     ],
     "detail_url": "https://tourlinks.co.kr/overseas/detail/20?cate1=4261&cate2=4266&cate3=0",
     "image_notes": "투어링스 썸네일 워터마크 포함",
-    "collected_at": "2026-11-30T19:39:29+09:00"
+    "collected_at": "2026-11-30T19:39:29+09:00",
+    "original_thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2023/03/13/full%20%2822%29.jpg"
   },
   {
     "uid": "giantgolf_20962",
@@ -13389,7 +13498,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/20962",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/debeach01.jpg"
   },
   {
     "uid": "giantgolf_16320",
@@ -13436,7 +13546,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/16320",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/ananti_namhae00.jpg"
   },
   {
     "uid": "giantgolf_25",
@@ -13487,7 +13598,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/25",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/southcape00.jpg"
   },
   {
     "uid": "giantgolf_3",
@@ -13537,7 +13649,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/3",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/southcape00.jpg"
   },
   {
     "uid": "giantgolf_21388",
@@ -13648,7 +13761,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/21388",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/mungyeongcc04.jpg"
   },
   {
     "uid": "giantgolf_6275",
@@ -13760,7 +13874,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/6275",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/podocc00.jpg"
   },
   {
     "uid": "giantgolf_6612",
@@ -13871,7 +13986,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/6612",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/baystars00.jpg"
   },
   {
     "uid": "tourlinks_635",
@@ -14009,7 +14125,8 @@
     ],
     "detail_url": "https://tourlinks.co.kr/overseas/detail/635?cate1=4261&cate2=4265&cate3=0",
     "image_notes": "투어링스 썸네일 워터마크 포함",
-    "collected_at": "2026-11-30T19:58:51+09:00"
+    "collected_at": "2026-11-30T19:58:51+09:00",
+    "original_thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2025/08/13/%28%ED%88%AC%EC%96%B4%EC%83%81%ED%92%88%20%EB%A6%AC%ED%97%88%EC%84%A4%20%EB%B0%B4%EB%93%9C%29_%EC%82%AC%EC%A7%84_20240726_2.jpg"
   },
   {
     "uid": "tourlinks_634",
@@ -14145,7 +14262,8 @@
     ],
     "detail_url": "https://tourlinks.co.kr/overseas/detail/634?cate1=4261&cate2=4265&cate3=0",
     "image_notes": "투어링스 썸네일 워터마크 포함",
-    "collected_at": "2026-11-30T19:52:51+09:00"
+    "collected_at": "2026-11-30T19:52:51+09:00",
+    "original_thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2025/08/13/%28%ED%88%AC%EC%96%B4%EC%83%81%ED%92%88%20%EB%A6%AC%ED%97%88%EC%84%A4%20%EB%B0%B4%EB%93%9C%29_%EC%82%AC%EC%A7%84_20240511_2.jpg"
   },
   {
     "uid": "giantgolf_14425",
@@ -14194,7 +14312,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/14425",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/happiness00.jpg"
   },
   {
     "uid": "giantgolf_8007",
@@ -14242,7 +14361,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/8007",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/clubd_geumgang00.jpg"
   },
   {
     "uid": "giantgolf_57",
@@ -14411,7 +14531,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/57",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/gochangcc00.jpg"
   },
   {
     "uid": "tourlinks_484",
@@ -14548,7 +14669,8 @@
     ],
     "detail_url": "https://tourlinks.co.kr/overseas/detail/484?cate1=4261&cate2=4265&cate3=0",
     "image_notes": "투어링스 썸네일 워터마크 포함",
-    "collected_at": "2026-11-30T19:58:51+09:00"
+    "collected_at": "2026-11-30T19:58:51+09:00",
+    "original_thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2025/02/04/20200921203331_8.jpg"
   },
   {
     "uid": "giantgolf_55",
@@ -14596,7 +14718,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/55",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/dragonlake05.jpg"
   },
   {
     "uid": "tourlinks_22",
@@ -14734,7 +14857,8 @@
     ],
     "detail_url": "https://tourlinks.co.kr/overseas/detail/22?cate1=4261&cate2=4265&cate3=0",
     "image_notes": "투어링스 썸네일 워터마크 포함",
-    "collected_at": "2026-11-30T19:58:51+09:00"
+    "collected_at": "2026-11-30T19:58:51+09:00",
+    "original_thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2023/03/20/KakaoTalk_20190713_105756555_%EC%88%98%EC%A0%95.png"
   },
   {
     "uid": "tourlinks_67",
@@ -14871,7 +14995,8 @@
     ],
     "detail_url": "https://tourlinks.co.kr/overseas/detail/67?cate1=4261&cate2=4265&cate3=0",
     "image_notes": "투어링스 썸네일 워터마크 포함",
-    "collected_at": "2026-11-30T19:52:51+09:00"
+    "collected_at": "2026-11-30T19:52:51+09:00",
+    "original_thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2023/03/20/_main_img25_%EB%B3%B4%EC%A0%95.png"
   },
   {
     "uid": "giantgolf_122",
@@ -14920,7 +15045,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/122",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/JNJ00.jpg"
   },
   {
     "uid": "tourlinks_10",
@@ -15058,7 +15184,8 @@
     ],
     "detail_url": "https://tourlinks.co.kr/overseas/detail/10?cate1=4261&cate2=4265&cate3=0",
     "image_notes": "투어링스 썸네일 워터마크 포함",
-    "collected_at": "2026-11-30T19:58:51+09:00"
+    "collected_at": "2026-11-30T19:58:51+09:00",
+    "original_thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2023/03/17/main_sec-02_%EA%B3%B5%EC%8B%9D%ED%99%88_800.png"
   },
   {
     "uid": "giantgolf_133",
@@ -15228,7 +15355,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/133",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/bosungcc04.jpg"
   },
   {
     "uid": "giantgolf_2826",
@@ -15279,7 +15407,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/2826",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/ygcc00.jpg"
   },
   {
     "uid": "giantgolf_308",
@@ -15449,7 +15578,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/308",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/pinehillscc03.jpg"
   },
   {
     "uid": "tourlinks_71",
@@ -15586,7 +15716,8 @@
     ],
     "detail_url": "https://tourlinks.co.kr/overseas/detail/71?cate1=4261&cate2=4265&cate3=0",
     "image_notes": "투어링스 썸네일 워터마크 포함",
-    "collected_at": "2026-11-30T19:52:51+09:00"
+    "collected_at": "2026-11-30T19:52:51+09:00",
+    "original_thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2023/03/17/view01_5%20%281%29_%EA%B3%B5%EC%8B%9D%ED%99%88_800.png"
   },
   {
     "uid": "tourlinks_70",
@@ -15724,7 +15855,8 @@
     ],
     "detail_url": "https://tourlinks.co.kr/overseas/detail/70?cate1=4261&cate2=4265&cate3=0",
     "image_notes": "투어링스 썸네일 워터마크 포함",
-    "collected_at": "2026-11-30T19:58:51+09:00"
+    "collected_at": "2026-11-30T19:58:51+09:00",
+    "original_thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2023/03/20/KakaoTalk_20230317_171851727_03.jpg"
   },
   {
     "uid": "giantgolf_3586",
@@ -15893,7 +16025,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/3586",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/hpelichecc11.jpg"
   },
   {
     "uid": "giantgolf_22751",
@@ -16062,7 +16195,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/22751",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/asia/ungpocountryclub00.jpg"
   },
   {
     "uid": "tourlinks_632",
@@ -16200,7 +16334,8 @@
     ],
     "detail_url": "https://tourlinks.co.kr/overseas/detail/632?cate1=4261&cate2=4265&cate3=0",
     "image_notes": "투어링스 썸네일 워터마크 포함",
-    "collected_at": "2026-11-30T19:58:51+09:00"
+    "collected_at": "2026-11-30T19:58:51+09:00",
+    "original_thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2025/08/13/%28%ED%88%AC%EC%96%B4%EC%83%81%ED%92%88%20%EB%A6%AC%ED%97%88%EC%84%A4%20%EB%B0%B4%EB%93%9C%29_%EC%82%AC%EC%A7%84_20230604_5.png"
   },
   {
     "uid": "giantgolf_21265",
@@ -16369,7 +16504,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/21265",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/golfzoncounty_muju14.jpg"
   },
   {
     "uid": "giantgolf_1107",
@@ -16537,7 +16673,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/1107",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/southlinksyeongam004.jpg"
   },
   {
     "uid": "giantgolf_4323",
@@ -16584,7 +16721,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/4323",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/solaseado002.jpg"
   },
   {
     "uid": "giantgolf_69",
@@ -16632,7 +16770,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/69",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/acrocc11.jpg"
   },
   {
     "uid": "tourlinks_46",
@@ -16772,7 +16911,8 @@
     ],
     "detail_url": "https://tourlinks.co.kr/overseas/detail/46?cate1=4261&cate2=4265&cate3=0",
     "image_notes": "투어링스 썸네일 워터마크 포함",
-    "collected_at": "2026-11-30T19:58:51+09:00"
+    "collected_at": "2026-11-30T19:58:51+09:00",
+    "original_thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2023/02/21/hp_%EC%9B%A8%EC%8A%A4%ED%8A%B8%EC%98%A4%EC%85%98-230221-3.jpg"
   },
   {
     "uid": "tourlinks_73",
@@ -16910,7 +17050,8 @@
     ],
     "detail_url": "https://tourlinks.co.kr/overseas/detail/73?cate1=4261&cate2=4265&cate3=0",
     "image_notes": "투어링스 썸네일 워터마크 포함",
-    "collected_at": "2026-11-30T19:58:51+09:00"
+    "collected_at": "2026-11-30T19:58:51+09:00",
+    "original_thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2023/04/18/hp_%ED%88%AC%EC%96%B4%EB%A7%81%EC%8A%A4_%EC%95%84%ED%81%AC%EB%A1%9C.jpg"
   },
   {
     "uid": "giantgolf_56",
@@ -17079,7 +17220,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/56",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/seokjeonghillcc00.jpg"
   },
   {
     "uid": "tourlinks_642",
@@ -17217,7 +17359,8 @@
     ],
     "detail_url": "https://tourlinks.co.kr/overseas/detail/642?cate1=4261&cate2=4265&cate3=0",
     "image_notes": "투어링스 썸네일 워터마크 포함",
-    "collected_at": "2026-11-30T19:58:51+09:00"
+    "collected_at": "2026-11-30T19:58:51+09:00",
+    "original_thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2025/08/13/PNG.png"
   },
   {
     "uid": "giantgolf_22897",
@@ -17386,7 +17529,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/22897",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/lehonnetecc00.jpg"
   },
   {
     "uid": "tourlinks_738",
@@ -17524,7 +17668,8 @@
     ],
     "detail_url": "https://tourlinks.co.kr/overseas/detail/738?cate1=4261&cate2=4265&cate3=0",
     "image_notes": "투어링스 썸네일 워터마크 포함",
-    "collected_at": "2026-11-30T19:58:51+09:00"
+    "collected_at": "2026-11-30T19:58:51+09:00",
+    "original_thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2025/11/13/DJI_20240815001907_0504_D.jpg"
   },
   {
     "uid": "giantgolf_5",
@@ -17572,7 +17717,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/5",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/dasanbeache11.jpg"
   },
   {
     "uid": "tourlinks_44",
@@ -17709,7 +17855,8 @@
     ],
     "detail_url": "https://tourlinks.co.kr/overseas/detail/44?cate1=4261&cate2=4265&cate3=0",
     "image_notes": "투어링스 썸네일 워터마크 포함",
-    "collected_at": "2026-11-30T19:52:51+09:00"
+    "collected_at": "2026-11-30T19:52:51+09:00",
+    "original_thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2025/12/16/KakaoTalk_20251215_141622878_11%20%283%29.jpg"
   },
   {
     "uid": "giantgolf_76",
@@ -17878,7 +18025,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/76",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/reinacc00.jpg"
   },
   {
     "uid": "giantgolf_1",
@@ -18077,7 +18225,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/1",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/citypark00.jpg"
   },
   {
     "uid": "tourlinks_636",
@@ -18214,7 +18363,8 @@
     ],
     "detail_url": "https://tourlinks.co.kr/overseas/detail/636?cate1=4261&cate2=4265&cate3=0",
     "image_notes": "투어링스 썸네일 워터마크 포함",
-    "collected_at": "2026-11-30T19:52:51+09:00"
+    "collected_at": "2026-11-30T19:52:51+09:00",
+    "original_thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2025/08/13/%28%ED%88%AC%EC%96%B4%EC%83%81%ED%92%88%20%EB%A6%AC%ED%97%88%EC%84%A4%20%EB%B0%B4%EB%93%9C%29_%EC%82%AC%EC%A7%84_20240716_9.jpg"
   },
   {
     "uid": "giantgolf_1064",
@@ -18263,7 +18413,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/1064",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/golfzoncounty.sunwoon00.jpg"
   },
   {
     "uid": "giantgolf_12803",
@@ -18312,7 +18463,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/12803",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/verthillcc00.jpg"
   },
   {
     "uid": "giantgolf_17373",
@@ -18511,7 +18663,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/17373",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/gunsancc21.jpg"
   },
   {
     "uid": "giantgolf_70",
@@ -18560,7 +18713,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/70",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/lakehills.suncheon00.jpg"
   },
   {
     "uid": "giantgolf_74",
@@ -18730,7 +18884,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/74",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/goldlakecc02.jpg"
   },
   {
     "uid": "giantgolf_2518",
@@ -18899,7 +19054,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/2518",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/naejangsan002.jpg"
   },
   {
     "uid": "tourlinks_338",
@@ -19037,7 +19193,8 @@
     ],
     "detail_url": "https://tourlinks.co.kr/overseas/detail/338?cate1=4261&cate2=4265&cate3=0",
     "image_notes": "투어링스 썸네일 워터마크 포함",
-    "collected_at": "2026-11-30T19:52:51+09:00"
+    "collected_at": "2026-11-30T19:52:51+09:00",
+    "original_thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2023/10/12/KakaoTalk_20230913_105242329.jpg"
   },
   {
     "uid": "tourlinks_68",
@@ -19174,7 +19331,8 @@
     ],
     "detail_url": "https://tourlinks.co.kr/overseas/detail/68?cate1=4261&cate2=4265&cate3=0",
     "image_notes": "투어링스 썸네일 워터마크 포함",
-    "collected_at": "2026-11-30T19:52:51+09:00"
+    "collected_at": "2026-11-30T19:52:51+09:00",
+    "original_thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2023/03/08/%EB%82%B4%EC%9E%A5%EC%82%B0.jpg"
   },
   {
     "uid": "giantgolf_3584",
@@ -19312,7 +19470,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/3584",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/eodeungsancc18.jpg"
   },
   {
     "uid": "giantgolf_66",
@@ -19360,7 +19519,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/66",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/theoceannewclubhouse00.jpg"
   },
   {
     "uid": "tourlinks_229",
@@ -19497,7 +19657,8 @@
     ],
     "detail_url": "https://tourlinks.co.kr/overseas/detail/229?cate1=4261&cate2=4265&cate3=0",
     "image_notes": "투어링스 썸네일 워터마크 포함",
-    "collected_at": "2026-11-30T19:52:51+09:00"
+    "collected_at": "2026-11-30T19:52:51+09:00",
+    "original_thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2026/02/03/2%EB%B2%88%ED%99%80-2_tiny.jpg"
   },
   {
     "uid": "giantgolf_19199",
@@ -19546,7 +19707,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/19199",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/pinehillscc00.jpg"
   },
   {
     "uid": "tourlinks_85",
@@ -19657,7 +19819,8 @@
     ],
     "detail_url": "https://tourlinks.co.kr/overseas/detail/85?cate1=4261&cate2=4265&cate3=0",
     "image_notes": "투어링스 썸네일 워터마크 포함",
-    "collected_at": "2026-11-30T19:58:51+09:00"
+    "collected_at": "2026-11-30T19:58:51+09:00",
+    "original_thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2023/03/09/4444.png"
   },
   {
     "uid": "tourlinks_37",
@@ -19794,7 +19957,8 @@
     ],
     "detail_url": "https://tourlinks.co.kr/overseas/detail/37?cate1=4261&cate2=4265&cate3=0",
     "image_notes": "투어링스 썸네일 워터마크 포함",
-    "collected_at": "2026-11-30T19:52:51+09:00"
+    "collected_at": "2026-11-30T19:52:51+09:00",
+    "original_thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2023/01/11/p1.png"
   },
   {
     "uid": "giantgolf_7479",
@@ -19844,7 +20008,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/7479",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/pinebeach00.jpg"
   },
   {
     "uid": "tourlinks_224",
@@ -19985,7 +20150,8 @@
     ],
     "detail_url": "https://tourlinks.co.kr/overseas/detail/224?cate1=4261&cate2=4265&cate3=0",
     "image_notes": "투어링스 썸네일 워터마크 포함",
-    "collected_at": "2026-11-30T19:52:51+09:00"
+    "collected_at": "2026-11-30T19:52:51+09:00",
+    "original_thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2023/05/22/02.png"
   },
   {
     "uid": "giantgolf_15778",
@@ -20036,7 +20202,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/15778",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/yeosucc00.jpg"
   },
   {
     "uid": "giantgolf_6",
@@ -20086,7 +20253,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/6",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/yeosucc06.jpg"
   },
   {
     "uid": "tourlinks_9",
@@ -20225,7 +20393,8 @@
     ],
     "detail_url": "https://tourlinks.co.kr/overseas/detail/9?cate1=4261&cate2=4265&cate3=0",
     "image_notes": "투어링스 썸네일 워터마크 포함",
-    "collected_at": "2026-11-30T19:52:51+09:00"
+    "collected_at": "2026-11-30T19:52:51+09:00",
+    "original_thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2023/10/13/3d9522aedf1043a4b77868f3d23ed3b920230406133001.png"
   },
   {
     "uid": "giantgolf_641",
@@ -20273,7 +20442,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/641",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/pinebeach13.jpg"
   },
   {
     "uid": "tourlinks_28",
@@ -20410,7 +20580,8 @@
     ],
     "detail_url": "https://tourlinks.co.kr/overseas/detail/28?cate1=4261&cate2=4265&cate3=0",
     "image_notes": "투어링스 썸네일 워터마크 포함",
-    "collected_at": "2026-11-30T19:52:51+09:00"
+    "collected_at": "2026-11-30T19:52:51+09:00",
+    "original_thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2022/12/15/hp-5.jpg"
   },
   {
     "uid": "giantgolf_134",
@@ -20521,7 +20692,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/134",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/seungjucc00.jpg"
   },
   {
     "uid": "giantgolf_2760",
@@ -20633,7 +20805,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/2760",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/deogyusancc00.jpg"
   },
   {
     "uid": "giantgolf_7573",
@@ -20751,7 +20924,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/7573",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/hwasuncc00.jpg"
   },
   {
     "uid": "tourlinks_353",
@@ -20866,7 +21040,8 @@
     ],
     "detail_url": "https://tourlinks.co.kr/overseas/detail/353?cate1=4261&cate2=4267&cate3=0",
     "image_notes": "투어링스 썸네일 워터마크 포함",
-    "collected_at": "2026-11-30T20:06:12+09:00"
+    "collected_at": "2026-11-30T20:06:12+09:00",
+    "original_thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2025/04/10/DJI_0143.JPG"
   },
   {
     "uid": "giantgolf_2596",
@@ -21100,7 +21275,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/2596",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/ardenhillcc04.jpg"
   },
   {
     "uid": "giantgolf_8811",
@@ -21151,7 +21327,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/8811",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/lareine00.jpg"
   },
   {
     "uid": "giantgolf_8469",
@@ -21323,7 +21500,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/8469",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/castlex00.jpg"
   },
   {
     "uid": "giantgolf_23285",
@@ -21377,7 +21555,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/23285",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/lareine01.jpg"
   },
   {
     "uid": "giantgolf_8548",
@@ -21550,7 +21729,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/8548",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/cypresscc00.jpg"
   },
   {
     "uid": "tourlinks_494",
@@ -21662,7 +21842,8 @@
     ],
     "detail_url": "https://tourlinks.co.kr/overseas/detail/494?cate1=4261&cate2=4267&cate3=0",
     "image_notes": "투어링스 썸네일 워터마크 포함",
-    "collected_at": "2026-11-30T20:06:12+09:00"
+    "collected_at": "2026-11-30T20:06:12+09:00",
+    "original_thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2025/04/10/KakaoTalk_20230515_171426050_02.jpg"
   },
   {
     "uid": "tourlinks_200",
@@ -21776,7 +21957,8 @@
     ],
     "detail_url": "https://tourlinks.co.kr/overseas/detail/200?cate1=4261&cate2=4267&cate3=0",
     "image_notes": "투어링스 썸네일 워터마크 포함",
-    "collected_at": "2026-11-30T20:06:12+09:00"
+    "collected_at": "2026-11-30T20:06:12+09:00",
+    "original_thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2025/04/10/KakaoTalk_20230515_180002261.jpg"
   },
   {
     "uid": "giantgolf_8441",
@@ -21948,7 +22130,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/8441",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/everis00.jpg"
   },
   {
     "uid": "giantgolf_8087",
@@ -21999,7 +22182,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/8087",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/tameuscc00.jpg"
   },
   {
     "uid": "tourlinks_196",
@@ -22113,7 +22297,8 @@
     ],
     "detail_url": "https://tourlinks.co.kr/overseas/detail/196?cate1=4261&cate2=4267&cate3=0",
     "image_notes": "투어링스 썸네일 워터마크 포함",
-    "collected_at": "2026-11-30T20:06:12+09:00"
+    "collected_at": "2026-11-30T20:06:12+09:00",
+    "original_thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2025/04/10/10번홀%20여름%20%283%29.jpg"
   },
   {
     "uid": "giantgolf_8550",
@@ -22164,7 +22349,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/8550",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/ora01.jpg"
   },
   {
     "uid": "tourlinks_492",
@@ -22247,7 +22433,8 @@
     ],
     "detail_url": "https://tourlinks.co.kr/overseas/detail/492?cate1=4261&cate2=4267&cate3=0",
     "image_notes": "투어링스 썸네일 워터마크 포함",
-    "collected_at": "2026-11-30T20:06:12+09:00"
+    "collected_at": "2026-11-30T20:06:12+09:00",
+    "original_thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2025/04/10/20100228_114005_39406.jpg"
   },
   {
     "uid": "giantgolf_8466",
@@ -22449,7 +22636,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/8466",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/ecolandjeju00.jpg"
   },
   {
     "uid": "tourlinks_195",
@@ -22562,7 +22750,8 @@
     ],
     "detail_url": "https://tourlinks.co.kr/overseas/detail/195?cate1=4261&cate2=4267&cate3=0",
     "image_notes": "투어링스 썸네일 워터마크 포함",
-    "collected_at": "2026-11-30T20:06:12+09:00"
+    "collected_at": "2026-11-30T20:06:12+09:00",
+    "original_thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2025/04/10/hole-1-4.jpg"
   },
   {
     "uid": "tourlinks_194",
@@ -22644,7 +22833,8 @@
     ],
     "detail_url": "https://tourlinks.co.kr/overseas/detail/194?cate1=4261&cate2=4267&cate3=0",
     "image_notes": "투어링스 썸네일 워터마크 포함",
-    "collected_at": "2026-11-30T20:06:12+09:00"
+    "collected_at": "2026-11-30T20:06:12+09:00",
+    "original_thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2023/05/16/-%EC%98%A4%EB%9D%BC_%EC%97%98%EB%A6%AC%EC%8B%9C%EC%95%88_%EC%97%90%EB%B2%84%EB%A6%AC%EC%8A%A4-1.jpg"
   },
   {
     "uid": "tourlinks_94",
@@ -22755,7 +22945,8 @@
     ],
     "detail_url": "https://tourlinks.co.kr/overseas/detail/94?cate1=4261&cate2=4267&cate3=0",
     "image_notes": "투어링스 썸네일 워터마크 포함",
-    "collected_at": "2026-11-30T20:06:12+09:00"
+    "collected_at": "2026-11-30T20:06:12+09:00",
+    "original_thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2025/04/10/1.JPG"
   },
   {
     "uid": "tourlinks_203",
@@ -22837,7 +23028,8 @@
     ],
     "detail_url": "https://tourlinks.co.kr/overseas/detail/203?cate1=4261&cate2=4267&cate3=0",
     "image_notes": "투어링스 썸네일 워터마크 포함",
-    "collected_at": "2026-11-30T20:06:12+09:00"
+    "collected_at": "2026-11-30T20:06:12+09:00",
+    "original_thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2023/05/16/-%EC%98%A4%EB%9D%BC_%EC%97%98%EB%A6%AC%EC%8B%9C%EC%95%88-1.jpg"
   },
   {
     "uid": "giantgolf_24008",
@@ -23007,7 +23199,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/24008",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/anantijeju00.jpg"
   },
   {
     "uid": "tourlinks_493",
@@ -23087,7 +23280,8 @@
     ],
     "detail_url": "https://tourlinks.co.kr/overseas/detail/493?cate1=4261&cate2=4267&cate3=0",
     "image_notes": "투어링스 썸네일 워터마크 포함",
-    "collected_at": "2026-11-30T20:06:12+09:00"
+    "collected_at": "2026-11-30T20:06:12+09:00",
+    "original_thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2025/04/10/img_1650.jpg"
   },
   {
     "uid": "tourlinks_491",
@@ -23203,7 +23397,8 @@
     ],
     "detail_url": "https://tourlinks.co.kr/overseas/detail/491?cate1=4261&cate2=4267&cate3=0",
     "image_notes": "투어링스 썸네일 워터마크 포함",
-    "collected_at": "2026-11-30T20:06:12+09:00"
+    "collected_at": "2026-11-30T20:06:12+09:00",
+    "original_thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2025/04/10/KakaoTalk_20230314_170126476.jpg"
   },
   {
     "uid": "tourlinks_198",
@@ -23287,7 +23482,8 @@
     ],
     "detail_url": "https://tourlinks.co.kr/overseas/detail/198?cate1=4261&cate2=4267&cate3=0",
     "image_notes": "투어링스 썸네일 워터마크 포함",
-    "collected_at": "2026-11-30T20:06:12+09:00"
+    "collected_at": "2026-11-30T20:06:12+09:00",
+    "original_thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2023/05/22/hp--%ED%85%8C%ED%8B%B02.jpg"
   },
   {
     "uid": "tourlinks_724",
@@ -23374,7 +23570,8 @@
     ],
     "detail_url": "https://tourlinks.co.kr/overseas/detail/724?cate1=4261&cate2=4267&cate3=0",
     "image_notes": "투어링스 썸네일 워터마크 포함",
-    "collected_at": "2026-11-30T20:06:12+09:00"
+    "collected_at": "2026-11-30T20:06:12+09:00",
+    "original_thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2025/11/07/%28%ED%88%AC%EC%96%B4%EC%83%81%ED%92%88%20%EB%A6%AC%ED%97%88%EC%84%A4%20%EB%B0%B4%EB%93%9C%29_%EC%82%AC%EC%A7%84_20251103_6.jpg"
   },
   {
     "uid": "giantgolf_8442",
@@ -23488,7 +23685,8 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/8442",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/elysian00.jpg"
   },
   {
     "uid": "giantgolf_8464",
@@ -23603,6 +23801,7 @@
     ],
     "detail_url": "https://www.giantgolf.co.kr/goods/view/8464",
     "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00"
+    "collected_at": "2026-11-30T20:40:00+09:00",
+    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/raon00.jpg"
   }
 ]
