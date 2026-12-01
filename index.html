@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
   <title>국내 1박 2일 골프상품 카탈로그 (내부 참고용)</title>
-  <link rel="stylesheet" href="./style.css?v=20261201-copy" />
+  <link rel="stylesheet" href="./style.css?v=20261201-onsite" />
 </head>
 <body>
   <header class="site-header">
@@ -406,6 +406,11 @@
           ? `${item.region}(${item.sub_region}) · ${item.source_name}`
           : `${item.region} · ${item.source_name}`;
 
+        const onsiteSummaryRaw = item.onsite_fee_summary || '현장 지불 (카트비·캐디피 확인 필요)';
+        const onsiteValText = onsiteSummaryRaw.replace(/^현장\s*지불\s*·\s*/, '');
+        const onsiteSources = (item.onsite_fees || []).map((f) => `${f.course}: 카트 ${(f.cart_fee_18h || 0).toLocaleString('ko-KR')}원 / 캐디 ${(f.caddie_fee_18h || 0).toLocaleString('ko-KR')}원 (${f.source || '확인'})`).join('\n');
+        const onsiteTooltip = onsiteSources ? `현장 지불 정상가 (18홀/팀 기준)\n${onsiteSources}` : onsiteSummaryRaw;
+
         return `
           <article class="product-card" role="button" tabindex="0" data-uid="${escapeHtml(item.uid)}">
             <div class="card-thumb-wrap">
@@ -424,6 +429,10 @@
                 <div class="meta-line">
                   <span class="meta-key">숙소</span>
                   <span class="meta-val${hotelMutedClass}" title="${escapeHtml(hotelSummary)}">${escapeHtml(hotelSummary)}</span>
+                </div>
+                <div class="meta-line">
+                  <span class="meta-key">현장 지불</span>
+                  <span class="meta-val onsite-fee" title="${escapeHtml(onsiteTooltip)}">${escapeHtml(onsiteValText)}</span>
                 </div>
               </div>
               ${item.intro_copy ? `<p class="card-desc">${escapeHtml(item.intro_copy)}</p>` : ''}
@@ -460,12 +469,16 @@
       hero.src = item.thumbnail_url || '';
       hero.alt = item.title || '';
 
+      const onsiteModalText = (item.onsite_fees && item.onsite_fees.length)
+        ? item.onsite_fees.map((f) => `${f.course}: 카트 ${(f.cart_fee_18h || 0).toLocaleString('ko-KR')}원 · 캐디 ${(f.caddie_fee_18h || 0).toLocaleString('ko-KR')}원 (${f.source || '정상가'})`).join(' / ')
+        : (item.onsite_fee_summary || '현장 지불');
+
       const specs = [
         { label: '기간 / 라운드', val: `${item.duration || '1박 2일'} · ${item.rounds || '36홀'}` },
         { label: '인원 / 캐디', val: `${item.team_size || '-'} · ${item.caddie_condition || '-'}` },
         { label: '골프장', val: coursesText },
         { label: '숙소 / 객실', val: hotelSummary },
-        { label: 'D-053 상태', val: D053_LABELS[item.d053_status] || item.d053_status || '-' },
+        { label: '현장 지불 (18홀/팀 정상가)', val: onsiteModalText },
         { label: '비회원 1인 최저가', val: priceText }
       ];
       document.getElementById('modalSpecs').innerHTML = specs.map(s => `

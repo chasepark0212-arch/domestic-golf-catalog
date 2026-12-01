@@ -609,7 +609,7 @@ a {
   font-weight: 600;
   color: var(--ink-500);
   flex-shrink: 0;
-  min-width: 34px;
+  min-width: 48px;
 }
 
 .meta-val {
@@ -620,6 +620,11 @@ a {
 
 .meta-val.muted {
   color: var(--ink-400);
+}
+
+.meta-val.onsite-fee {
+  color: var(--green-800);
+  font-weight: 500;
 }
 
 .card-flags {
