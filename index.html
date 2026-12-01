@@ -90,11 +90,10 @@
           </select>
         </div>
         <div class="filter-group">
-          <label class="filter-label" for="conditionFilter">캐디 / 구장 조건</label>
+          <label class="filter-label" for="conditionFilter">구장 구성</label>
           <select id="conditionFilter" class="filter-select">
             <option value="all">전체</option>
             <option value="4p_caddie">4인 1팀 · 양일 캐디</option>
-            <option value="partial_caddie">일부 노캐디 (선택)</option>
             <option value="same_course">단일 구장 (36홀)</option>
             <option value="multi_course">2색 골프 (정상)</option>
           </select>
@@ -252,12 +251,10 @@
       if (state.d053 !== 'all' && item.d053_status !== state.d053) return false;
 
       if (state.condition !== 'all') {
-        const isPartialCad = item.caddie_condition === '일부 노캐디';
         const isMulti = item.same_course_both_days === false || (item.golf_courses || []).length > 1;
         if (state.condition === '4p_caddie') {
           if (item.caddie_condition !== '양일 캐디 동반') return false;
-        } else if (state.condition === 'partial_caddie' && !isPartialCad) return false;
-        else if (state.condition === 'same_course' && isMulti) return false;
+        } else if (state.condition === 'same_course' && isMulti) return false;
         else if (state.condition === 'multi_course' && !isMulti) return false;
       }
 

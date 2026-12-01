@@ -1756,10 +1756,8 @@
       "2027-01-23"
     ],
     "badges": [],
-    "d053_status": "REVIEW_HOLD",
-    "d053_flags": [
-      "ROOM_UNCLEAR"
-    ],
+    "d053_status": "PASS",
+    "d053_flags": [],
     "thumbnail_url": "./assets/images/img_017.jpg",
     "gallery_urls": [
       "https://giantgolfig.hgodo.com/imgs/korea/maplebeach02.jpg",
@@ -1978,10 +1976,8 @@
       "2026-12-20"
     ],
     "badges": [],
-    "d053_status": "REVIEW_HOLD",
-    "d053_flags": [
-      "ROOM_UNCLEAR"
-    ],
+    "d053_status": "PASS",
+    "d053_flags": [],
     "thumbnail_url": "./assets/images/img_019.jpg",
     "gallery_urls": [
       "https://giantgolfig.hgodo.com/imgs/korea/century21cc01.jpg",
@@ -2158,11 +2154,8 @@
       "2색골프",
       "우선예약"
     ],
-    "d053_status": "REVIEW_HOLD",
-    "d053_flags": [
-      "HOTEL_UNCLEAR",
-      "ROOM_UNCLEAR"
-    ],
+    "d053_status": "PASS",
+    "d053_flags": [],
     "thumbnail_url": "./assets/images/img_020.jpg",
     "gallery_urls": [
       "https://giantgolfig.hgodo.com/imgs/korea/kingsrockcc002.jpg",
@@ -2465,10 +2458,8 @@
     "badges": [
       "우선예약"
     ],
-    "d053_status": "REVIEW_HOLD",
-    "d053_flags": [
-      "ROOM_UNCLEAR"
-    ],
+    "d053_status": "PASS",
+    "d053_flags": [],
     "thumbnail_url": "./assets/images/img_022.jpg",
     "gallery_urls": [
       "https://giantgolfig.hgodo.com/imgs/korea/auroragolfnresort06.jpg",
@@ -3326,10 +3317,8 @@
       "2027-01-31"
     ],
     "badges": [],
-    "d053_status": "REVIEW_HOLD",
-    "d053_flags": [
-      "HOTEL_UNCLEAR"
-    ],
+    "d053_status": "PASS",
+    "d053_flags": [],
     "thumbnail_url": "./assets/images/img_029.jpg",
     "gallery_urls": [
       "https://tourlinks.co.kr/warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2025/02/04/phoenix-course-all1.jpg",
@@ -5570,10 +5559,8 @@
     "badges": [
       "우선예약"
     ],
-    "d053_status": "REVIEW_HOLD",
-    "d053_flags": [
-      "ROOM_UNCLEAR"
-    ],
+    "d053_status": "PASS",
+    "d053_flags": [],
     "thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/yemizi00.jpg",
     "gallery_urls": [
       "https://giantgolfig.hgodo.com/imgs/korea/yemizi01.jpg",
@@ -6813,63 +6800,6 @@
     ]
   },
   {
-    "uid": "giantgolf_40",
-    "source_site": "giantgolf",
-    "source_name": "자이언트골프",
-    "product_id": "40",
-    "region": "경상",
-    "sub_region": "예천",
-    "title": "한맥CC 1박2일 골프패키지",
-    "golf_courses": [
-      "한맥CC"
-    ],
-    "same_course_both_days": true,
-    "rounds": "36홀 (18홀×2)",
-    "duration": "1박 2일",
-    "team_size": "4인 1팀",
-    "caddie_condition": "일부 노캐디",
-    "hotel": "한맥 미호안",
-    "room_assignment": "빌라 미호안 - G존 4인1실",
-    "price_min": 200000,
-    "price_raw": "200,000원~",
-    "departure_dates": null,
-    "badges": [
-      "우선예약"
-    ],
-    "d053_status": "REVIEW_HOLD",
-    "d053_flags": [
-      "OPTIONAL_NO_CADDIE"
-    ],
-    "thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/hanmaekcc00.jpg",
-    "gallery_urls": [
-      "https://giantgolfig.hgodo.com/imgs/korea/hanmaekcc01.jpg",
-      "https://giantgolfig.hgodo.com/imgs/korea/hanmaekcc02.jpg",
-      "https://giantgolfig.hgodo.com/imgs/korea/hanmaekcc03.jpg"
-    ],
-    "detail_url": "https://www.giantgolf.co.kr/goods/view/40",
-    "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00",
-    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/hanmaekcc00.jpg",
-    "intro_copy": "예천 한맥CC 내 빌라 미호안 G존 4인1실 투숙과 36홀 라운드를 연계해 이동 동선을 줄이고 일부 노캐디 라운드 조건을 갖춘 상품입니다. 4인 1팀이 한 빌라에 머무르며 라운드와 휴식을 한곳에서 해결할 수 있어, 여유로운 팀 단위 친목 라운드를 계획하는 총무분께 실용적입니다. 포함 항목은 한맥CC 36홀 그린피와 빌라 미호안 G존 4인1실 숙박, 클럽조식이며 우선예약으로 티타임을 조율합니다. 카트비와 캐디피는 불포함으로 현장 결제되며, 노캐디 적용 여부와 요금은 출발일, 인원 구성, 현지 골프장 사정에 따라 변동될 수 있습니다.",
-    "seo_title": "경상 예천 골프여행 1박 2일 한맥CC 빌라미호안 | 마이티골프",
-    "seo_description": "경상 예천 한맥CC 36홀 라운드와 빌라 미호안 G존 4인1실 숙박, 클럽조식을 함께 이용하며 일부 노캐디 운영이 적용되는 1박 2일 골프 패키지입니다.",
-    "onsite_payment_label": "현장 지불",
-    "onsite_fees": [
-      {
-        "course": "한맥CC",
-        "cart_fee_18h": 100000,
-        "caddie_fee_18h": 150000,
-        "source": "공식 홈페이지",
-        "source_url": "https://www.hmcn.co.kr/Reservation/Fees",
-        "note": "18홀 1팀 기준(공식 홈페이지 12월·1월 그린피 안내 이미지 참고사항 명시). 일부 노캐디/셀프 시간대 카트비 120,000원 적용 가능."
-      }
-    ],
-    "onsite_fee_summary": "현장 지불 · 카트비 100,000원 · 캐디피 150,000원 (18홀/팀)",
-    "excludes": [
-      "현장 지불 · 카트비 100,000원 · 캐디피 150,000원 (18홀/팀)"
-    ]
-  },
-  {
     "uid": "giantgolf_33",
     "source_site": "giantgolf",
     "source_name": "자이언트골프",
@@ -7416,10 +7346,8 @@
     "badges": [
       "우선예약"
     ],
-    "d053_status": "REVIEW_HOLD",
-    "d053_flags": [
-      "ROOM_UNCLEAR"
-    ],
+    "d053_status": "PASS",
+    "d053_flags": [],
     "thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/pohangcc00.jpg",
     "gallery_urls": [
       "https://giantgolfig.hgodo.com/imgs/korea/pohangcc01.jpg",
@@ -13690,10 +13618,8 @@
     "badges": [
       "우선예약"
     ],
-    "d053_status": "REVIEW_HOLD",
-    "d053_flags": [
-      "ROOM_UNCLEAR"
-    ],
+    "d053_status": "PASS",
+    "d053_flags": [],
     "thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/golfzoncounty.sunwoon00.jpg",
     "gallery_urls": [
       "https://giantgolfig.hgodo.com/imgs/korea/golfzoncounty.sunwoon01.jpg",
@@ -14008,10 +13934,8 @@
     "badges": [
       "우선예약"
     ],
-    "d053_status": "REVIEW_HOLD",
-    "d053_flags": [
-      "ROOM_UNCLEAR"
-    ],
+    "d053_status": "PASS",
+    "d053_flags": [],
     "thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/lakehills.suncheon00.jpg",
     "gallery_urls": [
       "https://giantgolfig.hgodo.com/imgs/korea/lakehills.suncheon01.jpg",
@@ -14411,7 +14335,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": null,
+    "hotel": "베르힐CC 골프텔",
     "room_assignment": "골프텔 2인실 2객",
     "price_min": 275000,
     "price_raw": "380,000원~ (캘린더 최저 27.5만)",
@@ -14508,10 +14432,8 @@
       "2027-02-28"
     ],
     "badges": [],
-    "d053_status": "REVIEW_HOLD",
-    "d053_flags": [
-      "HOTEL_UNCLEAR"
-    ],
+    "d053_status": "PASS",
+    "d053_flags": [],
     "thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2023/10/12/KakaoTalk_20230913_105242329.jpg",
     "gallery_urls": [
       "https://tourlinks.co.kr/warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2023/10/12/IMG_5281-HDR.jpg",
@@ -16381,10 +16303,8 @@
       "항공X",
       "렌트X"
     ],
-    "d053_status": "REVIEW_HOLD",
-    "d053_flags": [
-      "ROOM_UNCLEAR"
-    ],
+    "d053_status": "PASS",
+    "d053_flags": [],
     "thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2025/04/10/DJI_0143.JPG",
     "gallery_urls": [
       "https://tourlinks.co.kr/warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2025/04/10/34%ED%8F%89%EA%B0%9D%EC%8B%A4.jpg",
@@ -17866,215 +17786,6 @@
     ]
   },
   {
-    "uid": "giantgolf_8466",
-    "source_site": "giantgolf",
-    "source_name": "자이언트골프",
-    "product_id": "8466",
-    "region": "제주",
-    "sub_region": null,
-    "title": "에코랜드GC 1박2일 골프패키지",
-    "golf_courses": [
-      "에코랜드CC"
-    ],
-    "same_course_both_days": true,
-    "rounds": "36홀 (18홀×2)",
-    "duration": "1박 2일",
-    "team_size": "4인 1팀",
-    "caddie_condition": "일부 노캐디",
-    "hotel": "에코랜드호텔",
-    "room_assignment": "2인1실 트윈",
-    "price_min": 300000,
-    "price_raw": "300,000원~",
-    "departure_dates": [
-      "2026-12-02",
-      "2026-12-03",
-      "2026-12-04",
-      "2026-12-05",
-      "2026-12-06",
-      "2026-12-07",
-      "2026-12-08",
-      "2026-12-09",
-      "2026-12-10",
-      "2026-12-11",
-      "2026-12-12",
-      "2026-12-13",
-      "2026-12-14",
-      "2026-12-15",
-      "2026-12-16",
-      "2026-12-17",
-      "2026-12-18",
-      "2026-12-19",
-      "2026-12-20",
-      "2026-12-21",
-      "2026-12-22",
-      "2026-12-23",
-      "2026-12-24",
-      "2026-12-25",
-      "2026-12-26",
-      "2026-12-27",
-      "2026-12-28",
-      "2026-12-29",
-      "2026-12-30",
-      "2026-12-31",
-      "2027-01-01",
-      "2027-01-02",
-      "2027-01-03",
-      "2027-01-04",
-      "2027-01-05",
-      "2027-01-06",
-      "2027-01-07",
-      "2027-01-08",
-      "2027-01-09",
-      "2027-01-10",
-      "2027-01-11",
-      "2027-01-12",
-      "2027-01-13",
-      "2027-01-14",
-      "2027-01-15",
-      "2027-01-16",
-      "2027-01-17",
-      "2027-01-18",
-      "2027-01-19",
-      "2027-01-20",
-      "2027-01-21",
-      "2027-01-22",
-      "2027-01-23",
-      "2027-01-24",
-      "2027-01-25",
-      "2027-01-26",
-      "2027-01-27",
-      "2027-01-28",
-      "2027-01-29",
-      "2027-01-30",
-      "2027-01-31",
-      "2027-02-01",
-      "2027-02-02",
-      "2027-02-03",
-      "2027-02-04",
-      "2027-02-05",
-      "2027-02-06",
-      "2027-02-07",
-      "2027-02-08",
-      "2027-02-09",
-      "2027-02-10",
-      "2027-02-11",
-      "2027-02-12",
-      "2027-02-13",
-      "2027-02-14",
-      "2027-02-15",
-      "2027-02-16",
-      "2027-02-17",
-      "2027-02-18",
-      "2027-02-19",
-      "2027-02-20",
-      "2027-02-21",
-      "2027-02-22",
-      "2027-02-23",
-      "2027-02-24",
-      "2027-02-25",
-      "2027-02-26",
-      "2027-02-27",
-      "2027-02-28",
-      "2027-03-01",
-      "2027-03-02",
-      "2027-03-03",
-      "2027-03-04",
-      "2027-03-05",
-      "2027-03-06",
-      "2027-03-07",
-      "2027-03-08",
-      "2027-03-09",
-      "2027-03-10",
-      "2027-03-11",
-      "2027-03-12",
-      "2027-03-13",
-      "2027-03-14",
-      "2027-03-15",
-      "2027-03-16",
-      "2027-03-17",
-      "2027-03-18",
-      "2027-03-19",
-      "2027-03-20",
-      "2027-03-21",
-      "2027-03-22",
-      "2027-03-23",
-      "2027-03-24",
-      "2027-03-25",
-      "2027-03-26",
-      "2027-03-27",
-      "2027-03-28",
-      "2027-03-29",
-      "2027-03-30",
-      "2027-03-31",
-      "2027-04-01",
-      "2027-04-02",
-      "2027-04-03",
-      "2027-04-04",
-      "2027-04-05",
-      "2027-04-06",
-      "2027-04-07",
-      "2027-04-08",
-      "2027-04-09",
-      "2027-04-10",
-      "2027-04-11",
-      "2027-04-12",
-      "2027-04-13",
-      "2027-04-14",
-      "2027-04-15",
-      "2027-04-16",
-      "2027-04-17",
-      "2027-04-18",
-      "2027-04-19",
-      "2027-04-20",
-      "2027-04-21",
-      "2027-04-22",
-      "2027-04-23",
-      "2027-04-24",
-      "2027-04-25",
-      "2027-04-26",
-      "2027-04-27",
-      "2027-04-28",
-      "2027-04-29",
-      "2027-04-30"
-    ],
-    "badges": [
-      "항공X",
-      "우선예약"
-    ],
-    "d053_status": "REVIEW_HOLD",
-    "d053_flags": [
-      "OPTIONAL_NO_CADDIE"
-    ],
-    "thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/ecolandjeju00.jpg",
-    "gallery_urls": [
-      "https://giantgolfig.hgodo.com/imgs/korea/ecolandjeju03.jpg",
-      "https://giantgolfig.hgodo.com/imgs/korea/ecolandjeju04.jpg",
-      "https://giantgolfig.hgodo.com/imgs/korea/ecolandjeju05.jpg"
-    ],
-    "detail_url": "https://www.giantgolf.co.kr/goods/view/8466",
-    "image_notes": null,
-    "collected_at": "2026-11-30T20:40:00+09:00",
-    "original_thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/ecolandjeju00.jpg",
-    "intro_copy": "일부 노캐디 라운드가 가능해 보다 자유로운 페이스로 에코랜드CC 36홀을 돌고 에코랜드 호텔에서 휴식하는 제주 1박 2일 상품입니다. 2인1실 트윈 객실이 제공되어 각자 편안한 수면 환경을 원하는 4인 팀이나 캐디 동반 부담을 일부 덜고 싶은 실속형 골퍼 모임에 적합합니다. 포함 내역은 에코랜드CC 36홀 그린피와 에코랜드 호텔 2인1실 트윈 숙박입니다. 항공, 카트비, 캐디피, 전 일정 식사, 렌트카 및 유류대·자차보험은 불포함이며 출발일과 인원, 현지 사정에 따라 요금이 변동될 수 있습니다.",
-    "seo_title": "제주 골프여행 1박 2일 에코랜드CC 호텔 트윈 | 마이티골프",
-    "seo_description": "에코랜드CC 36홀 라운드와 에코랜드 호텔 2인1실 트윈 숙박을 묶어 일부 노캐디 플레이까지 유연하게 즐길 수 있는 제주 1박 2일 골프 상품입니다.",
-    "onsite_payment_label": "현장 지불",
-    "onsite_fees": [
-      {
-        "course": "에코랜드CC",
-        "cart_fee_18h": 100000,
-        "caddie_fee_18h": 150000,
-        "source": "사내 골프장 DB (2026-11-21)",
-        "source_url": null,
-        "note": "사내 골프장 DB (에코랜드GC)"
-      }
-    ],
-    "onsite_fee_summary": "현장 지불 · 카트비 100,000원 · 캐디피 150,000원 (18홀/팀)",
-    "excludes": [
-      "현장 지불 · 카트비 100,000원 · 캐디피 150,000원 (18홀/팀)"
-    ]
-  },
-  {
     "uid": "tourlinks_195",
     "source_site": "tourlinks",
     "source_name": "투어링스",
@@ -19276,8 +18987,7 @@
     ],
     "d053_status": "REVIEW_HOLD",
     "d053_flags": [
-      "INQUIRY_ONLY",
-      "ROOM_UNCLEAR"
+      "INQUIRY_ONLY"
     ],
     "thumbnail_url": "https://giantgolfig.hgodo.com/imgs/korea/raon00.jpg",
     "gallery_urls": [
