@@ -124,9 +124,43 @@
         <span> · </span>
         <span id="footerDate">수집일: -</span>
       </div>
-      <div class="footer-notice">내부 참고용 자료 (외부 배포 금지)</div>
+      <div class="footer-notice">마이티골프 자체 소개 문구 적용 완료 · 내부 참고용</div>
     </div>
   </footer>
+
+  <div class="detail-modal-backdrop" id="detailModalBackdrop" aria-hidden="true">
+    <div class="detail-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span class="modal-badge" id="modalBadge"></span>
+          <h2 class="modal-title" id="modalTitle"></h2>
+        </div>
+        <button type="button" class="modal-close" id="modalCloseBtn" aria-label="닫기">&times;</button>
+      </div>
+      <div class="modal-body">
+        <img class="modal-hero" id="modalHero" src="" alt="" referrerpolicy="no-referrer" />
+        <div class="modal-specs" id="modalSpecs"></div>
+        <div class="modal-section">
+          <div class="modal-section-head">
+            <h3 class="modal-section-title">마이티골프 상품 소개</h3>
+            <button type="button" class="btn-copy-intro" id="modalCopyBtn">문구 복사</button>
+          </div>
+          <p class="modal-intro-box" id="modalIntro"></p>
+        </div>
+        <div class="modal-section">
+          <h3 class="modal-section-title">SEO 메타 정보</h3>
+          <div class="modal-seo-box">
+            <div><strong>Title:</strong> <span id="modalSeoTitle"></span></div>
+            <div><strong>Description:</strong> <span id="modalSeoDesc"></span></div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <a class="btn-modal-link" id="modalDetailLink" href="#" target="_blank" rel="noopener noreferrer">원본 참고 페이지 열기 ↗</a>
+        <button type="button" class="btn-modal-close" id="modalCloseFooterBtn">닫기</button>
+      </div>
+    </div>
+  </div>
 
   <script>
     const REGIONS = ['전체', '경기', '강원', '충청', '경상', '전라', '제주'];
@@ -239,6 +273,7 @@
           item.sub_region || '',
           item.hotel || '',
           item.room_assignment || '',
+          item.intro_copy || '',
           ...(item.golf_courses || [])
         ].join(' ').toLowerCase();
         if (!hay.includes(q)) return false;
@@ -376,7 +411,7 @@
           : `${item.region} · ${item.source_name}`;
 
         return `
-          <a class="product-card" href="${escapeHtml(item.detail_url)}" target="_blank" rel="noopener noreferrer">
+          <article class="product-card" role="button" tabindex="0" data-uid="${escapeHtml(item.uid)}">
             <div class="card-thumb-wrap">
               <img class="card-thumb" src="${escapeHtml(item.thumbnail_url)}" alt="${escapeHtml(item.title)}" loading="lazy" referrerpolicy="no-referrer" />
               <span class="badge-region-source source-${escapeHtml(item.source_site)}">${escapeHtml(regionBadge)}</span>
@@ -395,14 +430,73 @@
                   <span class="meta-val${hotelMutedClass}" title="${escapeHtml(hotelSummary)}">${escapeHtml(hotelSummary)}</span>
                 </div>
               </div>
+              ${item.intro_copy ? `<p class="card-desc">${escapeHtml(item.intro_copy)}</p>` : ''}
               ${flagKor.length ? `<div class="card-flags">${escapeHtml(flagKor.slice(0, 3).join(' · '))}${flagKor.length > 3 ? ` 외 ${flagKor.length - 3}` : ''}</div>` : ''}
               <div class="card-price-row">
                 <span class="price-label">비회원 1인 최저가</span>
                 ${priceHtml}
               </div>
             </div>
-          </a>`;
+          </article>`;
       }).join('');
+    }
+
+    function openDetailModal(uid) {
+      const item = state.products.find(x => String(x.uid) === String(uid));
+      if (!item) return;
+      const backdrop = document.getElementById('detailModalBackdrop');
+      const regionBadge = item.sub_region
+        ? `${item.region}(${item.sub_region}) · ${item.source_name}`
+        : `${item.region} · ${item.source_name}`;
+      const coursesText = (item.golf_courses && item.golf_courses.length)
+        ? item.golf_courses.join(' + ')
+        : '골프장 정보 확인';
+      const hotelSummary = item.hotel
+        ? (item.room_assignment ? `${item.hotel} · ${item.room_assignment}` : item.hotel)
+        : (item.room_assignment || '숙소/객실 정보 미기재');
+      const priceText = item.price_min !== null
+        ? `${formatWon(item.price_min)}~`
+        : (item.price_raw || '요금문의');
+
+      document.getElementById('modalBadge').textContent = `${regionBadge} · ${item.uid}`;
+      document.getElementById('modalTitle').textContent = item.title || '';
+      const hero = document.getElementById('modalHero');
+      hero.src = item.thumbnail_url || '';
+      hero.alt = item.title || '';
+
+      const specs = [
+        { label: '기간 / 라운드', val: `${item.duration || '1박 2일'} · ${item.rounds || '36홀'}` },
+        { label: '인원 / 캐디', val: `${item.team_size || '-'} · ${item.caddie_condition || '-'}` },
+        { label: '골프장', val: coursesText },
+        { label: '숙소 / 객실', val: hotelSummary },
+        { label: 'D-053 상태', val: D053_LABELS[item.d053_status] || item.d053_status || '-' },
+        { label: '비회원 1인 최저가', val: priceText }
+      ];
+      document.getElementById('modalSpecs').innerHTML = specs.map(s => `
+        <div class="modal-spec-item">
+          <span class="modal-spec-label">${escapeHtml(s.label)}</span>
+          <span class="modal-spec-val">${escapeHtml(s.val)}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('modalIntro').textContent = item.intro_copy || '소개 문구가 등록되지 않았습니다.';
+      document.getElementById('modalSeoTitle').textContent = item.seo_title || '-';
+      document.getElementById('modalSeoDesc').textContent = item.seo_description || '-';
+      document.getElementById('modalDetailLink').href = item.detail_url || '#';
+      const copyBtn = document.getElementById('modalCopyBtn');
+      copyBtn.textContent = '문구 복사';
+      copyBtn.dataset.copyText = item.intro_copy || '';
+
+      backdrop.classList.add('open');
+      backdrop.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeDetailModal() {
+      const backdrop = document.getElementById('detailModalBackdrop');
+      backdrop.classList.remove('open');
+      backdrop.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
     }
 
     function renderAll() {
@@ -502,6 +596,41 @@
       els.sortButtons.querySelectorAll('.sort-btn').forEach((b) => b.classList.remove('active'));
       btn.classList.add('active');
       renderAll();
+    });
+
+    els.cardGrid.addEventListener('click', (e) => {
+      const card = e.target.closest('.product-card');
+      if (card && card.dataset.uid) openDetailModal(card.dataset.uid);
+    });
+    els.cardGrid.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        const card = e.target.closest('.product-card');
+        if (card && card.dataset.uid) {
+          e.preventDefault();
+          openDetailModal(card.dataset.uid);
+        }
+      }
+    });
+
+    const modalBackdrop = document.getElementById('detailModalBackdrop');
+    modalBackdrop.addEventListener('click', (e) => {
+      if (e.target === modalBackdrop) closeDetailModal();
+    });
+    document.getElementById('modalCloseBtn').addEventListener('click', closeDetailModal);
+    document.getElementById('modalCloseFooterBtn').addEventListener('click', closeDetailModal);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modalBackdrop.classList.contains('open')) closeDetailModal();
+    });
+    document.getElementById('modalCopyBtn').addEventListener('click', async (e) => {
+      const text = e.currentTarget.dataset.copyText || '';
+      if (!text) return;
+      try {
+        await navigator.clipboard.writeText(text);
+        e.currentTarget.textContent = '복사 완료!';
+        setTimeout(() => { document.getElementById('modalCopyBtn').textContent = '문구 복사'; }, 1500);
+      } catch (_) {
+        e.currentTarget.textContent = '복사 실패';
+      }
     });
 
     init();
