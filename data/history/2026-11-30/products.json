@@ -15,7 +15,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": null,
+    "hotel": "스카이밸리 밸리빌리지 (가든하임 / 스카이빌리지)",
     "room_assignment": "4인실 1객",
     "price_min": 230000,
     "price_raw": "230,000원 ~",
@@ -85,10 +85,8 @@
       "2027-01-31"
     ],
     "badges": [],
-    "d053_status": "REVIEW_HOLD",
-    "d053_flags": [
-      "HOTEL_UNCLEAR"
-    ],
+    "d053_status": "PASS",
+    "d053_flags": [],
     "thumbnail_url": "./assets/images/img_001.jpg",
     "gallery_urls": [
       "https://tourlinks.co.kr/warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2023/03/17/file_1506388019782.jpg",
@@ -117,7 +115,8 @@
     "onsite_fee_summary": "현장 지불 · 카트비 100,000원 · 캐디피 150,000원 (18홀/팀)",
     "excludes": [
       "현장 지불 · 카트비 100,000원 · 캐디피 150,000원 (18홀/팀)"
-    ]
+    ],
+    "hotel_verified_source": "https://www.skyvalley.co.kr"
   },
   {
     "uid": "giantgolf_5998",
@@ -311,7 +310,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": null,
+    "hotel": "힐마루 골프앤리조트 포천 골프텔",
     "room_assignment": "4인실 1객",
     "price_min": 306000,
     "price_raw": "306,000원~",
@@ -408,10 +407,8 @@
       "2027-02-28"
     ],
     "badges": [],
-    "d053_status": "REVIEW_HOLD",
-    "d053_flags": [
-      "HOTEL_UNCLEAR"
-    ],
+    "d053_status": "PASS",
+    "d053_flags": [],
     "thumbnail_url": "./assets/images/img_003.jpg",
     "gallery_urls": [
       "https://tourlinks.co.kr/warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2025/08/13/course02%20%281%29.jpg",
@@ -451,7 +448,8 @@
     "onsite_fee_summary": "현장 지불 · 카트비 100,000원 · 캐디피 160,000원 (18홀/팀)",
     "excludes": [
       "현장 지불 · 카트비 100,000원 · 캐디피 160,000원 (18홀/팀)"
-    ]
+    ],
+    "hotel_verified_source": "https://pocheon.hillmaru.com"
   },
   {
     "uid": "giantgolf_10203",
@@ -876,7 +874,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": null,
+    "hotel": "설악썬밸리 리조트 (콘도미니엄)",
     "room_assignment": "4인실",
     "price_min": 220000,
     "price_raw": "270,000원~ (2027-01/02 캘린더 최저 22.0만)",
@@ -973,10 +971,8 @@
       "2027-02-28"
     ],
     "badges": [],
-    "d053_status": "REVIEW_HOLD",
-    "d053_flags": [
-      "HOTEL_UNCLEAR"
-    ],
+    "d053_status": "PASS",
+    "d053_flags": [],
     "thumbnail_url": "./assets/images/img_011.jpg",
     "gallery_urls": [
       "https://tourlinks.co.kr/warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2023/04/06/1%EB%B2%88%202%EA%B7%B8%EB%A6%B0%200627.png",
@@ -1004,7 +1000,8 @@
     "onsite_fee_summary": "현장 지불 · 카트비 100,000원 · 캐디피 150,000원 (18홀/팀)",
     "excludes": [
       "현장 지불 · 카트비 100,000원 · 캐디피 150,000원 (18홀/팀)"
-    ]
+    ],
+    "hotel_verified_source": "https://www.sunvalley.co.kr"
   },
   {
     "uid": "giantgolf_89",
@@ -1542,7 +1539,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": null,
+    "hotel": "파인리즈 리조트 빌라",
     "room_assignment": "4인실",
     "price_min": 266000,
     "price_raw": "296,000원 ~ (캘린더 최저 26.6만)",
@@ -1639,10 +1636,8 @@
       "2027-02-28"
     ],
     "badges": [],
-    "d053_status": "REVIEW_HOLD",
-    "d053_flags": [
-      "HOTEL_UNCLEAR"
-    ],
+    "d053_status": "PASS",
+    "d053_flags": [],
     "thumbnail_url": "./assets/images/img_016.jpg",
     "gallery_urls": [
       "https://tourlinks.co.kr/warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2022/11/22/10.png",
@@ -1678,7 +1673,8 @@
     "onsite_fee_summary": "현장 지불 · 카트비 100,000원 · 캐디피 150,000원 (18홀/팀)",
     "excludes": [
       "현장 지불 · 카트비 100,000원 · 캐디피 150,000원 (18홀/팀)"
-    ]
+    ],
+    "hotel_verified_source": "https://www.pineridge.co.kr"
   },
   {
     "uid": "giantgolf_84",
@@ -1803,7 +1799,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": null,
+    "hotel": "메이플비치 호텔 (메이플비치 골프&리조트)",
     "room_assignment": "2인실 or 4인실 랜덤배정",
     "price_min": 275000,
     "price_raw": "295,000원 ~ (2027-01 캘린더 최저 27.5만)",
@@ -1900,11 +1896,8 @@
       "2027-02-28"
     ],
     "badges": [],
-    "d053_status": "REVIEW_HOLD",
-    "d053_flags": [
-      "HOTEL_UNCLEAR",
-      "ROOM_UNCLEAR"
-    ],
+    "d053_status": "PASS",
+    "d053_flags": [],
     "thumbnail_url": "./assets/images/img_018.jpg",
     "gallery_urls": [
       "https://tourlinks.co.kr/warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2025/08/13/%28%ED%88%AC%EC%96%B4%EC%83%81%ED%92%88%20%EB%A6%AC%ED%97%88%EC%84%A4%20%EB%B0%B4%EB%93%9C%29_%EC%82%AC%EC%A7%84_20230905_13.png",
@@ -1932,7 +1925,8 @@
     "onsite_fee_summary": "현장 지불 · 카트비 100,000원 · 캐디피 150,000원 (18홀/팀)",
     "excludes": [
       "현장 지불 · 카트비 100,000원 · 캐디피 150,000원 (18홀/팀)"
-    ]
+    ],
+    "hotel_verified_source": "https://www.maplebeach.co.kr"
   },
   {
     "uid": "giantgolf_16150",
@@ -2210,7 +2204,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": null,
+    "hotel": "파인밸리 게스트하우스 (골프텔)",
     "room_assignment": "10평 온돌 4인1실",
     "price_min": 290000,
     "price_raw": "290,000원 ~",
@@ -2280,10 +2274,8 @@
       "2027-01-31"
     ],
     "badges": [],
-    "d053_status": "REVIEW_HOLD",
-    "d053_flags": [
-      "HOTEL_UNCLEAR"
-    ],
+    "d053_status": "PASS",
+    "d053_flags": [],
     "thumbnail_url": "./assets/images/img_021.jpg",
     "gallery_urls": [
       "https://tourlinks.co.kr/warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2023/03/13/spring_creek4_2_%ED%8F%AC%ED%86%A0%EA%B0%A4%EB%9F%AC%EB%A6%AC_%EB%B3%B4%EC%A0%95.png",
@@ -2311,7 +2303,8 @@
     "onsite_fee_summary": "현장 지불 · 카트비 100,000원 · 캐디피 150,000원 (18홀/팀)",
     "excludes": [
       "현장 지불 · 카트비 100,000원 · 캐디피 150,000원 (18홀/팀)"
-    ]
+    ],
+    "hotel_verified_source": "https://www.tyleisure.co.kr/index_pinevalley.asp"
   },
   {
     "uid": "giantgolf_19833",
@@ -2864,7 +2857,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": null,
+    "hotel": "라카이 샌드파인",
     "room_assignment": "4인실 1객",
     "price_min": 340000,
     "price_raw": "380,000원~ (캘린더 최저 34.0만)",
@@ -2961,10 +2954,8 @@
       "2027-02-28"
     ],
     "badges": [],
-    "d053_status": "REVIEW_HOLD",
-    "d053_flags": [
-      "HOTEL_UNCLEAR"
-    ],
+    "d053_status": "PASS",
+    "d053_flags": [],
     "thumbnail_url": "./assets/images/img_026.jpg",
     "gallery_urls": [
       "https://tourlinks.co.kr/warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2022/11/30/3.png",
@@ -2992,7 +2983,8 @@
     "onsite_fee_summary": "현장 지불 · 카트비 100,000원 · 캐디피 150,000원 (18홀/팀)",
     "excludes": [
       "현장 지불 · 카트비 100,000원 · 캐디피 150,000원 (18홀/팀)"
-    ]
+    ],
+    "hotel_verified_source": "https://lakaisandpine.co.kr"
   },
   {
     "uid": "giantgolf_86",
@@ -3128,7 +3120,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": null,
+    "hotel": "웰리힐리파크 콘도 / 히든힐스",
     "room_assignment": "4인실 1객",
     "price_min": 376000,
     "price_raw": "376,000원 ~",
@@ -3198,10 +3190,8 @@
       "2027-01-31"
     ],
     "badges": [],
-    "d053_status": "REVIEW_HOLD",
-    "d053_flags": [
-      "HOTEL_UNCLEAR"
-    ],
+    "d053_status": "PASS",
+    "d053_flags": [],
     "thumbnail_url": "./assets/images/img_028.jpg",
     "gallery_urls": [
       "https://tourlinks.co.kr/warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2023/03/08/2%20%284%29.jpg",
@@ -3229,7 +3219,8 @@
     "onsite_fee_summary": "현장 지불 · 카트비 100,000원 · 캐디피 150,000원 (18홀/팀)",
     "excludes": [
       "현장 지불 · 카트비 100,000원 · 캐디피 150,000원 (18홀/팀)"
-    ]
+    ],
+    "hotel_verified_source": "https://www.wellihillipark.com"
   },
   {
     "uid": "tourlinks_378",
@@ -3552,7 +3543,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": null,
+    "hotel": "드래곤밸리호텔",
     "room_assignment": "2인실 2객",
     "price_min": 393000,
     "price_raw": "393,000원 ~",
@@ -3624,10 +3615,8 @@
     "badges": [
       "2색골프"
     ],
-    "d053_status": "REVIEW_HOLD",
-    "d053_flags": [
-      "HOTEL_UNCLEAR"
-    ],
+    "d053_status": "PASS",
+    "d053_flags": [],
     "thumbnail_url": "./assets/images/img_031.jpg",
     "gallery_urls": [
       "https://tourlinks.co.kr/warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2025/08/13/%28%ED%88%AC%EC%96%B4%EC%83%81%ED%92%88%20%EB%A6%AC%ED%97%88%EC%84%A4%20%EB%B0%B4%EB%93%9C%29_%EC%82%AC%EC%A7%84_20230316_38%20%281%29.jpg",
@@ -3663,7 +3652,8 @@
     "onsite_fee_summary": "현장 지불 · 카트비 100,000원 · 캐디피 150,000원 (18홀/팀)",
     "excludes": [
       "현장 지불 · 카트비 100,000원 · 캐디피 150,000원 (18홀/팀)"
-    ]
+    ],
+    "hotel_verified_source": "https://www.yongpyong.co.kr"
   },
   {
     "uid": "tourlinks_146",
@@ -5284,7 +5274,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": null,
+    "hotel": "일라이트 호텔",
     "room_assignment": "2인실 2객",
     "price_min": 235000,
     "price_raw": "235,000원~",
@@ -5381,10 +5371,8 @@
       "2027-02-28"
     ],
     "badges": [],
-    "d053_status": "REVIEW_HOLD",
-    "d053_flags": [
-      "HOTEL_UNCLEAR"
-    ],
+    "d053_status": "PASS",
+    "d053_flags": [],
     "thumbnail_url": "./assets/images/img_059.jpg",
     "gallery_urls": [
       "https://tourlinks.co.kr/warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2025/08/13/%28%ED%88%AC%EC%96%B4%EC%83%81%ED%92%88%20%EB%A6%AC%ED%97%88%EC%84%A4%20%EB%B0%B4%EB%93%9C%29_%EC%82%AC%EC%A7%84_20230706_25.png",
@@ -5412,7 +5400,8 @@
     "onsite_fee_summary": "현장 지불 · 카트비 100,000원 · 캐디피 150,000원 (18홀/팀)",
     "excludes": [
       "현장 지불 · 카트비 100,000원 · 캐디피 150,000원 (18홀/팀)"
-    ]
+    ],
+    "hotel_verified_source": "https://illitegolfnresort.co.kr"
   },
   {
     "uid": "giantgolf_24885",
@@ -5606,7 +5595,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": null,
+    "hotel": "서산수 골프앤리조트 (스카이하임/오핑하임/로젠하임/레이크하임)",
     "room_assignment": "4인실 1객",
     "price_min": 300000,
     "price_raw": "300,000원~",
@@ -5703,10 +5692,8 @@
       "2027-02-28"
     ],
     "badges": [],
-    "d053_status": "REVIEW_HOLD",
-    "d053_flags": [
-      "HOTEL_UNCLEAR"
-    ],
+    "d053_status": "PASS",
+    "d053_flags": [],
     "thumbnail_url": "./assets/images/img_061.jpg",
     "gallery_urls": [
       "https://tourlinks.co.kr/warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2026/08/04/KakaoTalk_20250307_161131073%20%281%29.jpg",
@@ -5734,7 +5721,8 @@
     "onsite_fee_summary": "현장 지불 · 카트비 100,000원 · 캐디피 150,000원 (18홀/팀)",
     "excludes": [
       "현장 지불 · 카트비 100,000원 · 캐디피 150,000원 (18홀/팀)"
-    ]
+    ],
+    "hotel_verified_source": "https://www.seosansoo.com"
   },
   {
     "uid": "tourlinks_88",
@@ -5752,7 +5740,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": null,
+    "hotel": "롯데리조트 부여",
     "room_assignment": "4인실 1객",
     "price_min": 318000,
     "price_raw": "318,000원~",
@@ -5849,10 +5837,8 @@
       "2027-02-28"
     ],
     "badges": [],
-    "d053_status": "REVIEW_HOLD",
-    "d053_flags": [
-      "HOTEL_UNCLEAR"
-    ],
+    "d053_status": "PASS",
+    "d053_flags": [],
     "thumbnail_url": "./assets/images/img_062.jpg",
     "gallery_urls": [
       "https://tourlinks.co.kr/warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2023/03/22/3_%EC%88%98%EC%A0%95.png",
@@ -5880,7 +5866,8 @@
     "onsite_fee_summary": "현장 지불 · 카트비 100,000원 · 캐디피 150,000원 (18홀/팀)",
     "excludes": [
       "현장 지불 · 카트비 100,000원 · 캐디피 150,000원 (18홀/팀)"
-    ]
+    ],
+    "hotel_verified_source": "https://www.lotteskyhill.com"
   },
   {
     "uid": "giantgolf_106",
@@ -6006,7 +5993,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": null,
+    "hotel": "투스칸빌리지 (Tuscan Village)",
     "room_assignment": "4인실 1객",
     "price_min": 333000,
     "price_raw": "333,000원 ~",
@@ -6076,10 +6063,8 @@
       "2027-01-31"
     ],
     "badges": [],
-    "d053_status": "REVIEW_HOLD",
-    "d053_flags": [
-      "HOTEL_UNCLEAR"
-    ],
+    "d053_status": "PASS",
+    "d053_flags": [],
     "thumbnail_url": "./assets/images/img_065.jpg",
     "gallery_urls": [
       "https://tourlinks.co.kr/warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2023/03/08/valley_hole1_slide_img02%20%282%29.jpg",
@@ -6107,7 +6092,8 @@
     "onsite_fee_summary": "현장 지불 · 카트비 100,000원 · 캐디피 150,000원 (18홀/팀)",
     "excludes": [
       "현장 지불 · 카트비 100,000원 · 캐디피 150,000원 (18홀/팀)"
-    ]
+    ],
+    "hotel_verified_source": "https://www.goldenbay.kr"
   },
   {
     "uid": "tourlinks_1009",
@@ -6125,7 +6111,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": null,
+    "hotel": "SG아름다운 골프&리조트 (아름다운 리조트)",
     "room_assignment": "4인실 1객",
     "price_min": 345000,
     "price_raw": "345,000원 ~ (2026-12 캘린더 최저 34.5만)",
@@ -6222,10 +6208,8 @@
       "2027-02-28"
     ],
     "badges": [],
-    "d053_status": "REVIEW_HOLD",
-    "d053_flags": [
-      "HOTEL_UNCLEAR"
-    ],
+    "d053_status": "PASS",
+    "d053_flags": [],
     "thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2026/10/29/%28투어상품%20리허설%20밴드%29_사진_20261009_12%20%281%29.jpg",
     "gallery_urls": [
       "https://tourlinks.co.kr/warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2026/10/29/(투어상품 리허설 밴드)_사진_20261009_20 (1).jpg",
@@ -6252,7 +6236,8 @@
     "onsite_fee_summary": "현장 지불 · 카트비 100,000원 · 캐디피 150,000원 (18홀/팀)",
     "excludes": [
       "현장 지불 · 카트비 100,000원 · 캐디피 150,000원 (18홀/팀)"
-    ]
+    ],
+    "hotel_verified_source": "https://www.arumdaunresort.com"
   },
   {
     "uid": "giantgolf_2868",
@@ -6446,7 +6431,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": null,
+    "hotel": "스테이 천안 (STAY CHEONAN)",
     "room_assignment": "2인실 2객",
     "price_min": 382000,
     "price_raw": "382,000원 ~",
@@ -6516,10 +6501,8 @@
       "2027-01-31"
     ],
     "badges": [],
-    "d053_status": "REVIEW_HOLD",
-    "d053_flags": [
-      "HOTEL_UNCLEAR"
-    ],
+    "d053_status": "PASS",
+    "d053_flags": [],
     "thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2023/04/19/-%EC%B2%9C%EC%95%88%EA%B3%A8%ED%94%84%ED%8B%B0-1.jpg",
     "gallery_urls": [
       "https://tourlinks.co.kr/warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2023/04/19/-%EC%B2%9C%EC%95%88%EA%B3%A8%ED%94%84%ED%8B%B0-111.jpg",
@@ -6546,7 +6529,8 @@
     "onsite_fee_summary": "현장 지불 · 카트비 100,000원 · 캐디피 150,000원 (18홀/팀)",
     "excludes": [
       "현장 지불 · 카트비 100,000원 · 캐디피 150,000원 (18홀/팀)"
-    ]
+    ],
+    "hotel_verified_source": "https://www.golfzoncounty.com"
   },
   {
     "uid": "giantgolf_21858",
@@ -6870,7 +6854,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": null,
+    "hotel": "오션힐스 포항 리조트 (오션힐스 골프텔)",
     "room_assignment": "4인실 1객",
     "price_min": 210000,
     "price_raw": "210,000원 ~",
@@ -6940,10 +6924,8 @@
       "2027-01-31"
     ],
     "badges": [],
-    "d053_status": "REVIEW_HOLD",
-    "d053_flags": [
-      "HOTEL_UNCLEAR"
-    ],
+    "d053_status": "PASS",
+    "d053_flags": [],
     "thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2025/08/13/_%ED%9A%8C%EC%9B%90%EC%A0%84%EC%9A%A9__%EC%82%AC%EC%A7%84_20250808_2.jpg",
     "gallery_urls": [
       "https://tourlinks.co.kr/warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2025/08/13/_%ED%9A%8C%EC%9B%90%EC%A0%84%EC%9A%A9__%EC%82%AC%EC%A7%84_20250808_29.png",
@@ -6970,7 +6952,8 @@
     "onsite_fee_summary": "현장 지불 · 카트비 100,000원 · 캐디피 150,000원 (18홀/팀)",
     "excludes": [
       "현장 지불 · 카트비 100,000원 · 캐디피 150,000원 (18홀/팀)"
-    ]
+    ],
+    "hotel_verified_source": "https://www.oceanhills.com"
   },
   {
     "uid": "giantgolf_15772",
@@ -7393,7 +7376,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": null,
+    "hotel": "미호안",
     "room_assignment": "4인실 1객",
     "price_min": 240000,
     "price_raw": "240,000원 ~",
@@ -7463,10 +7446,8 @@
       "2027-01-31"
     ],
     "badges": [],
-    "d053_status": "REVIEW_HOLD",
-    "d053_flags": [
-      "HOTEL_UNCLEAR"
-    ],
+    "d053_status": "PASS",
+    "d053_flags": [],
     "thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2025/08/13/%28%ED%88%AC%EC%96%B4%EC%83%81%ED%92%88%20%EB%A6%AC%ED%97%88%EC%84%A4%20%EB%B0%B4%EB%93%9C%29_%EC%82%AC%EC%A7%84_20230225_4.png",
     "gallery_urls": [
       "https://tourlinks.co.kr/warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2025/08/13/%28%ED%88%AC%EC%96%B4%EC%83%81%ED%92%88%20%EB%A6%AC%ED%97%88%EC%84%A4%20%EB%B0%B4%EB%93%9C%29_%EC%82%AC%EC%A7%84_20230225_18.png",
@@ -7493,7 +7474,8 @@
     "onsite_fee_summary": "현장 지불 · 카트비 100,000원 · 캐디피 150,000원 (18홀/팀)",
     "excludes": [
       "현장 지불 · 카트비 100,000원 · 캐디피 150,000원 (18홀/팀)"
-    ]
+    ],
+    "hotel_verified_source": "https://www.hmcn.co.kr"
   },
   {
     "uid": "giantgolf_42",
@@ -7918,7 +7900,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": null,
+    "hotel": "마우나오션리조트 (콘도)",
     "room_assignment": "4인실 1객",
     "price_min": 265000,
     "price_raw": "285,000원 ~ (캘린더 최저 26.5만)",
@@ -8015,10 +7997,8 @@
       "2027-02-28"
     ],
     "badges": [],
-    "d053_status": "REVIEW_HOLD",
-    "d053_flags": [
-      "HOTEL_UNCLEAR"
-    ],
+    "d053_status": "PASS",
+    "d053_flags": [],
     "thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2022/12/15/k5qNf64VbKW5RUOnJSAdThmz.jpg",
     "gallery_urls": [
       "https://tourlinks.co.kr/warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2023/03/15/KakaoTalk_20230315_101157066_%EC%88%98%EC%A0%95.png",
@@ -8045,7 +8025,8 @@
     "onsite_fee_summary": "현장 지불 · 카트비 90,000원 · 캐디피 140,000원 (18홀/팀)",
     "excludes": [
       "현장 지불 · 카트비 90,000원 · 캐디피 140,000원 (18홀/팀)"
-    ]
+    ],
+    "hotel_verified_source": "https://www.maunaoceanresort.co.kr"
   },
   {
     "uid": "tourlinks_640",
@@ -8063,7 +8044,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": null,
+    "hotel": "세븐스테이 & 세븐빌리지 (SEVEN STAY & VILLAGE)",
     "room_assignment": "2인실 2객",
     "price_min": 266000,
     "price_raw": "266,000원 ~",
@@ -8133,10 +8114,8 @@
       "2027-01-31"
     ],
     "badges": [],
-    "d053_status": "REVIEW_HOLD",
-    "d053_flags": [
-      "HOTEL_UNCLEAR"
-    ],
+    "d053_status": "PASS",
+    "d053_flags": [],
     "thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2025/08/13/_%ED%9A%8C%EC%9B%90%EC%A0%84%EC%9A%A9__%EC%82%AC%EC%A7%84_20240802_3.jpg",
     "gallery_urls": [
       "https://tourlinks.co.kr/warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2025/08/13/_%ED%9A%8C%EC%9B%90%EC%A0%84%EC%9A%A9__%EC%82%AC%EC%A7%84_20240802_22.png",
@@ -8163,7 +8142,8 @@
     "onsite_fee_summary": "현장 지불 · 카트비 100,000원 · 캐디피 150,000원 (18홀/팀)",
     "excludes": [
       "현장 지불 · 카트비 100,000원 · 캐디피 150,000원 (18홀/팀)"
-    ]
+    ],
+    "hotel_verified_source": "https://www.sevenvalley.co.kr"
   },
   {
     "uid": "tourlinks_45",
@@ -8181,7 +8161,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": null,
+    "hotel": "통영 동원리조트 & 유스호스텔",
     "room_assignment": "유스호스텔 2인실 2객",
     "price_min": 280000,
     "price_raw": "280,000원~",
@@ -8278,10 +8258,8 @@
       "2027-02-28"
     ],
     "badges": [],
-    "d053_status": "REVIEW_HOLD",
-    "d053_flags": [
-      "HOTEL_UNCLEAR"
-    ],
+    "d053_status": "PASS",
+    "d053_flags": [],
     "thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2023/03/10/_bg_main01_%EB%B3%B4%EC%A0%95.png",
     "gallery_urls": [
       "https://tourlinks.co.kr/warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2023/03/10/_bg_main05_%EB%B3%B4%EC%A0%95.png",
@@ -8308,7 +8286,8 @@
     "onsite_fee_summary": "현장 지불 · 카트비 90,000원 · 캐디피 150,000원 (18홀/팀)",
     "excludes": [
       "현장 지불 · 카트비 90,000원 · 캐디피 150,000원 (18홀/팀)"
-    ]
+    ],
+    "hotel_verified_source": "https://www.dongwonresort.co.kr"
   },
   {
     "uid": "tourlinks_87",
@@ -8326,7 +8305,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": null,
+    "hotel": "거제뷰 골프텔",
     "room_assignment": "4인실 1객 (2인실 변경시 1만원/인 추가)",
     "price_min": 280000,
     "price_raw": "280,000원 ~",
@@ -8396,10 +8375,8 @@
       "2027-01-31"
     ],
     "badges": [],
-    "d053_status": "REVIEW_HOLD",
-    "d053_flags": [
-      "HOTEL_UNCLEAR"
-    ],
+    "d053_status": "PASS",
+    "d053_flags": [],
     "thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2025/06/19/%28투어상품%20리허설%20밴드%29_사진_20230604_15.png",
     "gallery_urls": [
       "https://tourlinks.co.kr/warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2025/06/19/(투어상품 리허설 밴드)_사진_20230604_23.png",
@@ -8426,7 +8403,8 @@
     "onsite_fee_summary": "현장 지불 · 카트비 100,000원 · 캐디피 150,000원 (18홀/팀)",
     "excludes": [
       "현장 지불 · 카트비 100,000원 · 캐디피 150,000원 (18홀/팀)"
-    ]
+    ],
+    "hotel_verified_source": "https://www.geojeview.co.kr"
   },
   {
     "uid": "giantgolf_38",
@@ -8683,7 +8661,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": null,
+    "hotel": "타니스테이",
     "room_assignment": "4인실 1객",
     "price_min": 302000,
     "price_raw": "302,000원 ~",
@@ -8753,10 +8731,8 @@
       "2027-01-31"
     ],
     "badges": [],
-    "d053_status": "REVIEW_HOLD",
-    "d053_flags": [
-      "HOTEL_UNCLEAR"
-    ],
+    "d053_status": "PASS",
+    "d053_flags": [],
     "thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2025/08/13/_회원전용__사진_20250813_5.png",
     "gallery_urls": [
       "https://tourlinks.co.kr/warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2025/08/13/_회원전용__사진_20250813_17.jpg",
@@ -8783,7 +8759,8 @@
     "onsite_fee_summary": "현장 지불 · 카트비 100,000원 · 캐디피 150,000원 (18홀/팀)",
     "excludes": [
       "현장 지불 · 카트비 100,000원 · 캐디피 150,000원 (18홀/팀)"
-    ]
+    ],
+    "hotel_verified_source": "https://www.tanicc.co.kr"
   },
   {
     "uid": "tourlinks_21",
@@ -8801,7 +8778,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": null,
+    "hotel": "힐마루 골프텔",
     "room_assignment": "4인실 1객",
     "price_min": 305000,
     "price_raw": "325,000원~ (캘린더 최저 30.5만)",
@@ -8898,10 +8875,8 @@
       "2027-02-28"
     ],
     "badges": [],
-    "d053_status": "REVIEW_HOLD",
-    "d053_flags": [
-      "HOTEL_UNCLEAR"
-    ],
+    "d053_status": "PASS",
+    "d053_flags": [],
     "thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2022/11/16/%ED%9E%90%EB%A7%88%EB%A3%A801.png",
     "gallery_urls": [
       "https://tourlinks.co.kr/warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2022/11/16/%ED%9E%90%EB%A7%88%EB%A3%A804.jpg",
@@ -8928,7 +8903,8 @@
     "onsite_fee_summary": "현장 지불 · 카트비 100,000원 · 캐디피 150,000원 (18홀/팀)",
     "excludes": [
       "현장 지불 · 카트비 100,000원 · 캐디피 150,000원 (18홀/팀)"
-    ]
+    ],
+    "hotel_verified_source": "https://www.hillmaru.com"
   },
   {
     "uid": "giantgolf_37",
@@ -9298,7 +9274,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": null,
+    "hotel": "강동리조트 (강동 패밀리콘도·프라이빗콘도)",
     "room_assignment": "4인실 1객",
     "price_min": 320000,
     "price_raw": "327,500원~ (캘린더 최저 32만)",
@@ -9395,10 +9371,8 @@
       "2027-02-28"
     ],
     "badges": [],
-    "d053_status": "REVIEW_HOLD",
-    "d053_flags": [
-      "HOTEL_UNCLEAR"
-    ],
+    "d053_status": "PASS",
+    "d053_flags": [],
     "thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2023/03/13/KakaoTalk_20230313_150425231_%EC%88%98%EC%A0%95.png",
     "gallery_urls": [
       "https://tourlinks.co.kr/warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2023/03/13/KakaoTalk_20230313_150424079_%EC%88%98%EC%A0%95.png",
@@ -9425,7 +9399,8 @@
     "onsite_fee_summary": "현장 지불 · 카트비 100,000원 · 캐디피 150,000원 (18홀/팀)",
     "excludes": [
       "현장 지불 · 카트비 100,000원 · 캐디피 150,000원 (18홀/팀)"
-    ]
+    ],
+    "hotel_verified_source": "https://www.kangdongcnl.com"
   },
   {
     "uid": "giantgolf_34",
@@ -9674,7 +9649,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": null,
+    "hotel": "오션비치 리조트 (오션비치 콘도미니엄)",
     "room_assignment": "4인실 1객",
     "price_min": 345000,
     "price_raw": "345,000원 ~",
@@ -9744,10 +9719,8 @@
       "2027-01-31"
     ],
     "badges": [],
-    "d053_status": "REVIEW_HOLD",
-    "d053_flags": [
-      "HOTEL_UNCLEAR"
-    ],
+    "d053_status": "PASS",
+    "d053_flags": [],
     "thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2023/03/10/_%EC%9D%BC%EC%A0%95%ED%91%9C02_%EB%B3%B4%EC%A0%95.png",
     "gallery_urls": [
       "https://tourlinks.co.kr/warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2023/03/16/%287%29_%EC%88%98%EC%A0%95.png",
@@ -9774,7 +9747,8 @@
     "onsite_fee_summary": "현장 지불 · 카트비 100,000원 · 캐디피 150,000원 (18홀/팀)",
     "excludes": [
       "현장 지불 · 카트비 100,000원 · 캐디피 150,000원 (18홀/팀)"
-    ]
+    ],
+    "hotel_verified_source": "http://www.oceanbeachcc.com"
   },
   {
     "uid": "giantgolf_19136",
@@ -9847,7 +9821,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": null,
+    "hotel": "해운대비치 레스트필드 (더캐슬 해운대비치 골프빌리지)",
     "room_assignment": "4인실 1객",
     "price_min": 375000,
     "price_raw": "395,000원 ~ (캘린더 최저 37.5만)",
@@ -9944,10 +9918,8 @@
       "2027-02-28"
     ],
     "badges": [],
-    "d053_status": "REVIEW_HOLD",
-    "d053_flags": [
-      "HOTEL_UNCLEAR"
-    ],
+    "d053_status": "PASS",
+    "d053_flags": [],
     "thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2025/08/13/%28%ED%88%AC%EC%96%B4%EC%83%81%ED%92%88%20%EB%A6%AC%ED%97%88%EC%84%A4%20%EB%B0%B4%EB%93%9C%29_%EC%82%AC%EC%A7%84_20230612_2.jpg",
     "gallery_urls": [
       "https://tourlinks.co.kr/warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2025/08/13/%28%ED%88%AC%EC%96%B4%EC%83%81%ED%92%88%20%EB%A6%AC%ED%97%88%EC%84%A4%20%EB%B0%B4%EB%93%9C%29_%EC%82%AC%EC%A7%84_20230612_12.jpg",
@@ -9974,7 +9946,8 @@
     "onsite_fee_summary": "현장 지불 · 카트비 110,000원 · 캐디피 150,000원 (18홀/팀)",
     "excludes": [
       "현장 지불 · 카트비 110,000원 · 캐디피 150,000원 (18홀/팀)"
-    ]
+    ],
+    "hotel_verified_source": "https://hb-restfield.com/"
   },
   {
     "uid": "tourlinks_43",
@@ -9992,7 +9965,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": null,
+    "hotel": "블루원 상주 골프텔",
     "room_assignment": "2인실 2객",
     "price_min": 441000,
     "price_raw": "441,000원 ~",
@@ -10062,10 +10035,8 @@
       "2027-01-31"
     ],
     "badges": [],
-    "d053_status": "REVIEW_HOLD",
-    "d053_flags": [
-      "HOTEL_UNCLEAR"
-    ],
+    "d053_status": "PASS",
+    "d053_flags": [],
     "thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2023/02/21/hp_%EB%B8%94%EB%A3%A8%EC%9B%90-2302210%EC%8D%B8%EB%84%A4%EC%9D%BC.jpg",
     "gallery_urls": [
       "https://tourlinks.co.kr/warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2023/03/08/21.jpg",
@@ -10092,7 +10063,8 @@
     "onsite_fee_summary": "현장 지불 · 카트비 100,000원 · 캐디피 150,000원 (18홀/팀)",
     "excludes": [
       "현장 지불 · 카트비 100,000원 · 캐디피 150,000원 (18홀/팀)"
-    ]
+    ],
+    "hotel_verified_source": "https://sj.blueone.com"
   },
   {
     "uid": "giantgolf_26930",
@@ -11020,7 +10992,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": null,
+    "hotel": "호텔 다향",
     "room_assignment": "4인실 1객",
     "price_min": 209000,
     "price_raw": "249,000원~ (캘린더 최저 20.9만)",
@@ -11117,10 +11089,8 @@
       "2027-02-28"
     ],
     "badges": [],
-    "d053_status": "REVIEW_HOLD",
-    "d053_flags": [
-      "HOTEL_UNCLEAR"
-    ],
+    "d053_status": "PASS",
+    "d053_flags": [],
     "thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2023/03/20/KakaoTalk_20230317_171851727_03.jpg",
     "gallery_urls": [
       "https://tourlinks.co.kr/warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2023/03/20/KakaoTalk_20230317_171851727.jpg",
@@ -11148,7 +11118,8 @@
     "onsite_fee_summary": "현장 지불 · 카트비 100,000원 · 캐디피 150,000원 (18홀/팀)",
     "excludes": [
       "현장 지불 · 카트비 100,000원 · 캐디피 150,000원 (18홀/팀)"
-    ]
+    ],
+    "hotel_verified_source": "https://www.bosungcc.co.kr"
   },
   {
     "uid": "giantgolf_3586",
@@ -11518,7 +11489,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": null,
+    "hotel": "Stay 선운 (스테이 선운)",
     "room_assignment": "4인실 1객",
     "price_min": 215000,
     "price_raw": "235,000원~ (캘린더 최저 21.5만)",
@@ -11615,10 +11586,8 @@
       "2027-02-28"
     ],
     "badges": [],
-    "d053_status": "REVIEW_HOLD",
-    "d053_flags": [
-      "HOTEL_UNCLEAR"
-    ],
+    "d053_status": "PASS",
+    "d053_flags": [],
     "thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2025/08/13/%28%ED%88%AC%EC%96%B4%EC%83%81%ED%92%88%20%EB%A6%AC%ED%97%88%EC%84%A4%20%EB%B0%B4%EB%93%9C%29_%EC%82%AC%EC%A7%84_20230604_5.png",
     "gallery_urls": [
       "https://tourlinks.co.kr/warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2025/08/13/%28%ED%88%AC%EC%96%B4%EC%83%81%ED%92%88%20%EB%A6%AC%ED%97%88%EC%84%A4%20%EB%B0%B4%EB%93%9C%29_%EC%82%AC%EC%A7%84_20230604_14.png",
@@ -11646,7 +11615,8 @@
     "onsite_fee_summary": "현장 지불 · 카트비 100,000원 · 캐디피 150,000원 (18홀/팀)",
     "excludes": [
       "현장 지불 · 카트비 100,000원 · 캐디피 150,000원 (18홀/팀)"
-    ]
+    ],
+    "hotel_verified_source": "https://www.golfzoncounty.com/sunwoon/main"
   },
   {
     "uid": "giantgolf_21265",
@@ -11948,7 +11918,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": null,
+    "hotel": "웨스트오션CC 골프텔",
     "room_assignment": "4인실 or 2인실 현장배정",
     "price_min": 225000,
     "price_raw": "255,000원~ (캘린더 최저 22.5만)",
@@ -12045,11 +12015,8 @@
       "2027-02-28"
     ],
     "badges": [],
-    "d053_status": "REVIEW_HOLD",
-    "d053_flags": [
-      "HOTEL_UNCLEAR",
-      "ROOM_UNCLEAR"
-    ],
+    "d053_status": "PASS",
+    "d053_flags": [],
     "thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2023/02/21/hp_%EC%9B%A8%EC%8A%A4%ED%8A%B8%EC%98%A4%EC%85%98-230221-3.jpg",
     "gallery_urls": [
       "https://tourlinks.co.kr/warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2023/03/08/ocean05_01.jpg",
@@ -12077,7 +12044,8 @@
     "onsite_fee_summary": "현장 지불 · 카트비 80,000원 · 캐디피 150,000원 (18홀/팀)",
     "excludes": [
       "현장 지불 · 카트비 80,000원 · 캐디피 150,000원 (18홀/팀)"
-    ]
+    ],
+    "hotel_verified_source": "https://www.westoceancc.co.kr"
   },
   {
     "uid": "tourlinks_73",
@@ -12095,7 +12063,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": null,
+    "hotel": "아크로 컨트리 클럽 호텔",
     "room_assignment": "2인실 2객",
     "price_min": 225000,
     "price_raw": "235,000원~ (캘린더 최저 22.5만)",
@@ -12192,10 +12160,8 @@
       "2027-02-28"
     ],
     "badges": [],
-    "d053_status": "REVIEW_HOLD",
-    "d053_flags": [
-      "HOTEL_UNCLEAR"
-    ],
+    "d053_status": "PASS",
+    "d053_flags": [],
     "thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2023/04/18/hp_%ED%88%AC%EC%96%B4%EB%A7%81%EC%8A%A4_%EC%95%84%ED%81%AC%EB%A1%9C.jpg",
     "gallery_urls": [
       "https://tourlinks.co.kr/warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2023/04/18/hp_%ED%88%AC%EC%96%B4%EB%A7%81%EC%8A%A4_-1%20%281%29.jpg",
@@ -12223,7 +12189,8 @@
     "onsite_fee_summary": "현장 지불 · 카트비 100,000원 · 캐디피 150,000원 (18홀/팀)",
     "excludes": [
       "현장 지불 · 카트비 100,000원 · 캐디피 150,000원 (18홀/팀)"
-    ]
+    ],
+    "hotel_verified_source": "http://www.acrogolf.co.kr/html/facilities/facilities_07.asp"
   },
   {
     "uid": "giantgolf_56",
@@ -12737,7 +12704,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": null,
+    "hotel": "르오네뜨CC SUITE & VILLA 골프텔",
     "room_assignment": "2인실 2객",
     "price_min": 245000,
     "price_raw": "245,000원~",
@@ -12834,10 +12801,8 @@
       "2027-02-28"
     ],
     "badges": [],
-    "d053_status": "REVIEW_HOLD",
-    "d053_flags": [
-      "HOTEL_UNCLEAR"
-    ],
+    "d053_status": "PASS",
+    "d053_flags": [],
     "thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2025/11/13/DJI_20240815001907_0504_D.jpg",
     "gallery_urls": [
       "https://tourlinks.co.kr/warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2025/11/13/CC%20SUITE%20%26%20VILLA%20_%20villa%20%EC%86%8C%EA%B0%9C_%ED%8E%98%EC%9D%B4%EC%A7%80_07.jpg",
@@ -12865,7 +12830,8 @@
     "onsite_fee_summary": "현장 지불 · 카트비 100,000원 · 캐디피 150,000원 (18홀/팀)",
     "excludes": [
       "현장 지불 · 카트비 100,000원 · 캐디피 150,000원 (18홀/팀)"
-    ]
+    ],
+    "hotel_verified_source": "https://www.lehonnetecc.com/room/villa.asp"
   },
   {
     "uid": "giantgolf_5",
@@ -12938,7 +12904,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": null,
+    "hotel": "다산베아채 리조트",
     "room_assignment": "4인실 1객",
     "price_min": 248000,
     "price_raw": "263,000원~ (캘린더 최저 24.8만)",
@@ -13035,10 +13001,8 @@
       "2027-02-28"
     ],
     "badges": [],
-    "d053_status": "REVIEW_HOLD",
-    "d053_flags": [
-      "HOTEL_UNCLEAR"
-    ],
+    "d053_status": "PASS",
+    "d053_flags": [],
     "thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2025/12/16/KakaoTalk_20251215_141622878_11%20%283%29.jpg",
     "gallery_urls": [
       "https://tourlinks.co.kr/warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2025/12/16/jpg (2).jpeg",
@@ -13065,7 +13029,8 @@
     "onsite_fee_summary": "현장 지불 · 카트비 100,000원 · 캐디피 150,000원 (18홀/팀)",
     "excludes": [
       "현장 지불 · 카트비 100,000원 · 캐디피 150,000원 (18홀/팀)"
-    ]
+    ],
+    "hotel_verified_source": "https://www.beachegolf.com/html/resort01.asp"
   },
   {
     "uid": "giantgolf_76",
@@ -14478,7 +14443,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": null,
+    "hotel": "내장산골프앤리조트 리조트(Village)",
     "room_assignment": "4인실 1객",
     "price_min": 275000,
     "price_raw": "295,000원~ (캘린더 최저 27.5만)",
@@ -14575,10 +14540,8 @@
       "2027-02-28"
     ],
     "badges": [],
-    "d053_status": "REVIEW_HOLD",
-    "d053_flags": [
-      "HOTEL_UNCLEAR"
-    ],
+    "d053_status": "PASS",
+    "d053_flags": [],
     "thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2023/03/08/%EB%82%B4%EC%9E%A5%EC%82%B0.jpg",
     "gallery_urls": [
       "https://tourlinks.co.kr/warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2023/03/08/04.png",
@@ -14605,7 +14568,8 @@
     "onsite_fee_summary": "현장 지불 · 카트비 100,000원 · 캐디피 150,000원 (18홀/팀)",
     "excludes": [
       "현장 지불 · 카트비 100,000원 · 캐디피 150,000원 (18홀/팀)"
-    ]
+    ],
+    "hotel_verified_source": "https://www.naejangsancc.com/guide/resortInfo"
   },
   {
     "uid": "giantgolf_3584",
@@ -14823,7 +14787,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": null,
+    "hotel": "디오션 호텔 & 콘도",
     "room_assignment": "2인실 2객",
     "price_min": 300000,
     "price_raw": "375,000원~ (캘린더 최저 30만)",
@@ -14920,10 +14884,8 @@
       "2027-02-28"
     ],
     "badges": [],
-    "d053_status": "REVIEW_HOLD",
-    "d053_flags": [
-      "HOTEL_UNCLEAR"
-    ],
+    "d053_status": "PASS",
+    "d053_flags": [],
     "thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2026/02/03/2%EB%B2%88%ED%99%80-2_tiny.jpg",
     "gallery_urls": [
       "https://tourlinks.co.kr/warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2023/05/23/- 최종.jpg",
@@ -14951,7 +14913,8 @@
     "onsite_fee_summary": "현장 지불 · 카트비 100,000원 · 캐디피 150,000원 (18홀/팀)",
     "excludes": [
       "현장 지불 · 카트비 100,000원 · 캐디피 150,000원 (18홀/팀)"
-    ]
+    ],
+    "hotel_verified_source": "https://www.theoceanresort.co.kr/country/Golf"
   },
   {
     "uid": "giantgolf_19199",
@@ -15033,7 +14996,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": null,
+    "hotel": "무주덕유산리조트 가족호텔 · 호텔티롤",
     "room_assignment": "2인실 2객 (4인실 변경시 요금 인하)",
     "price_min": 347750,
     "price_raw": "347,750원~ (캘린더 별도문의)",
@@ -15103,10 +15066,8 @@
       "2027-01-31"
     ],
     "badges": [],
-    "d053_status": "REVIEW_HOLD",
-    "d053_flags": [
-      "HOTEL_UNCLEAR"
-    ],
+    "d053_status": "PASS",
+    "d053_flags": [],
     "thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2023/03/09/4444.png",
     "gallery_urls": [
       "https://tourlinks.co.kr/warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2023/03/08/KakaoTalk_20230308_172155887.jpg",
@@ -15134,7 +15095,8 @@
     "onsite_fee_summary": "현장 지불 · 카트비 100,000원 · 캐디피 150,000원 (18홀/팀)",
     "excludes": [
       "현장 지불 · 카트비 100,000원 · 캐디피 150,000원 (18홀/팀)"
-    ]
+    ],
+    "hotel_verified_source": "https://www.mdysresort.com/golf/intro_golf.asp"
   },
   {
     "uid": "tourlinks_37",
@@ -15152,7 +15114,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": null,
+    "hotel": "포라이즌 골프텔 (힐링하우스)",
     "room_assignment": "2인실 2객",
     "price_min": 370000,
     "price_raw": "370,000원~",
@@ -15249,10 +15211,8 @@
       "2027-02-28"
     ],
     "badges": [],
-    "d053_status": "REVIEW_HOLD",
-    "d053_flags": [
-      "HOTEL_UNCLEAR"
-    ],
+    "d053_status": "PASS",
+    "d053_flags": [],
     "thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2023/01/11/p1.png",
     "gallery_urls": [
       "https://tourlinks.co.kr/warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2023/01/11/p3.png",
@@ -15280,7 +15240,8 @@
     "onsite_fee_summary": "현장 지불 · 카트비 100,000원 · 캐디피 150,000원 (18홀/팀)",
     "excludes": [
       "현장 지불 · 카트비 100,000원 · 캐디피 150,000원 (18홀/팀)"
-    ]
+    ],
+    "hotel_verified_source": "https://www.fourizon.co.kr/custom-menu/740"
   },
   {
     "uid": "giantgolf_7479",
@@ -15642,7 +15603,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": null,
+    "hotel": "세이지우드 여수경도 콘도미니엄",
     "room_assignment": "4인실 1객",
     "price_min": 429000,
     "price_raw": "429,000원~",
@@ -15739,10 +15700,8 @@
       "2027-02-28"
     ],
     "badges": [],
-    "d053_status": "REVIEW_HOLD",
-    "d053_flags": [
-      "HOTEL_UNCLEAR"
-    ],
+    "d053_status": "PASS",
+    "d053_flags": [],
     "thumbnail_url": "https://tourlinks.co.kr//warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2023/10/13/3d9522aedf1043a4b77868f3d23ed3b920230406133001.png",
     "gallery_urls": [
       "https://tourlinks.co.kr/warehouse/erp/c81e728d9d4c2f636f067f89cc14862c/B2CProduct/2023/10/13/fd955819c0ae4b1983cdd30ddede2c5420230406133001.png",
@@ -15770,7 +15729,8 @@
     "onsite_fee_summary": "현장 지불 · 카트비 120,000원 · 캐디피 150,000원 (18홀/팀)",
     "excludes": [
       "현장 지불 · 카트비 120,000원 · 캐디피 150,000원 (18홀/팀)"
-    ]
+    ],
+    "hotel_verified_source": "https://www.sagewood.co.kr/yeosu/room"
   },
   {
     "uid": "giantgolf_641",
