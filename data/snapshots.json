@@ -1,9 +1,9 @@
 [
   {
     "date": "2026-11-30",
-    "count": 199,
-    "tourlinks_count": 70,
-    "giantgolf_count": 129,
+    "count": 156,
+    "tourlinks_count": 62,
+    "giantgolf_count": 94,
     "json": "./data/history/2026-11-30/products.json",
     "csv": "./data/history/2026-11-30/products.csv"
   }

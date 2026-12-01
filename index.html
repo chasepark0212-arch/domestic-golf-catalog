@@ -73,7 +73,7 @@
           <label class="filter-label" for="priceFilter">가격대 (비회원가)</label>
           <select id="priceFilter" class="filter-select">
             <option value="all">전체</option>
-            <option value="under30">30만원 미만</option>
+            <option value="20to30">20~30만원</option>
             <option value="30to45">30~45만원</option>
             <option value="45to60">45~60만원</option>
             <option value="over60">60만원 이상</option>
@@ -90,14 +90,13 @@
           </select>
         </div>
         <div class="filter-group">
-          <label class="filter-label" for="conditionFilter">캐디 / 인원 조건</label>
+          <label class="filter-label" for="conditionFilter">캐디 / 구장 조건</label>
           <select id="conditionFilter" class="filter-select">
             <option value="all">전체</option>
             <option value="4p_caddie">4인 1팀 · 양일 캐디</option>
-            <option value="2p_only">2인 단독</option>
-            <option value="no_caddie">노캐디/셀프</option>
             <option value="partial_caddie">일부 노캐디 (선택)</option>
-            <option value="multi_course">2색 골프</option>
+            <option value="same_course">단일 구장 (36홀)</option>
+            <option value="multi_course">2색 골프 (정상)</option>
           </select>
         </div>
         <button id="resetBtn" class="reset-btn" type="button">초기화</button>
@@ -244,7 +243,7 @@
           if (p !== null) return false;
         } else if (p === null) {
           return false;
-        } else if (state.price === 'under30' && !(p < 300000)) return false;
+        } else if (state.price === '20to30' && !(p >= 200000 && p < 300000)) return false;
         else if (state.price === '30to45' && !(p >= 300000 && p < 450000)) return false;
         else if (state.price === '45to60' && !(p >= 450000 && p < 600000)) return false;
         else if (state.price === 'over60' && !(p >= 600000)) return false;
@@ -253,15 +252,12 @@
       if (state.d053 !== 'all' && item.d053_status !== state.d053) return false;
 
       if (state.condition !== 'all') {
-        const is2p = item.team_size === '2인 단독' || (item.badges || []).includes('2인단독');
-        const isNoCad = item.caddie_condition === '노캐디/셀프';
         const isPartialCad = item.caddie_condition === '일부 노캐디';
         const isMulti = item.same_course_both_days === false || (item.golf_courses || []).length > 1;
         if (state.condition === '4p_caddie') {
-          if (is2p || item.caddie_condition !== '양일 캐디 동반') return false;
-        } else if (state.condition === '2p_only' && !is2p) return false;
-        else if (state.condition === 'no_caddie' && !isNoCad) return false;
-        else if (state.condition === 'partial_caddie' && !isPartialCad) return false;
+          if (item.caddie_condition !== '양일 캐디 동반') return false;
+        } else if (state.condition === 'partial_caddie' && !isPartialCad) return false;
+        else if (state.condition === 'same_course' && isMulti) return false;
         else if (state.condition === 'multi_course' && !isMulti) return false;
       }
 
