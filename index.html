@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
   <title>국내 1박 2일 골프상품 카탈로그 (내부 참고용)</title>
-  <link rel="stylesheet" href="./style.css?v=20261201-onsite" />
+  <link rel="stylesheet" href="./style.css?v=20261202-compare" />
 </head>
 <body>
   <header class="site-header">
@@ -14,10 +14,14 @@
         <div class="brand-mark" aria-hidden="true">G</div>
         <div class="brand-text">
           <h1 class="brand-title">국내 1박 2일 골프상품 카탈로그</h1>
-          <div class="brand-sub">투어링스 · 자이언트골프 국내 6개 권역 통합 비교 (내부 참고용)</div>
+          <div class="brand-sub">투어링스 · 자이언트골프 국내 6개 권역 통합 비교 · 원본/재촬영 퀄리티 검수</div>
         </div>
       </div>
       <div class="header-actions">
+        <div class="view-toggle" role="group" aria-label="이미지 보기 모드">
+          <button type="button" class="toggle-btn active" data-view="reshoot">재촬영본</button>
+          <button type="button" class="toggle-btn" data-view="original">원본</button>
+        </div>
         <div class="snapshot-wrap">
           <label class="snapshot-label" for="snapshotSelect">수집일</label>
           <select id="snapshotSelect" class="snapshot-select" aria-label="수집 스냅샷 날짜 선택"></select>
@@ -25,23 +29,17 @@
         <a id="csvDownloadBtn" class="csv-btn" href="./data/products.csv" download="domestic_golf_1n2d_products.csv">CSV 다운로드</a>
       </div>
     </div>
+    <nav class="region-nav" aria-label="국내 권역 탭">
+      <div class="container region-tabs" id="regionTabs"></div>
+    </nav>
   </header>
 
-  <nav class="region-nav" aria-label="권역 카테고리">
-    <div id="regionTabs" class="container region-tabs"></div>
-  </nav>
-
   <main class="container main-content">
-    <section class="stats-bar" aria-label="수집 요약 통계">
+    <section class="stats-bar" aria-label="수집 통계 요약">
       <div class="stat-card">
         <div class="stat-label">표시 상품 수</div>
-        <div id="statCount" class="stat-value accent">-</div>
+        <div id="statCount" class="stat-value">-</div>
         <div id="statD053" class="stat-sub">-</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">사이트별 비중</div>
-        <div id="statSplit" class="stat-value">-</div>
-        <div id="statSplitSub" class="stat-sub">투어링스 vs 자이언트골프</div>
       </div>
       <div class="stat-card">
         <div class="stat-label">평균 최저가 (1인 비회원가)</div>
@@ -51,7 +49,12 @@
       <div class="stat-card">
         <div class="stat-label">최저가 ~ 최고가</div>
         <div id="statMinMax" class="stat-value">-</div>
-        <div class="stat-sub">가격 표기 상품 기준</div>
+        <div id="statSplitSub" class="stat-sub">가격 표기 상품 기준</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">재촬영 진행률 (대표 / 갤러리)</div>
+        <div id="statReshoot" class="stat-value accent">-</div>
+        <div id="statReshootSub" class="stat-sub">-</div>
       </div>
     </section>
 
@@ -103,7 +106,16 @@
     </section>
 
     <div class="sort-bar">
-      <div id="resultSummary" class="result-summary">데이터를 불러오는 중입니다...</div>
+      <div class="sort-left">
+        <div id="resultSummary" class="result-summary">데이터를 불러오는 중입니다...</div>
+        <div class="qa-toolbar" id="qaToolbar">
+          <button type="button" class="btn-qa-filter" id="qaFilterBtn" title="재촬영 필요로 표시한 상품만 보기">
+            재촬영 필요 <strong id="qaFlagCount">0</strong>건
+          </button>
+          <button type="button" class="btn-qa-copy" id="qaCopyBtn" disabled>목록 복사</button>
+          <button type="button" class="btn-qa-clear" id="qaClearBtn" hidden>전체 해제</button>
+        </div>
+      </div>
       <div id="sortButtons" class="sort-buttons" role="group" aria-label="정렬 기준">
         <button class="sort-btn active" type="button" data-sort="price_asc">낮은 가격순</button>
         <button class="sort-btn" type="button" data-sort="price_desc">높은 가격순</button>
@@ -122,22 +134,82 @@
         <span> · </span>
         <span id="footerDate">수집일: -</span>
       </div>
-      <div class="footer-notice">마이티골프 자체 소개 문구 적용 완료 · 내부 참고용</div>
+      <div class="footer-notice">마이티골프 자체 소개 · 현장 지불 정상가 · 카드를 클릭하면 원본 vs 재촬영본 비교 모달이 열립니다</div>
     </div>
   </footer>
 
+  <!-- 원본 vs 재촬영본 비교 + 상품 상세 통합 모달 -->
   <div class="detail-modal-backdrop" id="detailModalBackdrop" aria-hidden="true">
-    <div class="detail-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="detail-modal compare-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <div class="modal-header">
         <div class="modal-title-wrap">
           <span class="modal-badge" id="modalBadge"></span>
           <h2 class="modal-title" id="modalTitle"></h2>
         </div>
-        <button type="button" class="modal-close" id="modalCloseBtn" aria-label="닫기">&times;</button>
+        <div class="modal-header-actions">
+          <a class="btn-origin-link" id="modalDetailLink" href="#" target="_blank" rel="noopener noreferrer">원본 페이지 ↗</a>
+          <button type="button" class="modal-close" id="modalCloseBtn" aria-label="닫기">&times;</button>
+        </div>
       </div>
+
       <div class="modal-body">
-        <img class="modal-hero" id="modalHero" src="" alt="" referrerpolicy="no-referrer" />
+        <div class="compare-topbar">
+          <div class="compare-photo-meta">
+            <span class="photo-index-pill" id="photoIndexPill">1 / 1</span>
+            <span class="photo-role-pill" id="photoRolePill">대표 썸네일</span>
+            <code class="photo-key-code" id="photoKeyCode">img_001</code>
+            <span class="photo-status-pill" id="photoStatusPill">재촬영 완료</span>
+          </div>
+          <div class="compare-actions">
+            <button type="button" class="btn-flag-photo" id="modalFlagBtn">
+              <span class="flag-icon" aria-hidden="true">⚑</span>
+              <span id="modalFlagBtnText">재촬영 필요 표시</span>
+            </button>
+            <button type="button" class="btn-nav-photo" id="prevPhotoBtn" aria-label="이전 사진">← 이전</button>
+            <button type="button" class="btn-nav-photo" id="nextPhotoBtn" aria-label="다음 사진">다음 →</button>
+          </div>
+        </div>
+
+        <div class="compare-stage">
+          <figure class="compare-pane">
+            <figcaption class="pane-header">
+              <span class="pane-badge orig">원본 (Original)</span>
+              <a class="pane-raw-link" id="origRawLink" href="#" target="_blank" rel="noopener noreferrer">새 탭 크게 보기</a>
+            </figcaption>
+            <div class="pane-img-box">
+              <img id="compareOrigImg" src="" alt="원본 사진" referrerpolicy="no-referrer" />
+            </div>
+          </figure>
+
+          <figure class="compare-pane">
+            <figcaption class="pane-header">
+              <span class="pane-badge reshoot" id="reshootPaneBadge">재촬영본 (Multi-Angle)</span>
+              <a class="pane-raw-link" id="reshootRawLink" href="#" target="_blank" rel="noopener noreferrer">새 탭 크게 보기</a>
+            </figcaption>
+            <div class="pane-img-box" id="reshootImgBox">
+              <img id="compareReshootImg" src="" alt="재촬영본 사진" />
+              <div class="pane-pending-state" id="reshootPendingState" hidden>
+                <strong>재촬영 대기 중</strong>
+                <span>예약된 배치에서 자동으로 다른 각도 촬영·워터마크 제거가 진행됩니다.</span>
+              </div>
+            </div>
+          </figure>
+        </div>
+
+        <div class="filmstrip-section">
+          <div class="filmstrip-head">
+            <span class="filmstrip-label">이 상품의 전체 사진 (<span id="filmstripCount">0</span>장) · 키보드 <code>←</code> <code>→</code> 이동 / <code>ESC</code> 닫기</span>
+            <div class="filmstrip-legend">
+              <span><i class="dot done"></i>재촬영 완료</span>
+              <span><i class="dot pending"></i>대기 중</span>
+              <span><i class="dot flagged"></i>재촬영 필요</span>
+            </div>
+          </div>
+          <div class="filmstrip" id="modalFilmstrip"></div>
+        </div>
+
         <div class="modal-specs" id="modalSpecs"></div>
+
         <div class="modal-section">
           <div class="modal-section-head">
             <h3 class="modal-section-title">마이티골프 상품 소개</h3>
@@ -145,6 +217,7 @@
           </div>
           <p class="modal-intro-box" id="modalIntro"></p>
         </div>
+
         <div class="modal-section">
           <h3 class="modal-section-title">SEO 메타 정보</h3>
           <div class="modal-seo-box">
@@ -153,15 +226,22 @@
           </div>
         </div>
       </div>
+
       <div class="modal-footer">
-        <a class="btn-modal-link" id="modalDetailLink" href="#" target="_blank" rel="noopener noreferrer">원본 참고 페이지 열기 ↗</a>
-        <button type="button" class="btn-modal-close" id="modalCloseFooterBtn">닫기</button>
+        <div class="modal-footer-info" id="modalFooterInfo"></div>
+        <div class="modal-footer-actions">
+          <button type="button" class="btn-qa-copy" id="modalCopyFlagsBtn" disabled>재촬영 필요 목록 복사 (<span id="modalFlagTotal">0</span>건)</button>
+          <button type="button" class="btn-modal-close" id="modalCloseFooterBtn">닫기</button>
+        </div>
       </div>
     </div>
   </div>
 
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
   <script>
     const REGIONS = ['전체', '경기', '강원', '충청', '경상', '전라', '제주'];
+    const QA_STORAGE_KEY = 'domestic_golf_qa_reshoot_flags_v1';
 
     const D053_LABELS = {
       PASS: 'D-053 통과',
@@ -171,6 +251,7 @@
 
     const FLAG_LABELS = {
       UNDER_300K: '30만원 미만',
+      UNDER_200K: '20만원 미만',
       INQUIRY_ONLY: '요금 별도문의',
       MULTI_COURSE: '2색/상이구장',
       NON_36_HOLES: '36홀 아님',
@@ -179,9 +260,19 @@
       NO_CADDIE: '노캐디/셀프',
       OPTIONAL_NO_CADDIE: '일부 셀프선택',
       HOTEL_UNCLEAR: '숙소명 미기재/상이',
-      ROOM_UNCLEAR: '객실배정 불명확',
+      ROOM_UNCLEAR: '외부숙소 객실배정',
       EXTRA_COST_AMOUNT_MISSING: '현장비용 금액 미표기'
     };
+
+    function loadFlags() {
+      try {
+        const raw = localStorage.getItem(QA_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        return parsed && typeof parsed === 'object' ? parsed : {};
+      } catch (_) {
+        return {};
+      }
+    }
 
     const state = {
       snapshots: [],
@@ -193,7 +284,13 @@
       d053: 'all',
       condition: 'all',
       search: '',
-      sort: 'price_asc'
+      sort: 'price_asc',
+      viewMode: 'reshoot', // 'reshoot' | 'original'
+      flaggedOnly: false,
+      flags: loadFlags(),
+      modalProduct: null,
+      modalPhotos: [],
+      modalIndex: 0
     };
 
     const els = {
@@ -202,11 +299,12 @@
       regionTabs: document.getElementById('regionTabs'),
       statCount: document.getElementById('statCount'),
       statD053: document.getElementById('statD053'),
-      statSplit: document.getElementById('statSplit'),
-      statSplitSub: document.getElementById('statSplitSub'),
       statAvg: document.getElementById('statAvg'),
       statPricedCount: document.getElementById('statPricedCount'),
       statMinMax: document.getElementById('statMinMax'),
+      statSplitSub: document.getElementById('statSplitSub'),
+      statReshoot: document.getElementById('statReshoot'),
+      statReshootSub: document.getElementById('statReshootSub'),
       searchInput: document.getElementById('searchInput'),
       sourceFilter: document.getElementById('sourceFilter'),
       priceFilter: document.getElementById('priceFilter'),
@@ -218,6 +316,21 @@
       cardGrid: document.getElementById('cardGrid'),
       footerDate: document.getElementById('footerDate')
     };
+
+    function saveFlags() {
+      try {
+        localStorage.setItem(QA_STORAGE_KEY, JSON.stringify(state.flags));
+      } catch (_) {}
+      updateQaToolbar();
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.hidden = false;
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => { el.hidden = true; }, 2200);
+    }
 
     function formatWon(n) {
       if (typeof n !== 'number' || Number.isNaN(n)) return '-';
@@ -233,7 +346,108 @@
         .replace(/'/g, '&#39;');
     }
 
+    function isLocalReshoot(url) {
+      return typeof url === 'string' && url.startsWith('./assets/');
+    }
+
+    function extractPhotoKey(localUrl, fallbackId) {
+      if (isLocalReshoot(localUrl)) {
+        const m = localUrl.match(/\/([^/]+?)\.(?:jpg|jpeg|png|webp)$/i);
+        if (m) return m[1];
+      }
+      return fallbackId;
+    }
+
+    function buildProductPhotos(p) {
+      const photos = [];
+      const seenKeys = new Set();
+
+      const thumbLocal = p.thumbnail_url || '';
+      const thumbOrig = p.original_thumbnail_url || thumbLocal;
+      const thumbReshot = isLocalReshoot(thumbLocal);
+      const thumbKey = extractPhotoKey(thumbLocal, `thumb_${p.uid}`);
+      seenKeys.add(thumbKey);
+
+      photos.push({
+        key: thumbKey,
+        role: '대표 썸네일',
+        isReshot: thumbReshot,
+        localUrl: thumbReshot ? thumbLocal : '',
+        origUrl: thumbOrig,
+        uid: p.uid,
+        title: p.title
+      });
+
+      const gals = Array.isArray(p.gallery_urls) ? p.gallery_urls : [];
+      const origGals = Array.isArray(p.original_gallery_urls) ? p.original_gallery_urls : gals;
+
+      gals.forEach((gUrl, idx) => {
+        const oUrl = origGals[idx] || gUrl;
+        const reshot = isLocalReshoot(gUrl);
+        const key = extractPhotoKey(gUrl, `pending_${p.uid}_g${idx + 1}`);
+        if (seenKeys.has(key)) return;
+        seenKeys.add(key);
+        photos.push({
+          key,
+          role: `갤러리 #${idx + 1}`,
+          isReshot: reshot,
+          localUrl: reshot ? gUrl : '',
+          origUrl: oUrl,
+          uid: p.uid,
+          title: p.title
+        });
+      });
+
+      return photos;
+    }
+
+    function getProductPhotoStats(p) {
+      const photos = buildProductPhotos(p);
+      const done = photos.filter((x) => x.isReshot).length;
+      const flagged = photos.filter((x) => Boolean(state.flags[x.key])).length;
+      return { total: photos.length, done, flagged };
+    }
+
+    function updateQaToolbar() {
+      const count = Object.keys(state.flags).length;
+      document.getElementById('qaFlagCount').textContent = String(count);
+      document.getElementById('modalFlagTotal').textContent = String(count);
+      document.getElementById('qaCopyBtn').disabled = count === 0;
+      document.getElementById('modalCopyFlagsBtn').disabled = count === 0;
+      document.getElementById('qaClearBtn').hidden = count === 0;
+      document.getElementById('qaFilterBtn').classList.toggle('active', state.flaggedOnly);
+      document.getElementById('qaFilterBtn').classList.toggle('has-flags', count > 0);
+    }
+
+    async function copyFlaggedList() {
+      const entries = Object.values(state.flags);
+      if (!entries.length) return;
+      entries.sort((a, b) => a.key.localeCompare(b.key));
+      const lines = [
+        `[국내골프 재촬영 필요 목록 (${entries.length}건)]`,
+        ...entries.map((e) => `- ${e.key} | ${e.role} | ${e.title} (UID: ${e.uid})`)
+      ];
+      const text = lines.join('\n');
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(`재촬영 필요 ${entries.length}건 목록을 클립보드에 복사했습니다.`);
+      } catch (_) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(`재촬영 필요 ${entries.length}건 목록을 복사했습니다.`);
+      }
+    }
+
     function matchesNonRegionFilters(item) {
+      if (state.flaggedOnly) {
+        const pStats = getProductPhotoStats(item);
+        if (pStats.flagged === 0) return false;
+      }
+
       if (state.source !== 'all' && item.source_site !== state.source) return false;
 
       if (state.price !== 'all') {
@@ -267,6 +481,7 @@
           item.hotel || '',
           item.room_assignment || '',
           item.intro_copy || '',
+          item.onsite_fee_summary || '',
           ...(item.golf_courses || [])
         ].join(' ').toLowerCase();
         if (!hay.includes(q)) return false;
@@ -337,9 +552,8 @@
       const priced = list.map((x) => x.price_min).filter((v) => typeof v === 'number');
       els.statCount.textContent = `${total}개`;
       els.statD053.textContent = `통과 ${passCount} · 보류 ${holdCount} · 미달 ${exclCount}`;
-      els.statSplit.textContent = `투어링스 ${tlCount} · 자이언트 ${ggCount}`;
       els.statSplitSub.textContent = total
-        ? `투어링스 ${Math.round((tlCount / total) * 100)}% / 자이언트 ${Math.round((ggCount / total) * 100)}%`
+        ? `투어링스 ${tlCount} (${Math.round((tlCount / total) * 100)}%) · 자이언트 ${ggCount} (${Math.round((ggCount / total) * 100)}%)`
         : '조건에 맞는 상품 없음';
 
       if (priced.length > 0) {
@@ -355,7 +569,21 @@
         els.statMinMax.textContent = '-';
       }
 
-      els.resultSummary.innerHTML = `전체 ${state.products.length}개 중 <strong>${total}개</strong> 상품 표시`;
+      const thumbDone = list.filter((x) => isLocalReshoot(x.thumbnail_url)).length;
+      const thumbPct = total ? Math.round((thumbDone / total) * 100) : 0;
+      let galTotal = 0;
+      let galDone = 0;
+      list.forEach((x) => {
+        const gs = Array.isArray(x.gallery_urls) ? x.gallery_urls : [];
+        galTotal += gs.length;
+        galDone += gs.filter(isLocalReshoot).length;
+      });
+      const galPct = galTotal ? Math.round((galDone / galTotal) * 100) : 0;
+      els.statReshoot.textContent = `${thumbDone}/${total} (${thumbPct}%)`;
+      els.statReshootSub.textContent = `대표 ${thumbDone}/${total} · 갤러리 ${galDone}/${galTotal} (${galPct}%)`;
+
+      const modeLabel = state.viewMode === 'original' ? '원본 보기' : '재촬영본 보기';
+      els.resultSummary.innerHTML = `전체 ${state.products.length}개 중 <strong>${total}개</strong> 상품 · <span class="mode-tag ${state.viewMode}">${modeLabel}</span>`;
     }
 
     function renderCards(list) {
@@ -377,23 +605,25 @@
         const flagKor = (item.d053_flags || []).map((f) => FLAG_LABELS[f] || f);
         const flagTitle = flagKor.length ? flagKor.join(', ') : 'D-053 기준 충족';
 
+        const thumbReshot = isLocalReshoot(item.thumbnail_url);
+        const origThumb = item.original_thumbnail_url || item.thumbnail_url;
+        const displayImg = state.viewMode === 'original' ? origThumb : item.thumbnail_url;
+        const imgBadgeClass = state.viewMode === 'original' ? 'orig' : (thumbReshot ? 'reshoot' : 'pending');
+        const imgBadgeText = state.viewMode === 'original' ? '원본' : (thumbReshot ? '재촬영본' : '대기');
+
+        const pStats = getProductPhotoStats(item);
+        const flagPill = pStats.flagged > 0
+          ? `<span class="card-flag-pill">⚑ 재촬영 필요 ${pStats.flagged}</span>`
+          : '';
+
         const chips = [];
         chips.push(`<span class="chip chip-green">${escapeHtml(item.duration || '1박 2일')}</span>`);
         if (item.rounds) chips.push(`<span class="chip">${escapeHtml(item.rounds.replace(' (18홀×2)', ''))}</span>`);
-        if (item.team_size) {
-          const c = item.team_size.includes('2인 단독') ? 'chip chip-warn' : 'chip';
-          chips.push(`<span class="${c}">${escapeHtml(item.team_size)}</span>`);
-        }
-        if (item.caddie_condition) {
-          const c = item.caddie_condition.includes('노캐디') ? 'chip chip-alert' : 'chip';
-          chips.push(`<span class="${c}">${escapeHtml(item.caddie_condition)}</span>`);
-        }
-        if (item.same_course_both_days === false) {
-          chips.push(`<span class="chip chip-warn">2색골프</span>`);
-        }
-        if ((item.badges || []).includes('항공X')) {
-          chips.push(`<span class="chip">항공X</span>`);
-        }
+        if (item.team_size) chips.push(`<span class="chip">${escapeHtml(item.team_size)}</span>`);
+        if (item.caddie_condition) chips.push(`<span class="chip">${escapeHtml(item.caddie_condition)}</span>`);
+        if (item.same_course_both_days === false) chips.push(`<span class="chip chip-warn">2색골프</span>`);
+        if ((item.badges || []).includes('항공X')) chips.push(`<span class="chip">항공X</span>`);
+        chips.push(`<span class="chip ${pStats.done === pStats.total ? 'chip-green' : 'chip-progress'}">사진 ${pStats.done}/${pStats.total}</span>`);
 
         const priceHtml = item.price_min !== null
           ? `<div class="price-value">${formatWon(item.price_min)}~</div>`
@@ -409,11 +639,16 @@
         const onsiteTooltip = onsiteSources ? `현장 지불 정상가 (18홀/팀 기준)\n${onsiteSources}` : onsiteSummaryRaw;
 
         return `
-          <article class="product-card" role="button" tabindex="0" data-uid="${escapeHtml(item.uid)}">
+          <article class="product-card ${pStats.flagged > 0 ? 'has-flag' : ''}" role="button" tabindex="0" data-uid="${escapeHtml(item.uid)}" aria-label="${escapeHtml(item.title)} 원본·재촬영 비교 및 상세 열기">
             <div class="card-thumb-wrap">
-              <img class="card-thumb" src="${escapeHtml(item.thumbnail_url)}" alt="${escapeHtml(item.title)}" loading="lazy" referrerpolicy="no-referrer" />
+              <img class="card-thumb" src="${escapeHtml(displayImg)}" alt="${escapeHtml(item.title)}" loading="lazy" referrerpolicy="no-referrer" />
               <span class="badge-region-source source-${escapeHtml(item.source_site)}">${escapeHtml(regionBadge)}</span>
               <span class="badge-d053 status-${escapeHtml(item.d053_status)}" title="${escapeHtml(flagTitle)}">${escapeHtml(statusLabel)}</span>
+              ${flagPill}
+              <div class="card-compare-hint">
+                <span>클릭해 원본·재촬영 비교 (${pStats.done}/${pStats.total}장)</span>
+                <span class="hint-mode-badge ${imgBadgeClass}">${imgBadgeText}</span>
+              </div>
             </div>
             <div class="card-body">
               <h2 class="card-title">${escapeHtml(item.title)}</h2>
@@ -443,9 +678,14 @@
       }).join('');
     }
 
-    function openDetailModal(uid) {
-      const item = state.products.find(x => String(x.uid) === String(uid));
+    function openDetailModal(uid, startIdx = 0) {
+      const item = state.products.find((x) => String(x.uid) === String(uid));
       if (!item) return;
+
+      state.modalProduct = item;
+      state.modalPhotos = buildProductPhotos(item);
+      state.modalIndex = Math.max(0, Math.min(startIdx, state.modalPhotos.length - 1));
+
       const backdrop = document.getElementById('detailModalBackdrop');
       const regionBadge = item.sub_region
         ? `${item.region}(${item.sub_region}) · ${item.source_name}`
@@ -460,11 +700,8 @@
         ? `${formatWon(item.price_min)}~`
         : (item.price_raw || '요금문의');
 
-      document.getElementById('modalBadge').textContent = `${regionBadge} · ${item.uid}`;
+      document.getElementById('modalBadge').textContent = `${regionBadge} · ${item.uid} · ${D053_LABELS[item.d053_status] || item.d053_status}`;
       document.getElementById('modalTitle').textContent = item.title || '';
-      const hero = document.getElementById('modalHero');
-      hero.src = item.thumbnail_url || '';
-      hero.alt = item.title || '';
 
       const onsiteModalText = (item.onsite_fees && item.onsite_fees.length)
         ? item.onsite_fees.map((f) => `${f.course}: 카트 ${(f.cart_fee_18h || 0).toLocaleString('ko-KR')}원 · 캐디 ${(f.caddie_fee_18h || 0).toLocaleString('ko-KR')}원 (${f.source || '정상가'})`).join(' / ')
@@ -478,7 +715,7 @@
         { label: '현장 지불 (18홀/팀 정상가)', val: onsiteModalText },
         { label: '비회원 1인 최저가', val: priceText }
       ];
-      document.getElementById('modalSpecs').innerHTML = specs.map(s => `
+      document.getElementById('modalSpecs').innerHTML = specs.map((s) => `
         <div class="modal-spec-item">
           <span class="modal-spec-label">${escapeHtml(s.label)}</span>
           <span class="modal-spec-val">${escapeHtml(s.val)}</span>
@@ -493,16 +730,125 @@
       copyBtn.textContent = '문구 복사';
       copyBtn.dataset.copyText = item.intro_copy || '';
 
+      renderModalCompareView();
+
       backdrop.classList.add('open');
       backdrop.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
     }
 
+    function renderModalCompareView() {
+      const photos = state.modalPhotos;
+      if (!photos.length) return;
+      const cur = photos[state.modalIndex];
+      const isFlagged = Boolean(state.flags[cur.key]);
+
+      document.getElementById('photoIndexPill').textContent = `${state.modalIndex + 1} / ${photos.length}`;
+      document.getElementById('photoRolePill').textContent = cur.role;
+      document.getElementById('photoKeyCode').textContent = cur.key;
+
+      const statusPill = document.getElementById('photoStatusPill');
+      statusPill.textContent = cur.isReshot ? '재촬영 완료' : '재촬영 대기';
+      statusPill.className = `photo-status-pill ${cur.isReshot ? 'done' : 'pending'}`;
+
+      const flagBtn = document.getElementById('modalFlagBtn');
+      flagBtn.classList.toggle('flagged', isFlagged);
+      document.getElementById('modalFlagBtnText').textContent = isFlagged ? '재촬영 필요 표시됨 (해제)' : '재촬영 필요 표시';
+
+      document.getElementById('prevPhotoBtn').disabled = state.modalIndex === 0;
+      document.getElementById('nextPhotoBtn').disabled = state.modalIndex === photos.length - 1;
+
+      const origImg = document.getElementById('compareOrigImg');
+      origImg.src = cur.origUrl;
+      document.getElementById('origRawLink').href = cur.origUrl;
+
+      const reshootImg = document.getElementById('compareReshootImg');
+      const pendingState = document.getElementById('reshootPendingState');
+      const reshootRawLink = document.getElementById('reshootRawLink');
+      const reshootBadge = document.getElementById('reshootPaneBadge');
+
+      if (cur.isReshot) {
+        reshootImg.src = cur.localUrl;
+        reshootImg.hidden = false;
+        pendingState.hidden = true;
+        reshootRawLink.href = cur.localUrl;
+        reshootRawLink.hidden = false;
+        reshootBadge.textContent = '재촬영본 (Multi-Angle)';
+        reshootBadge.className = 'pane-badge reshoot';
+      } else {
+        reshootImg.hidden = true;
+        reshootImg.src = '';
+        pendingState.hidden = false;
+        reshootRawLink.hidden = true;
+        reshootBadge.textContent = '재촬영 대기 중';
+        reshootBadge.className = 'pane-badge pending';
+      }
+
+      document.getElementById('filmstripCount').textContent = String(photos.length);
+      const doneCount = photos.filter((x) => x.isReshot).length;
+      document.getElementById('modalFooterInfo').textContent =
+        `이 상품 사진 ${doneCount}/${photos.length}장 재촬영 완료 · 아쉽거나 워터마크가 남은 사진은 '재촬영 필요 표시' 후 한 번에 복사하세요.`;
+
+      const strip = document.getElementById('modalFilmstrip');
+      strip.innerHTML = photos.map((ph, idx) => {
+        const flg = Boolean(state.flags[ph.key]);
+        const thumbSrc = ph.isReshot ? ph.localUrl : ph.origUrl;
+        return `
+          <button
+            type="button"
+            class="film-item ${idx === state.modalIndex ? 'active' : ''} ${flg ? 'flagged' : ''}"
+            data-idx="${idx}"
+            title="${escapeHtml(ph.role)} (${escapeHtml(ph.key)})"
+          >
+            <img src="${escapeHtml(thumbSrc)}" alt="${escapeHtml(ph.role)}" loading="lazy" referrerpolicy="no-referrer" />
+            <span class="film-dot ${flg ? 'flagged' : (ph.isReshot ? 'done' : 'pending')}"></span>
+            <span class="film-caption">${idx === 0 ? '대표' : `#${idx}`}</span>
+          </button>
+        `;
+      }).join('');
+
+      strip.querySelectorAll('.film-item').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.modalIndex = Number(btn.dataset.idx);
+          renderModalCompareView();
+        });
+      });
+
+      const activeBtn = strip.querySelector('.film-item.active');
+      if (activeBtn) activeBtn.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+
+      updateQaToolbar();
+    }
+
+    function toggleCurrentPhotoFlag() {
+      const cur = state.modalPhotos[state.modalIndex];
+      if (!cur) return;
+      if (state.flags[cur.key]) {
+        delete state.flags[cur.key];
+        showToast(`${cur.key} 재촬영 필요 표시를 해제했습니다.`);
+      } else {
+        state.flags[cur.key] = {
+          key: cur.key,
+          uid: cur.uid,
+          title: cur.title,
+          role: cur.role,
+          localUrl: cur.localUrl,
+          origUrl: cur.origUrl
+        };
+        showToast(`${cur.key}을(를) 재촬영 필요 목록에 추가했습니다.`);
+      }
+      saveFlags();
+      renderModalCompareView();
+    }
+
     function closeDetailModal() {
       const backdrop = document.getElementById('detailModalBackdrop');
+      if (!backdrop.classList.contains('open')) return;
       backdrop.classList.remove('open');
       backdrop.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
+      state.modalProduct = null;
+      renderAll();
     }
 
     function renderAll() {
@@ -510,6 +856,7 @@
       const filtered = getFilteredProducts();
       renderStats(filtered);
       renderCards(filtered);
+      updateQaToolbar();
     }
 
     async function loadSnapshot(snap) {
@@ -543,6 +890,28 @@
     }
 
     // Event bindings
+    document.querySelectorAll('.toggle-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.viewMode = btn.dataset.view;
+        document.querySelectorAll('.toggle-btn').forEach((b) => b.classList.toggle('active', b === btn));
+        renderAll();
+      });
+    });
+
+    document.getElementById('qaFilterBtn').addEventListener('click', () => {
+      state.flaggedOnly = !state.flaggedOnly;
+      renderAll();
+    });
+    document.getElementById('qaCopyBtn').addEventListener('click', copyFlaggedList);
+    document.getElementById('modalCopyFlagsBtn').addEventListener('click', copyFlaggedList);
+    document.getElementById('qaClearBtn').addEventListener('click', () => {
+      state.flags = {};
+      state.flaggedOnly = false;
+      saveFlags();
+      renderAll();
+      showToast('재촬영 필요 목록을 모두 해제했습니다.');
+    });
+
     els.snapshotSelect.addEventListener('change', (e) => {
       const snap = state.snapshots[Number(e.target.value)];
       if (snap) loadSnapshot(snap);
@@ -587,6 +956,7 @@
       state.d053 = 'all';
       state.condition = 'all';
       state.search = '';
+      state.flaggedOnly = false;
       els.searchInput.value = '';
       els.sourceFilter.value = 'all';
       els.priceFilter.value = 'all';
@@ -606,14 +976,14 @@
 
     els.cardGrid.addEventListener('click', (e) => {
       const card = e.target.closest('.product-card');
-      if (card && card.dataset.uid) openDetailModal(card.dataset.uid);
+      if (card && card.dataset.uid) openDetailModal(card.dataset.uid, 0);
     });
     els.cardGrid.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         const card = e.target.closest('.product-card');
         if (card && card.dataset.uid) {
           e.preventDefault();
-          openDetailModal(card.dataset.uid);
+          openDetailModal(card.dataset.uid, 0);
         }
       }
     });
@@ -624,15 +994,40 @@
     });
     document.getElementById('modalCloseBtn').addEventListener('click', closeDetailModal);
     document.getElementById('modalCloseFooterBtn').addEventListener('click', closeDetailModal);
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && modalBackdrop.classList.contains('open')) closeDetailModal();
+    document.getElementById('prevPhotoBtn').addEventListener('click', () => {
+      if (state.modalIndex > 0) {
+        state.modalIndex -= 1;
+        renderModalCompareView();
+      }
     });
+    document.getElementById('nextPhotoBtn').addEventListener('click', () => {
+      if (state.modalIndex < state.modalPhotos.length - 1) {
+        state.modalIndex += 1;
+        renderModalCompareView();
+      }
+    });
+    document.getElementById('modalFlagBtn').addEventListener('click', toggleCurrentPhotoFlag);
+
+    document.addEventListener('keydown', (e) => {
+      if (!state.modalProduct) return;
+      if (e.key === 'Escape') closeDetailModal();
+      if (e.key === 'ArrowLeft' && state.modalIndex > 0) {
+        state.modalIndex -= 1;
+        renderModalCompareView();
+      }
+      if (e.key === 'ArrowRight' && state.modalIndex < state.modalPhotos.length - 1) {
+        state.modalIndex += 1;
+        renderModalCompareView();
+      }
+    });
+
     document.getElementById('modalCopyBtn').addEventListener('click', async (e) => {
       const text = e.currentTarget.dataset.copyText || '';
       if (!text) return;
       try {
         await navigator.clipboard.writeText(text);
         e.currentTarget.textContent = '복사 완료!';
+        showToast('마이티골프 상품 소개 문구를 복사했습니다.');
         setTimeout(() => { document.getElementById('modalCopyBtn').textContent = '문구 복사'; }, 1500);
       } catch (_) {
         e.currentTarget.textContent = '복사 실패';
