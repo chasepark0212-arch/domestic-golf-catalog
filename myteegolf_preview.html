@@ -1009,9 +1009,35 @@
     .cal-cell.is-prio:hover {
       border-color: var(--ink-sub);
     }
-    .cal-cell.selected {
+    .cal-cell.selected-start {
       border: 2px solid var(--ink) !important;
+      background: #0a1317 !important;
+      color: #ffffff !important;
+    }
+    .cal-cell.selected-start .cal-day,
+    .cal-cell.selected-start .cal-price,
+    .cal-cell.selected-start .cal-prio-lbl {
+      color: #ffffff !important;
+    }
+    .cal-cell.selected-end {
+      border: 2px solid var(--cta) !important;
       background: #fff4ef !important;
+    }
+    .cal-range-tag {
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      padding: 2px 4px;
+      margin-top: 1px;
+    }
+    .cal-cell.selected-start .cal-range-tag {
+      background: var(--cta);
+      color: #ffffff;
+    }
+    .cal-cell.selected-end .cal-range-tag {
+      background: var(--ink);
+      color: #ffffff;
     }
     .cal-day {
       font-size: 13px;
@@ -1230,29 +1256,110 @@
     .sc-summary-list {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
       font-size: 13px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     .sc-row {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
+      align-items: center;
+      gap: 10px;
     }
     .sc-row span:first-child { color: var(--ink-muted); white-space: nowrap; flex-shrink: 0; }
     .sc-row span:last-child { font-weight: 700; color: var(--ink); text-align: right; word-break: keep-all; }
-    .sc-low-btn {
+    .sc-date-ctrl {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .sc-cal-pick-btn {
+      height: 30px;
+      padding: 0 9px;
+      border: 1px solid var(--ink);
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .sc-cal-pick-btn:hover { background: var(--ink); color: #ffffff; }
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--line-strong);
+      background: #ffffff;
+    }
+    .stepper-btn {
+      width: 36px;
+      height: 36px;
+      border: 0;
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 17px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .stepper-btn:hover:not(:disabled) { background: var(--surface); }
+    .stepper-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .stepper-val {
+      min-width: 72px;
+      text-align: center;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      border-left: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+      line-height: 36px;
+      padding: 0 6px;
+    }
+    .req-toggle-btn {
       width: 100%;
-      height: 38px;
-      border: 1px solid #f5c6b4;
-      background: var(--surface-warm);
-      color: var(--link);
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink-sub);
+      padding: 9px 12px;
       font-size: 12.5px;
       font-weight: 700;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
-    .sc-low-btn:hover { background: #ffece4; }
+    .req-toggle-btn:hover { border-color: var(--ink); color: var(--ink); }
+    .req-textarea {
+      width: 100%;
+      min-height: 74px;
+      border: 1px solid var(--line-strong);
+      padding: 9px 10px;
+      font-size: 13px;
+      font-family: inherit;
+      resize: vertical;
+      margin-bottom: 12px;
+      display: none;
+    }
+    .req-textarea.open { display: block; }
+    .cta-sub-helper {
+      margin: 7px 0 10px;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      text-align: center;
+      line-height: 1.45;
+    }
+    .mobile-inline-booking {
+      display: none;
+      border: 1px solid var(--ink);
+      background: #ffffff;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+    .site-canvas.is-mobile .mobile-inline-booking { display: block; }
+    @media (max-width: 768px) {
+      .mobile-inline-booking { display: block; }
+    }
     .btn-cta-primary {
       width: 100%;
       height: 48px;
@@ -1761,6 +1868,9 @@
             <div class="thumb-strip" id="thumbStrip"></div>
           </section>
 
+          <!-- Mobile Inline Booking Card (v1.6.3 D6: directly below gallery on 390px) -->
+          <section class="mobile-inline-booking" id="mobileInlineBooking" aria-label="모바일 인라인 예약 카드"></section>
+
           <!-- Sticky 4-Anchor Navigation Tabs -->
           <nav class="anchor-tabs" aria-label="상품 상세 탭">
             <button type="button" class="anchor-tab active" data-target="secIntro">상품 소개</button>
@@ -1811,22 +1921,8 @@
               </section>
             </div>
 
-            <!-- Right Sticky Booking Card (PC) -->
-            <aside class="sticky-card" aria-label="견적 및 예약 요청">
-              <div class="sc-date-label" id="scDateLabel">최저가 기준 · 출발일을 선택해 보세요</div>
-              <div class="sc-price-main" id="scPriceMain">1인 0원~</div>
-              <div class="sc-price-sub" id="scPriceSub">4인 1팀 기준 예상 금액</div>
-              <div class="sc-divider"></div>
-              <div class="sc-summary-list" id="scSummaryList"></div>
-              <button type="button" class="sc-low-btn" id="scPickLowestBtn" style="display:none;">최저가 출발일 바로 선택하기</button>
-              <button type="button" class="btn-cta-primary" id="scPrimaryBtn">빠른 견적 요청</button>
-              <button type="button" class="btn-cta-secondary" id="scSecondaryBtn">상담 후 예약</button>
-              <ul class="sc-trust">
-                <li>✓ 구장 내 자체 골프텔·직영 리조트 확인 완료</li>
-                <li>✓ 4인 1팀 · 양일 캐디 동반 36홀 전용</li>
-                <li>✓ 최종 티타임·확정 금액은 전담 매니저가 안내해요</li>
-              </ul>
-            </aside>
+            <!-- Right Sticky Booking Card (PC — v1.6.3 D1~D5 Exact Spec) -->
+            <aside class="sticky-card" id="pcStickyBooking" aria-label="견적 및 예약 요청"></aside>
           </div>
         </div>
 
@@ -1859,32 +1955,16 @@
     </div>
   </div>
 
-  <!-- Quick Quote / Consult Modal -->
+  <!-- Kakao Sync 1-Button Completion / Consult Modal (v1.6.3 D4·D5 — Zero Manual Name/Phone Input) -->
   <div class="modal-backdrop" id="quoteModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="qmTitle">
     <div class="quote-modal">
       <div class="qm-head">
-        <h3 id="qmTitle">빠른 견적 요청</h3>
+        <h3 id="qmTitle">견적 요청 접수 완료</h3>
         <button type="button" class="qm-close" id="qmCloseBtn" aria-label="닫기">×</button>
       </div>
       <div class="qm-summary" id="qmSummary"></div>
-      <div class="qm-field">
-        <label for="qmTeams">팀 수 (4인 1팀 기준)</label>
-        <select id="qmTeams">
-          <option value="1">1팀 (4명)</option>
-          <option value="2">2팀 (8명)</option>
-          <option value="3">3팀 (12명)</option>
-          <option value="4">4팀 이상 (단체 맞춤)</option>
-        </select>
-      </div>
-      <div class="qm-field">
-        <label for="qmName">성함</label>
-        <input type="text" id="qmName" placeholder="홍길동" />
-      </div>
-      <div class="qm-field">
-        <label for="qmPhone">연락처</label>
-        <input type="tel" id="qmPhone" placeholder="010-0000-0000" />
-      </div>
-      <button type="button" class="btn-cta-primary" id="qmSubmitBtn">견적 요청 접수하기 (시안 테스트)</button>
+      <div id="qmNotice" style="font-size:12.5px;color:var(--ink-sub);line-height:1.65;margin-bottom:16px;"></div>
+      <button type="button" class="btn-cta-primary" id="qmSubmitBtn">확인</button>
     </div>
   </div>
 
@@ -1941,11 +2021,21 @@
       galleryPhotos: [],
       activeCat: 'all',
       activePhotoIdx: 0,
-      // Calendar state
+      // Calendar & Booking state (v1.6.3 D1~D7)
       calMonths: [],     // ['2026-12', '2027-01', ...]
       calOffset: 0,
-      selectedDate: null // 'YYYY-MM-DD'
+      selectedDate: null, // 'YYYY-MM-DD' (Day 1 Check-in; Day 2 Check-out auto +1 day)
+      peopleCount: 4,     // 4인 1팀 기준 스테퍼 (4, 8, 12, 16, 20)
+      reqOpen: false,
+      reqNote: ''
     };
+
+    function addDaysIso(isoDate, delta) {
+      if (!isoDate) return null;
+      const [y, m, d] = isoDate.split('-').map(Number);
+      const dt = new Date(y, m - 1, d + delta);
+      return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+    }
 
     function fmtWon(num) {
       if (num == null || isNaN(num)) return '';
@@ -2174,6 +2264,9 @@
       state.activeCat = 'all';
       state.activePhotoIdx = 0;
       state.selectedDate = null;
+      state.peopleCount = 4;
+      state.reqOpen = false;
+      state.reqNote = '';
 
       // Build photo array preserving 4-category order & representative flag
       const urls = item.gallery_urls || [item.thumbnail_url];
@@ -2235,35 +2328,10 @@
       setupCalendarData(item);
       renderCalendar();
 
-      // Section 3: Itinerary
-      const courses = item.golf_courses && item.golf_courses.length ? item.golf_courses : [cleanTitle(item)];
-      const day1Course = courses[0];
-      const day2Course = courses[1] || courses[0];
+      // Section 3: Itinerary (auto-synced with check-in / check-out dates)
+      renderItinerary();
+
       const hotelName = item.hotel || '구장 내 자체 골프텔';
-      document.getElementById('itineraryMount').innerHTML = `
-        <div class="itin-day">
-          <div class="itin-day-head">
-            <span class="itin-badge">1일차</span>
-            <span class="itin-day-title">${day1Course} 18홀 라운드 + ${hotelName} 투숙</span>
-          </div>
-          <ul class="itin-steps">
-            <li>${day1Course} 클럽하우스 도착 및 개별 체크인 (티오프 40분 전 도착 권장)</li>
-            <li>1일차 18홀 라운드 진행 (4인 1팀 · 캐디 동반)</li>
-            <li>라운드 종료 후 구장 내 <strong>${hotelName}</strong> 체크인 및 자유 휴식</li>
-          </ul>
-        </div>
-        <div class="itin-day">
-          <div class="itin-day-head">
-            <span class="itin-badge">2일차</span>
-            <span class="itin-day-title">${day2Course} 18홀 라운드 및 귀가</span>
-          </div>
-          <ul class="itin-steps">
-            <li>${hotelName} 체크아웃 및 클럽하우스 이동</li>
-            <li>2일차 18홀 라운드 진행 (4인 1팀 · 캐디 동반 · 총 36홀 완주)</li>
-            <li>라운드 종료 후 사우나 이용 및 개별 귀가</li>
-          </ul>
-        </div>
-      `;
 
       // Section 4: Includes / Excludes + Onsite Fees
       const roomTxt = item.room_assignment ? ` (${item.room_assignment})` : '';
@@ -2483,20 +2551,50 @@
       state.selectedDate = null;
     }
 
+    function renderItinerary() {
+      const item = state.currentItem;
+      if (!item) return;
+      const courses = item.golf_courses && item.golf_courses.length ? item.golf_courses : [formatFacilityName(item)];
+      const day1Course = courses[0];
+      const day2Course = courses[1] || courses[0];
+      const hotelName = item.hotel || '구장 내 자체 골프텔';
+      const checkoutIso = addDaysIso(state.selectedDate, 1);
+      const d1Label = state.selectedDate ? `1일차 · ${formatKorDate(state.selectedDate).slice(5)} 체크인` : '1일차';
+      const d2Label = checkoutIso ? `2일차 · ${formatKorDate(checkoutIso).slice(5)} 체크아웃` : '2일차';
+
+      document.getElementById('itineraryMount').innerHTML = `
+        <div class="itin-day">
+          <div class="itin-day-head">
+            <span class="itin-badge">${d1Label}</span>
+            <span class="itin-day-title">${day1Course} 18홀 라운드 + ${hotelName} 투숙</span>
+          </div>
+          <ul class="itin-steps">
+            <li>${day1Course} 클럽하우스 도착 및 개별 체크인 (티오프 40분 전 도착 권장)</li>
+            <li>1일차 18홀 라운드 진행 (4인 1팀 · 캐디 동반)</li>
+            <li>라운드 종료 후 구장 내 <strong>${hotelName}</strong> 체크인 및 자유 휴식</li>
+          </ul>
+        </div>
+        <div class="itin-day">
+          <div class="itin-day-head">
+            <span class="itin-badge">${d2Label}</span>
+            <span class="itin-day-title">${day2Course} 18홀 라운드 및 귀가</span>
+          </div>
+          <ul class="itin-steps">
+            <li>${hotelName} 체크아웃 및 클럽하우스 이동</li>
+            <li>2일차 18홀 라운드 진행 (4인 1팀 · 캐디 동반 · 총 36홀 완주)</li>
+            <li>라운드 종료 후 사우나 이용 및 개별 귀가</li>
+          </ul>
+        </div>
+      `;
+    }
+
     function renderMonthGrid(ym, dp) {
       const [yStr, mStr] = ym.split('-');
       const year = Number(yStr);
       const month = Number(mStr); // 1-12
       const firstDow = new Date(year, month - 1, 1).getDay();
       const daysInMonth = new Date(year, month, 0).getDate();
-
-      // Compute lowest price in this month
-      let minP = Infinity;
-      for (let d = 1; d <= daysInMonth; d++) {
-        const key = `${yStr}-${mStr}-${String(d).padStart(2, '0')}`;
-        const cell = dp[key];
-        if (cell && cell.s === 'open' && cell.p && cell.p < minP) minP = cell.p;
-      }
+      const checkoutIso = addDaysIso(state.selectedDate, 1);
 
       let cellsHtml = '';
       for (let i = 0; i < firstDow; i++) {
@@ -2507,28 +2605,35 @@
         const dow = (firstDow + d - 1) % 7;
         const dowCls = dow === 0 ? 'sun' : (dow === 6 ? 'sat' : '');
         const entry = dp[key];
-        const isSel = state.selectedDate === key;
+        const isStart = state.selectedDate === key;
+        const isEnd = checkoutIso === key;
+        const selCls = isStart ? 'selected-start' : (isEnd ? 'selected-end' : '');
+        const rangeTag = isStart
+          ? '<span class="cal-range-tag">체크인</span>'
+          : (isEnd ? '<span class="cal-range-tag">체크아웃</span>' : '');
 
         if (entry && entry.s === 'open' && entry.p) {
-          const isLow = entry.p === minP;
           const label = entry.l || `${Math.round(entry.p / 1000) / 10}만`;
           cellsHtml += `
-            <button type="button" class="cal-cell is-open ${dowCls} ${isLow ? 'is-low' : ''} ${isSel ? 'selected' : ''}" data-date="${key}">
+            <button type="button" class="cal-cell is-open ${dowCls} ${selCls}" data-date="${key}">
               <span class="cal-day">${String(d).padStart(2, '0')}</span>
               <span class="cal-price">${label}</span>
+              ${rangeTag}
             </button>
           `;
         } else if (entry && entry.s === 'priority') {
           cellsHtml += `
-            <button type="button" class="cal-cell is-prio ${dowCls} ${isSel ? 'selected' : ''}" data-date="${key}">
+            <button type="button" class="cal-cell is-prio ${dowCls} ${selCls}" data-date="${key}">
               <span class="cal-day">${String(d).padStart(2, '0')}</span>
               <span class="cal-prio-lbl">우선예약</span>
+              ${rangeTag}
             </button>
           `;
         } else {
           cellsHtml += `
-            <div class="cal-cell disabled ${dowCls}">
+            <div class="cal-cell disabled ${dowCls} ${selCls}">
               <span class="cal-day">${String(d).padStart(2, '0')}</span>
+              ${rangeTag}
             </div>
           `;
         }
@@ -2555,17 +2660,17 @@
         mount.innerHTML = `
           <div class="inquiry-cal-box">
             <h4>실시간 티타임 · 별도 문의 상품</h4>
-            <p>시즌 및 티타임에 따라 요금이 수시 변동되는 상품입니다. 희망 출발일을 선택해 빠른 견적을 요청해 주세요.</p>
+            <p>시즌 및 티타임에 따라 요금이 수시 변동되는 상품입니다. 출발일을 선택하면 1박 2일 일정이 자동 반영돼요.</p>
             <input type="date" id="inquiryDateInput" class="inquiry-date-input" value="${state.selectedDate || '2026-12-12'}" />
           </div>
           <div class="cal-rnw-row">
             <span class="cal-rnw-left">요금 갱신 ${formatUpdatedAt(item.daily_prices_updated_at)}</span>
-            <span class="cal-rnw-right">실시간 유선·카톡 견적 안내</span>
           </div>
         `;
         const inp = document.getElementById('inquiryDateInput');
         inp.addEventListener('change', () => {
           state.selectedDate = inp.value;
+          renderItinerary();
           updateBookingPanel();
         });
         return;
@@ -2591,7 +2696,6 @@
           </div>
           <div class="cal-legend">
             <span class="leg-item"><span class="leg-dot open"></span>예약 가능 (1인 만 원)</span>
-            <span class="leg-item"><span class="leg-dot low"></span>해당 월 최저가</span>
             <span class="leg-item"><span class="leg-dot prio"></span>우선예약 (견적 문의)</span>
             <span class="leg-item"><span class="leg-dot closed"></span>마감 · 미오픈</span>
           </div>
@@ -2617,6 +2721,7 @@
         cell.addEventListener('click', () => {
           state.selectedDate = cell.dataset.date;
           renderCalendar();
+          renderItinerary();
           updateBookingPanel();
         });
       });
@@ -2629,17 +2734,94 @@
       return `${y}.${String(m).padStart(2, '0')}.${String(d).padStart(2, '0')}(${dow})`;
     }
 
-    function findCheapestDate(item) {
+    function buildBookingCardHtml() {
+      const item = state.currentItem;
       const dp = item.daily_prices || {};
-      let bestKey = null;
-      let bestP = Infinity;
-      for (const [k, v] of Object.entries(dp)) {
-        if (v && v.s === 'open' && v.p && v.p < bestP) {
-          bestP = v.p;
-          bestKey = k;
+      const selEntry = state.selectedDate ? dp[state.selectedDate] : null;
+      const checkoutIso = addDaysIso(state.selectedDate, 1);
+
+      let dateBanner = '출발일을 선택하면 1박 2일 일정이 자동 표시돼요';
+      let priceMain = item.price_min != null ? `1인 ${fmtWon(item.price_min)}~` : '별도 견적 문의';
+      let dateDisplay = '미선택';
+
+      if (state.selectedDate && checkoutIso) {
+        const inStr = formatKorDate(state.selectedDate);
+        const outStr = formatKorDate(checkoutIso).slice(5);
+        dateDisplay = `${inStr} ~ ${outStr}`;
+        if (selEntry && selEntry.s === 'open' && selEntry.p) {
+          dateBanner = `체크인 ${inStr} → 체크아웃 ${outStr} (1박 2일)`;
+          priceMain = `1인 ${fmtWon(selEntry.p)}`;
+        } else if (selEntry && selEntry.s === 'priority') {
+          dateBanner = `체크인 ${inStr} → 체크아웃 ${outStr} (우선예약)`;
+          priceMain = '우선예약 · 견적 확인';
+        } else {
+          dateBanner = `체크인 ${inStr} → 체크아웃 ${outStr} (1박 2일)`;
         }
       }
-      return bestKey ? { date: bestKey, price: bestP } : null;
+
+      const teams = Math.round(state.peopleCount / 4);
+      const feeText = item.onsite_fee_summary
+        ? item.onsite_fee_summary.replace(/^현장 지불\s*·\s*/, '')
+        : '골프장 정상가';
+      const safeReq = (state.reqNote || '').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+      return `
+        <div class="sc-date-label">${dateBanner}</div>
+        <div class="sc-price-main">${priceMain}</div>
+        <div class="sc-price-sub">성인 1인 기준 · 4인 1팀 (현장 지불 별도)</div>
+        <div class="sc-divider"></div>
+        <div class="sc-summary-list">
+          <div class="sc-row">
+            <span>출발일</span>
+            <span class="sc-date-ctrl">
+              <span>${dateDisplay}</span>
+              <button type="button" class="sc-cal-pick-btn js-pick-cal">달력 선택</button>
+            </span>
+          </div>
+          <div class="sc-row">
+            <span>인원</span>
+            <span class="stepper">
+              <button type="button" class="stepper-btn js-step-minus" ${state.peopleCount <= 4 ? 'disabled' : ''} aria-label="인원 줄이기">−</button>
+              <span class="stepper-val">${state.peopleCount}명 (${teams}팀)</span>
+              <button type="button" class="stepper-btn js-step-plus" ${state.peopleCount >= 20 ? 'disabled' : ''} aria-label="인원 늘리기">+</button>
+            </span>
+          </div>
+          <div class="sc-row"><span>숙소</span><span>${item.hotel || '구장 내 골프텔'}</span></div>
+          <div class="sc-row"><span>현장 지불</span><span>${feeText}</span></div>
+        </div>
+        <button type="button" class="req-toggle-btn js-req-toggle">${state.reqOpen ? '− 요청사항 닫기' : '+ 요청사항 추가 (선택)'}</button>
+        <textarea class="req-textarea js-req-note ${state.reqOpen ? 'open' : ''}" placeholder="선호 티오프 시간대나 객실 요청사항을 남겨 주세요.">${safeReq}</textarea>
+        <button type="button" class="btn-cta-primary js-kakao-quote">카카오로 빠른 견적 요청</button>
+        <div class="cta-sub-helper">결제 없이 예약 가능 여부와 최종 금액을 알려드려요.</div>
+        <button type="button" class="btn-cta-secondary js-consult-btn">상담 후 예약</button>
+        <ul class="sc-trust">
+          <li>✓ 구장 내 자체 골프텔·직영 리조트 확인 완료</li>
+          <li>✓ 4인 1팀 · 양일 캐디 동반 36홀 전용</li>
+          <li>✓ 별도 회원가입·수기 입력 없이 카카오로 바로 접수돼요</li>
+        </ul>
+      `;
+    }
+
+    function bindBookingCardEvents(container) {
+      if (!container) return;
+      container.querySelector('.js-pick-cal')?.addEventListener('click', () => {
+        document.getElementById('secCalendar').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      container.querySelector('.js-step-minus')?.addEventListener('click', () => {
+        if (state.peopleCount > 4) { state.peopleCount -= 4; updateBookingPanel(); }
+      });
+      container.querySelector('.js-step-plus')?.addEventListener('click', () => {
+        if (state.peopleCount < 20) { state.peopleCount += 4; updateBookingPanel(); }
+      });
+      container.querySelector('.js-req-toggle')?.addEventListener('click', () => {
+        state.reqOpen = !state.reqOpen;
+        updateBookingPanel();
+      });
+      container.querySelector('.js-req-note')?.addEventListener('input', e => {
+        state.reqNote = e.target.value;
+      });
+      container.querySelector('.js-kakao-quote')?.addEventListener('click', () => openQuoteModal('quote'));
+      container.querySelector('.js-consult-btn')?.addEventListener('click', () => openQuoteModal('consult'));
     }
 
     function updateBookingPanel() {
@@ -2647,111 +2829,82 @@
       if (!item) return;
       const dp = item.daily_prices || {};
       const selEntry = state.selectedDate ? dp[state.selectedDate] : null;
-      const cheapest = findCheapestDate(item);
+      const checkoutIso = addDaysIso(state.selectedDate, 1);
 
-      const scDateLabel = document.getElementById('scDateLabel');
-      const scPriceMain = document.getElementById('scPriceMain');
-      const scPriceSub = document.getElementById('scPriceSub');
       const mCtaSub = document.getElementById('mCtaSub');
       const mCtaVal = document.getElementById('mCtaVal');
       const hint = document.getElementById('calSelectedHint');
 
-      if (state.selectedDate && selEntry && selEntry.s === 'open' && selEntry.p) {
-        const dStr = formatKorDate(state.selectedDate);
-        const shortD = dStr.slice(5);
-        scDateLabel.textContent = `선택 출발일 · ${dStr} (1박 2일)`;
-        scPriceMain.textContent = `1인 ${fmtWon(selEntry.p)}`;
-        scPriceSub.textContent = `4인 1팀 예상 합계 ${fmtWon(selEntry.p * 4)} (현장 지불 별도)`;
-        mCtaSub.textContent = `${shortD} 1인`;
-        mCtaVal.textContent = fmtWon(selEntry.p);
-        hint.textContent = `선택일 ${dStr} · 1인 ${fmtWon(selEntry.p)}`;
-      } else if (state.selectedDate && selEntry && selEntry.s === 'priority') {
-        const dStr = formatKorDate(state.selectedDate);
-        const shortD = dStr.slice(5);
-        scDateLabel.textContent = `선택 출발일 · ${dStr} (우선예약)`;
-        scPriceMain.textContent = `우선예약 · 견적 확인`;
-        scPriceSub.textContent = `희망일 티타임·1인 확정가를 빠르게 안내해 드려요.`;
-        mCtaSub.textContent = `${shortD} 우선예약`;
-        mCtaVal.textContent = `견적 확인`;
-        hint.textContent = `선택일 ${dStr} · 우선예약(견적 문의)`;
-      } else if (item.price_min != null) {
-        scDateLabel.textContent = state.selectedDate
-          ? `희망 출발일 · ${formatKorDate(state.selectedDate)}`
-          : `1박 2일 최저가 기준 · 날짜를 선택해 보세요`;
-        scPriceMain.textContent = `1인 ${fmtWon(item.price_min)}~`;
-        scPriceSub.textContent = `4인 1팀 기준 ${fmtWon(item.price_min * 4)}~ (현장 지불 별도)`;
-        mCtaSub.textContent = `1인 기준`;
-        mCtaVal.textContent = `${fmtWon(item.price_min)}~`;
-        hint.textContent = `날짜를 선택하면 1인·4인 예상 요금이 바로 반영돼요`;
+      if (state.selectedDate && checkoutIso) {
+        const inShort = formatKorDate(state.selectedDate).slice(5);
+        const outShort = formatKorDate(checkoutIso).slice(5);
+        if (selEntry && selEntry.s === 'open' && selEntry.p) {
+          mCtaSub.textContent = `${inShort}~${outShort} · 1인`;
+          mCtaVal.textContent = fmtWon(selEntry.p);
+          hint.textContent = `체크인 ${inShort} → 체크아웃 ${outShort} (1박 2일) · 1인 ${fmtWon(selEntry.p)}`;
+        } else if (selEntry && selEntry.s === 'priority') {
+          mCtaSub.textContent = `${inShort}~${outShort}`;
+          mCtaVal.textContent = '우선예약';
+          hint.textContent = `체크인 ${inShort} → 체크아웃 ${outShort} · 우선예약(견적 문의)`;
+        } else {
+          mCtaSub.textContent = `${inShort}~${outShort}`;
+          mCtaVal.textContent = item.price_min != null ? `${fmtWon(item.price_min)}~` : '별도 문의';
+          hint.textContent = `체크인 ${inShort} → 체크아웃 ${outShort} (1박 2일)`;
+        }
       } else {
-        scDateLabel.textContent = state.selectedDate
-          ? `희망 출발일 · ${formatKorDate(state.selectedDate)}`
-          : `실시간 티타임 · 별도 문의 상품`;
-        scPriceMain.textContent = `별도 견적 문의`;
-        scPriceSub.textContent = `출발일과 팀 수를 남겨주시면 빠르게 안내해요.`;
-        mCtaSub.textContent = `1박 2일 36홀`;
-        mCtaVal.textContent = `별도 문의`;
+        mCtaSub.textContent = '1인 기준';
+        mCtaVal.textContent = item.price_min != null ? `${fmtWon(item.price_min)}~` : '별도 문의';
+        hint.textContent = '출발일을 클릭하면 1박 2일(체크인~체크아웃) 일정이 자동 표시돼요';
       }
 
-      // Summary rows
-      const feeText = item.onsite_fee_summary
-        ? item.onsite_fee_summary.replace(/^현장 지불\s*·\s*/, '')
-        : '골프장 정상가';
-      document.getElementById('scSummaryList').innerHTML = `
-        <div class="sc-row"><span>일정 · 라운드</span><span>1박 2일 · 36홀</span></div>
-        <div class="sc-row"><span>숙소</span><span>${item.hotel || '구장 내 골프텔'}</span></div>
-        <div class="sc-row"><span>진행 조건</span><span>4인 1팀 · 양일 캐디</span></div>
-        <div class="sc-row"><span>현장 지불</span><span>${feeText}</span></div>
-      `;
-
-      const pickLowBtn = document.getElementById('scPickLowestBtn');
-      if (cheapest && state.selectedDate !== cheapest.date) {
-        pickLowBtn.style.display = 'block';
-        pickLowBtn.textContent = `최저가 날짜 바로 선택 (${formatKorDate(cheapest.date).slice(5)} · ${fmtWon(cheapest.price)})`;
-        pickLowBtn.onclick = () => {
-          state.selectedDate = cheapest.date;
-          const targetYm = cheapest.date.slice(0, 7);
-          const idx = state.calMonths.indexOf(targetYm);
-          if (idx >= 0) state.calOffset = Math.min(idx, Math.max(0, state.calMonths.length - (isMobileView() ? 1 : 2)));
-          renderCalendar();
-          updateBookingPanel();
-          document.getElementById('secCalendar').scrollIntoView({ behavior: 'smooth', block: 'start' });
-        };
-      } else {
-        pickLowBtn.style.display = 'none';
-      }
+      const html = buildBookingCardHtml();
+      const pcBox = document.getElementById('pcStickyBooking');
+      const mobBox = document.getElementById('mobileInlineBooking');
+      pcBox.innerHTML = html;
+      mobBox.innerHTML = html;
+      bindBookingCardEvents(pcBox);
+      bindBookingCardEvents(mobBox);
     }
 
     /* ============================================================
-       QUOTE MODAL & DEVICE SWITCHER
+       KAKAO 1-BUTTON COMPLETION / CONSULT MODAL & DEVICE SWITCHER
        ============================================================ */
     function openQuoteModal(mode) {
       const item = state.currentItem;
       const titleEl = document.getElementById('qmTitle');
       const sumEl = document.getElementById('qmSummary');
-      if (mode === 'kakao') {
-        titleEl.textContent = '카카오톡 1:1 빠른 상담 (시안)';
-      } else if (mode === 'consult') {
-        titleEl.textContent = '상담 후 예약 요청';
-      } else {
-        titleEl.textContent = '빠른 견적 요청';
-      }
+      const noticeEl = document.getElementById('qmNotice');
+      const submitBtn = document.getElementById('qmSubmitBtn');
 
-      if (item && state.view === 'detail') {
-        const dp = item.daily_prices || {};
-        const entry = state.selectedDate ? dp[state.selectedDate] : null;
-        const dateTxt = state.selectedDate ? formatKorDate(state.selectedDate) : '미선택 (상담 시 조율)';
-        const priceTxt = entry && entry.p
-          ? `1인 ${fmtWon(entry.p)} (4인 1팀 ${fmtWon(entry.p * 4)})`
-          : (entry && entry.s === 'priority' ? '우선예약 일정 (확정가 안내)' : (item.price_min ? `1인 ${fmtWon(item.price_min)}~` : '별도 문의'));
+      const dp = item ? (item.daily_prices || {}) : {};
+      const entry = state.selectedDate ? dp[state.selectedDate] : null;
+      const checkoutIso = addDaysIso(state.selectedDate, 1);
+      const dateTxt = (state.selectedDate && checkoutIso)
+        ? `${formatKorDate(state.selectedDate)} 체크인 → ${formatKorDate(checkoutIso).slice(5)} 체크아웃 (1박 2일)`
+        : '미선택 (상담 시 출발일 조율)';
+      const priceTxt = entry && entry.p
+        ? `성인 1인 ${fmtWon(entry.p)} (현장 지불 별도)`
+        : (entry && entry.s === 'priority' ? '우선예약 일정 (확정가 안내)' : (item?.price_min ? `성인 1인 ${fmtWon(item.price_min)}~` : '별도 문의'));
+      const teams = Math.round(state.peopleCount / 4);
+
+      if (mode === 'quote' && item && state.view === 'detail') {
+        titleEl.textContent = '견적 요청 접수 완료 (D-260001)';
         sumEl.innerHTML = `
           <div><strong>${cleanTitle(item)}</strong></div>
-          <div>숙소: ${item.hotel || '구장 내 골프텔'} · 36홀 4인 1팀</div>
-          <div>출발일: <strong>${dateTxt}</strong></div>
-          <div>예상 요금: <strong style="color:var(--cta);">${priceTxt}</strong></div>
+          <div>일정: <strong>${dateTxt}</strong></div>
+          <div>인원: <strong>${state.peopleCount}명 (${teams}팀)</strong> · 숙소: ${item.hotel || '구장 내 골프텔'}</div>
+          <div>기준 요금: <strong style="color:var(--cta);">${priceTxt}</strong></div>
+          ${state.reqNote ? `<div>요청사항: ${state.reqNote.replace(/</g, '&lt;')}</div>` : ''}
         `;
+        noticeEl.textContent = '실제 서비스에서는 카카오싱크 동의 직후 실명·휴대폰이 자동 확인되어 별도 수기 입력 없이 즉시 접수되며, 마이페이지 및 알림톡으로 세부 견적을 안내해 드려요.';
+        submitBtn.textContent = '확인';
       } else {
-        sumEl.innerHTML = `<div><strong>마이티골프 국내 1박 2일 맞춤 견적</strong></div><div>원하시는 지역·출발일·팀 수를 남겨주시면 전담 매니저가 안내해 드려요.</div>`;
+        titleEl.textContent = mode === 'kakao' ? '카카오톡 1:1 빠른 상담' : '상담 후 예약 (카카오 채널 연결)';
+        sumEl.innerHTML = (item && state.view === 'detail')
+          ? `<div><strong>${cleanTitle(item)}</strong></div><div>일정: <strong>${dateTxt}</strong> · 인원: <strong>${state.peopleCount}명 (${teams}팀)</strong></div><div>기준 요금: <strong style="color:var(--cta);">${priceTxt}</strong></div>`
+          : `<div><strong>마이티골프 국내 1박 2일 맞춤 상담</strong></div><div>원하시는 지역·출발일·팀 수를 알려주시면 전담 매니저가 안내해 드려요.</div>`;
+        noticeEl.textContent = '실제 서비스에서는 위 상품·출발일·인원 정보가 첫 메시지에 자동 복사되어 마이티골프 공식 카카오톡 채널로 바로 연결됩니다. (평일 09:00 ~ 18:00 · 주말·공휴일 휴무)';
+        submitBtn.textContent = '카카오톡 상담 열기 (시안)';
       }
       document.getElementById('quoteModalBackdrop').classList.add('open');
     }
@@ -2832,8 +2985,6 @@
       });
     });
 
-    document.getElementById('scPrimaryBtn').addEventListener('click', () => openQuoteModal('quote'));
-    document.getElementById('scSecondaryBtn').addEventListener('click', () => openQuoteModal('consult'));
     document.getElementById('mPrimaryBtn').addEventListener('click', () => openQuoteModal('quote'));
     document.getElementById('mSecondaryBtn').addEventListener('click', () => openQuoteModal('consult'));
     document.getElementById('qmCloseBtn').addEventListener('click', () => document.getElementById('quoteModalBackdrop').classList.remove('open'));
@@ -2842,7 +2993,6 @@
     });
     document.getElementById('qmSubmitBtn').addEventListener('click', () => {
       document.getElementById('quoteModalBackdrop').classList.remove('open');
-      showToast('시안 테스트: 빠른 견적 요청이 접수된 흐름을 확인했습니다.');
     });
 
     document.addEventListener('keydown', e => {
