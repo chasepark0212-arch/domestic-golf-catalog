@@ -550,7 +550,7 @@
        DETAIL VIEW (/domestic/:id — S3-CAL/RNW + S6-BAR A안 + 4-Cat)
        ============================================================ */
     .detail-wrap {
-      max-width: 1240px;
+      max-width: 1320px;
       margin: 0 auto;
       padding: 20px 32px 88px;
     }
@@ -826,8 +826,8 @@
     /* Detail 2-Column Layout */
     .detail-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 360px;
-      gap: 36px;
+      grid-template-columns: minmax(0, 1fr) 340px;
+      gap: 28px;
       align-items: start;
     }
     .detail-main { min-width: 0; }
@@ -894,7 +894,7 @@
     .cal-box {
       border: 1px solid var(--line-strong);
       background: #ffffff;
-      padding: 20px;
+      padding: 18px 16px;
     }
     .cal-nav {
       display: flex;
@@ -944,7 +944,7 @@
     .cal-months-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
+      gap: 16px;
     }
     .cal-month-card {
       min-width: 0;
@@ -973,7 +973,7 @@
     .cal-dow.sat { color: var(--sat); }
 
     .cal-cell {
-      min-height: 52px;
+      min-height: 58px;
       border: 1px solid transparent;
       background: #ffffff;
       padding: 5px 2px;
@@ -985,7 +985,7 @@
       font-variant-numeric: tabular-nums;
       transition: border-color 0.12s, background 0.12s;
     }
-    .cal-cell.empty { background: transparent; cursor: default; }
+    .cal-cell.empty, .cal-cell.past { background: transparent; cursor: default; border-color: transparent; }
     .cal-cell.disabled {
       color: #cbd5e1;
       cursor: default;
@@ -997,10 +997,6 @@
     .cal-cell.is-open:hover {
       border-color: var(--ink);
       background: var(--surface);
-    }
-    .cal-cell.is-low {
-      background: var(--surface-warm);
-      border-color: #f5c6b4;
     }
     .cal-cell.is-prio {
       border-color: #f1f3f5;
@@ -1025,11 +1021,12 @@
     }
     .cal-range-tag {
       font-size: 9.5px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1;
-      padding: 2px 4px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      padding: 1px 4px;
       margin-top: 1px;
+      white-space: nowrap;
     }
     .cal-cell.selected-start .cal-range-tag {
       background: var(--cta);
@@ -1041,11 +1038,15 @@
     }
     .cal-day {
       font-size: 13px;
-      font-weight: 700;
-      line-height: 1.1;
+      font-weight: 500;
+      line-height: 1.15;
       color: var(--ink);
     }
-    .cal-cell.disabled .cal-day { color: #cbd5e1; font-weight: 500; }
+    .cal-cell.selected-start .cal-day,
+    .cal-cell.selected-end .cal-day {
+      font-weight: 700;
+    }
+    .cal-cell.disabled .cal-day { color: #cbd5e1; font-weight: 400; }
     .cal-cell.sun .cal-day { color: var(--sun); }
     .cal-cell.sat .cal-day { color: var(--sat); }
     .cal-cell.disabled.sun .cal-day,
@@ -1053,15 +1054,14 @@
 
     .cal-price {
       font-size: 11px;
-      font-weight: 800;
+      font-weight: 500;
       color: #1d4ed8;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.03em;
       white-space: nowrap;
     }
-    .cal-cell.is-low .cal-price { color: var(--cta); }
     .cal-prio-lbl {
       font-size: 10px;
-      font-weight: 600;
+      font-weight: 500;
       color: #6b7280;
       letter-spacing: -0.03em;
       white-space: nowrap;
@@ -1691,6 +1691,10 @@
     .site-canvas.is-mobile .inc-grid { grid-template-columns: 1fr; }
     .site-canvas.is-mobile .mg-footer { padding: 20px 14px; }
 
+    @media (max-width: 1240px) {
+      .cal-months-grid { grid-template-columns: 1fr; }
+      .cal-month-heading { display: none; }
+    }
     @media (max-width: 1120px) {
       .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .detail-grid { grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; }
@@ -2588,6 +2592,18 @@
       `;
     }
 
+    function getTodayIso() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function isCompactCalendar() {
+      return isMobileView() || window.innerWidth <= 1240;
+    }
+
     function renderMonthGrid(ym, dp) {
       const [yStr, mStr] = ym.split('-');
       const year = Number(yStr);
@@ -2595,6 +2611,7 @@
       const firstDow = new Date(year, month - 1, 1).getDay();
       const daysInMonth = new Date(year, month, 0).getDate();
       const checkoutIso = addDaysIso(state.selectedDate, 1);
+      const todayIso = getTodayIso();
 
       let cellsHtml = '';
       for (let i = 0; i < firstDow; i++) {
@@ -2604,6 +2621,13 @@
         const key = `${yStr}-${mStr}-${String(d).padStart(2, '0')}`;
         const dow = (firstDow + d - 1) % 7;
         const dowCls = dow === 0 ? 'sun' : (dow === 6 ? 'sat' : '');
+
+        // Hide past dates completely (blank cell preserving weekday alignment)
+        if (key < todayIso) {
+          cellsHtml += `<div class="cal-cell past" aria-hidden="true"></div>`;
+          continue;
+        }
+
         const entry = dp[key];
         const isStart = state.selectedDate === key;
         const isEnd = checkoutIso === key;
@@ -2676,8 +2700,8 @@
         return;
       }
 
-      const mobile = isMobileView();
-      const span = mobile ? 1 : Math.min(2, months.length);
+      const compact = isCompactCalendar();
+      const span = compact ? 1 : Math.min(2, months.length);
       const maxOffset = Math.max(0, months.length - span);
       if (state.calOffset > maxOffset) state.calOffset = maxOffset;
 
@@ -2746,23 +2770,21 @@
 
       if (state.selectedDate && checkoutIso) {
         const inStr = formatKorDate(state.selectedDate);
-        const outStr = formatKorDate(checkoutIso).slice(5);
-        dateDisplay = `${inStr} ~ ${outStr}`;
+        const inShort = inStr.slice(5);
+        const outShort = formatKorDate(checkoutIso).slice(5);
+        dateDisplay = `${inStr} ~ ${outShort}`;
         if (selEntry && selEntry.s === 'open' && selEntry.p) {
-          dateBanner = `체크인 ${inStr} → 체크아웃 ${outStr} (1박 2일)`;
+          dateBanner = `${inShort} 체크인 → ${outShort} 체크아웃 (1박 2일)`;
           priceMain = `1인 ${fmtWon(selEntry.p)}`;
         } else if (selEntry && selEntry.s === 'priority') {
-          dateBanner = `체크인 ${inStr} → 체크아웃 ${outStr} (우선예약)`;
+          dateBanner = `${inShort} 체크인 → ${outShort} 체크아웃 (우선예약)`;
           priceMain = '우선예약 · 견적 확인';
         } else {
-          dateBanner = `체크인 ${inStr} → 체크아웃 ${outStr} (1박 2일)`;
+          dateBanner = `${inShort} 체크인 → ${outShort} 체크아웃 (1박 2일)`;
         }
       }
 
       const teams = Math.round(state.peopleCount / 4);
-      const feeText = item.onsite_fee_summary
-        ? item.onsite_fee_summary.replace(/^현장 지불\s*·\s*/, '')
-        : '골프장 정상가';
       const safeReq = (state.reqNote || '').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
       return `
@@ -2787,9 +2809,8 @@
             </span>
           </div>
           <div class="sc-row"><span>숙소</span><span>${item.hotel || '구장 내 골프텔'}</span></div>
-          <div class="sc-row"><span>현장 지불</span><span>${feeText}</span></div>
         </div>
-        <button type="button" class="req-toggle-btn js-req-toggle">${state.reqOpen ? '− 요청사항 닫기' : '+ 요청사항 추가 (선택)'}</button>
+        <button type="button" class="req-toggle-btn js-req-toggle">${state.reqOpen ? '− 요청사항 접기' : '+ 요청사항 남기기'}</button>
         <textarea class="req-textarea js-req-note ${state.reqOpen ? 'open' : ''}" placeholder="선호 티오프 시간대나 객실 요청사항을 남겨 주세요.">${safeReq}</textarea>
         <button type="button" class="btn-cta-primary js-kakao-quote">카카오로 빠른 견적 요청</button>
         <div class="cta-sub-helper">결제 없이 예약 가능 여부와 최종 금액을 알려드려요.</div>
@@ -3003,6 +3024,15 @@
         stepPhoto(-1);
       } else if (state.view === 'detail' && e.key === 'ArrowRight') {
         stepPhoto(1);
+      }
+    });
+
+    let __lastCompact = isCompactCalendar();
+    window.addEventListener('resize', () => {
+      const next = isCompactCalendar();
+      if (next !== __lastCompact) {
+        __lastCompact = next;
+        if (state.view === 'detail') renderCalendar();
       }
     });
 
