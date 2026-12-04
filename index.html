@@ -157,7 +157,8 @@
         <div class="compare-topbar">
           <div class="compare-photo-meta">
             <span class="photo-index-pill" id="photoIndexPill">1 / 1</span>
-            <span class="photo-role-pill" id="photoRolePill">대표 썸네일</span>
+            <span class="photo-role-pill" id="photoRolePill">클럽하우스</span>
+            <span class="photo-thumb-star" id="photoThumbStar" hidden>★ 대표 썸네일</span>
             <code class="photo-key-code" id="photoKeyCode">official-01</code>
             <span class="photo-status-pill" id="photoStatusPill">공식 사진</span>
           </div>
@@ -199,12 +200,8 @@
 
         <div class="filmstrip-section">
           <div class="filmstrip-head">
-            <span class="filmstrip-label">이 상품의 전체 사진 (<span id="filmstripCount">0</span>장) · 키보드 <code>←</code> <code>→</code> 이동 / <code>ESC</code> 닫기</span>
-            <div class="filmstrip-legend">
-              <span><i class="dot done"></i>공식 사진</span>
-              <span><i class="dot pending"></i>미확보</span>
-              <span><i class="dot flagged"></i>교체 필요</span>
-            </div>
+            <span class="filmstrip-label">상세 갤러리 (<span id="filmstripCount">0</span>장 · 클럽하우스 → 골프장 → 골프텔(객실) → 부대시설 순) · <code>←</code> <code>→</code> 이동</span>
+            <div class="cat-jump-bar" id="modalCatJumpBar"></div>
           </div>
           <div class="filmstrip" id="modalFilmstrip"></div>
         </div>
@@ -360,48 +357,94 @@
       return fallbackId;
     }
 
+    const CAT_LABELS = {
+      clubhouse: '클럽하우스',
+      course: '골프장',
+      golftel: '골프텔(객실)',
+      facilities: '부대시설'
+    };
+    const CAT_SHORT = {
+      clubhouse: '클럽',
+      course: '코스',
+      golftel: '객실',
+      facilities: '부대'
+    };
+    const CAT_ORDER = ['clubhouse', 'course', 'golftel', 'facilities'];
+
     function buildProductPhotos(p) {
       const photos = [];
       const seenKeys = new Set();
 
       const thumbLocal = p.thumbnail_url || '';
       const thumbOrig = p.original_thumbnail_url || thumbLocal;
-      const thumbReshot = isLocalReshoot(thumbLocal);
-      const thumbKey = extractPhotoKey(thumbLocal, `thumb_${p.uid}`);
-      seenKeys.add(thumbKey);
-
-      photos.push({
-        key: thumbKey,
-        role: '대표 썸네일',
-        isReshot: thumbReshot,
-        localUrl: thumbReshot ? thumbLocal : '',
-        origUrl: thumbOrig,
-        alt: p.thumbnail_alt || p.title || '',
-        uid: p.uid,
-        title: p.title
-      });
-
       const gals = Array.isArray(p.gallery_urls) ? p.gallery_urls : [];
       const galAlts = Array.isArray(p.gallery_alts) ? p.gallery_alts : [];
+      const galCats = Array.isArray(p.gallery_categories) ? p.gallery_categories : [];
       const origGals = Array.isArray(p.original_gallery_urls) ? p.original_gallery_urls : [];
 
-      gals.forEach((gUrl, idx) => {
-        const oUrl = origGals[idx] || thumbOrig || gUrl;
-        const reshot = isLocalReshoot(gUrl);
-        const key = extractPhotoKey(gUrl, `pending_${p.uid}_g${idx + 1}`);
-        if (seenKeys.has(key)) return;
-        seenKeys.add(key);
+      if (gals.length > 0 && galCats.length === gals.length) {
+        // Already sorted strictly: clubhouse -> course -> golftel -> facilities
+        const catCounts = {};
+        gals.forEach((gUrl, idx) => {
+          const cat = galCats[idx] || 'course';
+          catCounts[cat] = (catCounts[cat] || 0) + 1;
+          const oUrl = origGals[idx] || thumbOrig || gUrl;
+          const reshot = isLocalReshoot(gUrl);
+          const key = extractPhotoKey(gUrl, `official_${p.uid}_g${idx + 1}`);
+          if (seenKeys.has(key)) return;
+          seenKeys.add(key);
+          photos.push({
+            key,
+            category: cat,
+            role: `${CAT_LABELS[cat] || '골프장'} #${catCounts[cat]}`,
+            shortCaption: `${gUrl === thumbLocal ? '★' : ''}${CAT_SHORT[cat] || '사진'}${catCounts[cat]}`,
+            isThumb: gUrl === thumbLocal,
+            isReshot: reshot,
+            localUrl: reshot ? gUrl : '',
+            origUrl: oUrl,
+            alt: galAlts[idx] || p.title || '',
+            uid: p.uid,
+            title: p.title
+          });
+        });
+      } else {
+        const thumbReshot = isLocalReshoot(thumbLocal);
+        const thumbKey = extractPhotoKey(thumbLocal, `thumb_${p.uid}`);
+        seenKeys.add(thumbKey);
         photos.push({
-          key,
-          role: `공식 갤러리 #${idx + 1}`,
-          isReshot: reshot,
-          localUrl: reshot ? gUrl : '',
-          origUrl: oUrl,
-          alt: galAlts[idx] || p.title || '',
+          key: thumbKey,
+          category: 'course',
+          role: '대표 썸네일',
+          shortCaption: '★대표',
+          isThumb: true,
+          isReshot: thumbReshot,
+          localUrl: thumbReshot ? thumbLocal : '',
+          origUrl: thumbOrig,
+          alt: p.thumbnail_alt || p.title || '',
           uid: p.uid,
           title: p.title
         });
-      });
+        gals.forEach((gUrl, idx) => {
+          const oUrl = origGals[idx] || thumbOrig || gUrl;
+          const reshot = isLocalReshoot(gUrl);
+          const key = extractPhotoKey(gUrl, `pending_${p.uid}_g${idx + 1}`);
+          if (seenKeys.has(key)) return;
+          seenKeys.add(key);
+          photos.push({
+            key,
+            category: 'course',
+            role: `공식 갤러리 #${idx + 1}`,
+            shortCaption: `#${idx + 1}`,
+            isThumb: gUrl === thumbLocal,
+            isReshot: reshot,
+            localUrl: reshot ? gUrl : '',
+            origUrl: oUrl,
+            alt: galAlts[idx] || p.title || '',
+            uid: p.uid,
+            title: p.title
+          });
+        });
+      }
 
       return photos;
     }
@@ -758,6 +801,7 @@
 
       document.getElementById('photoIndexPill').textContent = `${state.modalIndex + 1} / ${photos.length}`;
       document.getElementById('photoRolePill').textContent = cur.role;
+      document.getElementById('photoThumbStar').hidden = !cur.isThumb;
       document.getElementById('photoKeyCode').textContent = cur.key;
 
       const statusPill = document.getElementById('photoStatusPill');
@@ -801,7 +845,25 @@
       document.getElementById('filmstripCount').textContent = String(photos.length);
       const doneCount = photos.filter((x) => x.isReshot).length;
       document.getElementById('modalFooterInfo').textContent =
-        `공식 사진 ${doneCount}/${photos.length}장 확보 · 다른 구도나 교체할 사진이 있으면 '교체 필요 표시' 후 한 번에 복사하세요.`;
+        `공식 사진 ${doneCount}/${photos.length}장 확보 (클럽하우스→골프장→골프텔→부대시설 순) · 교체할 사진은 '교체 필요 표시' 후 한 번에 복사하세요.`;
+
+      // Category jump buttons
+      const catBar = document.getElementById('modalCatJumpBar');
+      if (catBar) {
+        catBar.innerHTML = CAT_ORDER.map((cat) => {
+          const firstIdx = photos.findIndex((ph) => ph.category === cat);
+          if (firstIdx === -1) return '';
+          const cnt = photos.filter((ph) => ph.category === cat).length;
+          const isAct = cur.category === cat ? ' active' : '';
+          return `<button type="button" class="cat-jump-btn${isAct}" data-jump-idx="${firstIdx}">${CAT_LABELS[cat]} ${cnt}</button>`;
+        }).join('');
+        catBar.querySelectorAll('.cat-jump-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.modalIndex = Number(btn.dataset.jumpIdx);
+            renderModalCompareView();
+          });
+        });
+      }
 
       const strip = document.getElementById('modalFilmstrip');
       strip.innerHTML = photos.map((ph, idx) => {
@@ -816,7 +878,7 @@
           >
             <img src="${escapeHtml(thumbSrc)}" alt="${escapeHtml(ph.role)}" loading="lazy" referrerpolicy="no-referrer" />
             <span class="film-dot ${flg ? 'flagged' : (ph.isReshot ? 'done' : 'pending')}"></span>
-            <span class="film-caption">${idx === 0 ? '대표' : `#${idx}`}</span>
+            <span class="film-caption">${escapeHtml(ph.shortCaption || (idx === 0 ? '대표' : `#${idx}`))}</span>
           </button>
         `;
       }).join('');

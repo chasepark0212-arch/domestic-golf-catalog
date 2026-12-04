@@ -72,8 +72,8 @@
 ## 4. 저장소 구조 및 데이터 필드 설명
 - `index.html` · `style.css` : 순수 HTML/CSS/Vanilla JS 정적 카탈로그 (권역 탭, 출처·가격대·D-053·캐디/인원 필터, 정렬, 실시간 검색, 스냅샷 날짜 선택, 공급사 원본 vs 공식 홈페이지 사진 좌·우 비교 모달, CSV 다운로드)
 - `assets/fonts/` : 자체 호스팅 G마켓 산스(`Gmarket Sans`) WOFF2 웹폰트 (`Light` · `Medium` · `Bold`)
-- `assets/images/official/` : 골프장·외부 호텔 공식 홈페이지 사진 `1200×750px` WebP (시맨틱 영문 파일명)
-- `data/image_master.json` : 전체 공식 사진 출처 URL·해상도·서술형 `alt`·연결 상품 UID 마스터 (`OFFICIAL_REPLACED`/`APPROVED_LOCKED` 보호)
+- `assets/images/official/` : 골프장·외부 호텔 공식 홈페이지 순수 실사 사진 **1,359장** `1200×750px` WebP (시설당 5~15장·평균 11.4장, 시맨틱 영문 파일명, 상세 갤러리 `클럽하우스 → 골프장 → 골프텔(객실) → 부대시설` 순 정렬)
+- `data/image_master.json` : 전체 1,359장 공식 사진 출처 URL·카테고리·대표 썸네일 여부·해상도·서술형 `alt`·연결 상품 UID 마스터 (`OFFICIAL_REPLACED`/`APPROVED_LOCKED` 보호)
 - `data/snapshots.json` : 날짜별 수집 스냅샷 목록 (최신순)
 - `data/products.json` · `data/products.csv` : 최신 수집일 전체 데이터 (CSV는 Excel 호환 UTF-8 BOM)
 - `data/history/YYYY-MM-DD/` : 날짜별 누적 스냅샷 JSON / CSV
