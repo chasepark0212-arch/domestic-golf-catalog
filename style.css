@@ -1659,3 +1659,217 @@ a {
     order: -1;
   }
 }
+
+/* 2-Month Daily Price Calendar inside Detail Modal */
+.price-cal-section {
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.price-cal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.price-cal-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.price-cal-meta {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ink-500);
+}
+
+.price-cal-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cal-nav-btn {
+  width: 36px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  color: var(--ink-900);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cal-nav-btn:hover:not(:disabled) {
+  border-color: var(--green-700);
+  color: var(--green-800);
+  background: var(--green-50);
+}
+
+.cal-nav-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.price-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.cal-month-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: #ffffff;
+  overflow: hidden;
+}
+
+.cal-month-title {
+  padding: 10px 12px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink-900);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.cal-weekdays,
+.cal-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.cal-weekdays {
+  background: #fafcfb;
+  border-bottom: 1px solid var(--border);
+}
+
+.cal-weekday {
+  padding: 7px 2px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-500);
+}
+
+.cal-weekday.sun { color: #dc2626; }
+.cal-weekday.sat { color: #2563eb; }
+
+.cal-days {
+  padding: 6px;
+  gap: 3px;
+}
+
+.cal-cell {
+  min-height: 48px;
+  padding: 5px 2px;
+  border-radius: 7px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 3px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.cal-cell.empty {
+  background: transparent;
+}
+
+.cal-cell.muted .cal-day-num {
+  color: #cbd5e1;
+}
+
+.cal-cell.priced {
+  background: #f8fafc;
+}
+
+.cal-cell.priced.lowest {
+  background: var(--green-50);
+  box-shadow: inset 0 0 0 1px #86efac;
+}
+
+.cal-day-num {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-900);
+  line-height: 1.1;
+}
+
+.cal-cell.sun:not(.muted) .cal-day-num { color: #dc2626; }
+.cal-cell.sat:not(.muted) .cal-day-num { color: #2563eb; }
+
+.cal-price-tag {
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.cal-price-tag.open {
+  color: #1d4ed8;
+}
+
+.cal-cell.lowest .cal-price-tag.open {
+  color: var(--green-800);
+}
+
+.cal-price-tag.priority {
+  color: #334155;
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.cal-price-tag.inquiry {
+  color: #b45309;
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.cal-price-tag.closed {
+  color: #94a3b8;
+  font-size: 10.5px;
+  text-decoration: line-through;
+}
+
+.price-cal-empty {
+  padding: 18px;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--ink-500);
+  font-size: 13px;
+  text-align: center;
+}
+
+.price-cal-footnote {
+  margin: 0;
+  font-size: 11.5px;
+  color: var(--ink-500);
+  line-height: 1.45;
+}
+
+@media (max-width: 780px) {
+  .price-cal-grid {
+    grid-template-columns: 1fr;
+  }
+}

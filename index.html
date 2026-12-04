@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
   <title>국내 1박 2일 골프상품 카탈로그 (내부 참고용)</title>
-  <link rel="stylesheet" href="./style.css?v=20261204-official" />
+  <link rel="stylesheet" href="./style.css?v=20261204-cal" />
 </head>
 <body>
   <header class="site-header">
@@ -208,6 +208,21 @@
 
         <div class="modal-specs" id="modalSpecs"></div>
 
+        <div class="price-cal-section" id="modalCalendarSection">
+          <div class="price-cal-head">
+            <div class="price-cal-title-wrap">
+              <h3 class="modal-section-title">일자별 요금 달력 (비회원 1인 기본가)</h3>
+              <span class="price-cal-meta" id="modalCalMeta">참고 시세</span>
+            </div>
+            <div class="price-cal-nav">
+              <button type="button" class="cal-nav-btn" id="calPrevBtn" aria-label="이전 달">‹</button>
+              <button type="button" class="cal-nav-btn" id="calNextBtn" aria-label="다음 달">›</button>
+            </div>
+          </div>
+          <div class="price-cal-grid" id="modalCalGrid"></div>
+          <p class="price-cal-footnote" id="modalCalFootnote">※ 공급사 공개 비회원 1인 기본가(참고 시세)이며, 실제 예약·판매가는 당사 직거래/제휴 요금표 기준으로 최종 확정됩니다. (초록 강조 = 해당 기간 최저가)</p>
+        </div>
+
         <div class="modal-section">
           <div class="modal-section-head">
             <h3 class="modal-section-title">마이티골프 상품 소개</h3>
@@ -289,7 +304,9 @@
       flags: loadFlags(),
       modalProduct: null,
       modalPhotos: [],
-      modalIndex: 0
+      modalIndex: 0,
+      calMonths: [],
+      calOffset: 0
     };
 
     const els = {
@@ -787,6 +804,7 @@
       copyBtn.dataset.copyText = item.intro_copy || '';
 
       renderModalCompareView();
+      initModalCalendar(item);
 
       backdrop.classList.add('open');
       backdrop.setAttribute('aria-hidden', 'false');
@@ -915,6 +933,145 @@
       }
       saveFlags();
       renderModalCompareView();
+    }
+
+    function formatManLabel(won) {
+      if (typeof won !== 'number' || Number.isNaN(won)) return '';
+      const man = won / 10000;
+      return Number.isInteger(man) ? `${man}만` : `${Number(man.toFixed(1))}만`;
+    }
+
+    function initModalCalendar(item) {
+      const dp = item.daily_prices && typeof item.daily_prices === 'object' ? item.daily_prices : {};
+      const keys = Object.keys(dp).sort();
+      const monthSet = new Set();
+      keys.forEach((k) => {
+        if (/^\d{4}-\d{2}-\d{2}$/.test(k)) monthSet.add(k.slice(0, 7));
+      });
+      // Ensure at least 2 consecutive months starting from 2026-12 if data exists
+      let months = [...monthSet].sort();
+      if (months.length === 1) {
+        const [y, m] = months[0].split('-').map(Number);
+        const ny = m === 12 ? y + 1 : y;
+        const nm = m === 12 ? 1 : m + 1;
+        months.push(`${ny}-${String(nm).padStart(2, '0')}`);
+      }
+      state.calMonths = months;
+      state.calOffset = 0;
+      renderModalCalendar();
+    }
+
+    function renderModalCalendar() {
+      const item = state.modalProduct;
+      const grid = document.getElementById('modalCalGrid');
+      const meta = document.getElementById('modalCalMeta');
+      const prevBtn = document.getElementById('calPrevBtn');
+      const nextBtn = document.getElementById('calNextBtn');
+      if (!item || !grid) return;
+
+      const dp = item.daily_prices && typeof item.daily_prices === 'object' ? item.daily_prices : {};
+      const months = state.calMonths || [];
+      const srcName = item.source_name || '공급사';
+      const updated = item.daily_prices_updated_at ? item.daily_prices_updated_at.slice(0, 10) : '2026-12-04';
+
+      const allPrices = Object.values(dp)
+        .map((v) => (v && typeof v === 'object' ? v.p : (typeof v === 'number' ? v : null)))
+        .filter((n) => typeof n === 'number' && n > 0);
+      const minWon = allPrices.length ? Math.min(...allPrices) : null;
+      const pricedDays = allPrices.length;
+      const priorityDays = Object.values(dp).filter((v) => v && v.s === 'priority').length;
+
+      if (!months.length) {
+        meta.textContent = `${srcName} · 달력 요금 미표기`;
+        prevBtn.disabled = true;
+        nextBtn.disabled = true;
+        grid.innerHTML = `<div class="price-cal-empty" style="grid-column: 1 / -1;">이 상품은 공급사 달력에 일자별 금액이 표기되지 않은 <strong>실시간 요금 별도문의</strong> 상품입니다.</div>`;
+        return;
+      }
+
+      const summaryParts = [`${srcName} 참고 시세`, `${updated} 기준`];
+      if (pricedDays > 0) summaryParts.push(`요금 ${pricedDays}일`);
+      if (priorityDays > 0) summaryParts.push(`우선예약 ${priorityDays}일`);
+      meta.textContent = summaryParts.join(' · ');
+
+      const maxOffset = Math.max(0, months.length - 2);
+      state.calOffset = Math.max(0, Math.min(state.calOffset, maxOffset));
+      prevBtn.disabled = state.calOffset <= 0;
+      nextBtn.disabled = state.calOffset >= maxOffset;
+
+      const visibleMonths = months.slice(state.calOffset, state.calOffset + 2);
+      const WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'];
+
+      grid.innerHTML = visibleMonths.map((ym) => {
+        const [year, month] = ym.split('-').map(Number);
+        const firstDow = new Date(year, month - 1, 1).getDay();
+        const daysInMonth = new Date(year, month, 0).getDate();
+        const cells = [];
+
+        for (let i = 0; i < firstDow; i++) {
+          cells.push(`<div class="cal-cell empty"></div>`);
+        }
+
+        for (let d = 1; d <= daysInMonth; d++) {
+          const dateStr = `${year}-${String(month).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+          const dow = (firstDow + d - 1) % 7;
+          const dowCls = dow === 0 ? 'sun' : (dow === 6 ? 'sat' : '');
+          const entry = dp[dateStr];
+          const dayLabel = String(d).padStart(2, '0');
+
+          if (!entry) {
+            cells.push(`<div class="cal-cell muted ${dowCls}"><span class="cal-day-num">${dayLabel}</span></div>`);
+            continue;
+          }
+
+          const won = typeof entry === 'number' ? entry : entry.p;
+          const status = typeof entry === 'object' ? (entry.s || (won ? 'open' : 'inquiry')) : 'open';
+          const rawLbl = typeof entry === 'object' ? (entry.l || '') : '';
+
+          if (typeof won === 'number' && won > 0) {
+            const isLow = minWon !== null && won === minWon;
+            const shortLbl = rawLbl || formatManLabel(won);
+            const tip = `${dateStr} (${WEEKDAYS[dow]}) · ${formatWon(won)} (1인 비회원가)`;
+            cells.push(`
+              <div class="cal-cell priced ${isLow ? 'lowest' : ''} ${dowCls}" title="${escapeHtml(tip)}">
+                <span class="cal-day-num">${dayLabel}</span>
+                <span class="cal-price-tag open">${escapeHtml(shortLbl)}</span>
+              </div>
+            `);
+          } else if (status === 'priority') {
+            cells.push(`
+              <div class="cal-cell ${dowCls}" title="${escapeHtml(dateStr)} (${WEEKDAYS[dow]}) · 우선예약 가능">
+                <span class="cal-day-num">${dayLabel}</span>
+                <span class="cal-price-tag priority">우선예약</span>
+              </div>
+            `);
+          } else if (status === 'closed') {
+            cells.push(`
+              <div class="cal-cell muted ${dowCls}" title="${escapeHtml(dateStr)} · 마감">
+                <span class="cal-day-num">${dayLabel}</span>
+                <span class="cal-price-tag closed">${escapeHtml(rawLbl || '마감')}</span>
+              </div>
+            `);
+          } else {
+            cells.push(`
+              <div class="cal-cell ${dowCls}" title="${escapeHtml(dateStr)} · 요금문의">
+                <span class="cal-day-num">${dayLabel}</span>
+                <span class="cal-price-tag inquiry">${escapeHtml(rawLbl || '문의')}</span>
+              </div>
+            `);
+          }
+        }
+
+        return `
+          <div class="cal-month-card">
+            <div class="cal-month-title">${year}년 ${month}월</div>
+            <div class="cal-weekdays">
+              ${WEEKDAYS.map((w, idx) => `<div class="cal-weekday ${idx === 0 ? 'sun' : (idx === 6 ? 'sat' : '')}">${w}</div>`).join('')}
+            </div>
+            <div class="cal-days">${cells.join('')}</div>
+          </div>
+        `;
+      }).join('');
     }
 
     function closeDetailModal() {
@@ -1083,6 +1240,18 @@
       }
     });
     document.getElementById('modalFlagBtn').addEventListener('click', toggleCurrentPhotoFlag);
+    document.getElementById('calPrevBtn').addEventListener('click', () => {
+      if (state.calOffset > 0) {
+        state.calOffset -= 1;
+        renderModalCalendar();
+      }
+    });
+    document.getElementById('calNextBtn').addEventListener('click', () => {
+      if (state.calOffset < Math.max(0, state.calMonths.length - 2)) {
+        state.calOffset += 1;
+        renderModalCalendar();
+      }
+    });
 
     document.addEventListener('keydown', (e) => {
       if (!state.modalProduct) return;

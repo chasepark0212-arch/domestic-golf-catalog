@@ -91,6 +91,7 @@
 | `team_size` / `caddie_condition` | `string \| null` | 인원 조건 및 캐디 동반/노캐디 조건 |
 | `hotel` / `room_assignment` | `string \| null` | 구체적 숙소명(일반 '숙소'만 표기 시 `null`) 및 객실 배정 |
 | `price_min` / `price_raw` | `number \| null` / `string` | 비회원 1인 최저가(원화 정수) 및 원문 텍스트 |
+| `daily_prices` | `Record<string, {p, s, l}>` | 일자별(`YYYY-MM-DD`) 공개 비회원 1인 기본가(`p`)·상태(`open`/`priority`/`inquiry`/`closed`)·표시라벨(`24만`/`우선예약`) 맵 *(참고 시세 · 108/131개 상품, 9,672개 일자 셀)* |
 | `departure_dates` | `string[] \| null` | 캘린더 연속 출발 가능 일자 (`YYYY-MM-DD`) |
 | `includes` / `excludes` / `badges` | `string[]` | 포함사항, 불포함/현장추가비용, 상품 배지 |
 | `d053_status` / `d053_flags` | `string` / `string[]` | D-053 스크리닝 상태(`PASS`/`REVIEW_HOLD`/`EXCLUDED`) 및 사유 코드 |
