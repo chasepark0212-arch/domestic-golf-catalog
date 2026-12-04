@@ -1,0 +1,2842 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>마이티골프 국내 골프 홈페이지 반영 시안 | MYTGOLF</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8f9fa;
+      --surface-warm: #fff7f4;
+      --ink: #0a1317;
+      --ink-sub: #4b5563;
+      --ink-muted: #6b7280;
+      --line: #e5e7eb;
+      --line-strong: #d1d5db;
+      --cta: #d94a14;
+      --cta-hover: #be3e0e;
+      --link: #c94210;
+      --kakao: #fee500;
+      --kakao-ink: #191919;
+      --sun: #dc2626;
+      --sat: #2563eb;
+      --max-w: 1440px;
+      --radius: 0px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif;
+      color: var(--ink);
+      background: #eceff2;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+    }
+
+    button, input, select { font-family: inherit; }
+    button { cursor: pointer; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ============================================================
+       PREVIEW CONTROL CHROME (Outside MightyGolf Site Canvas)
+       ============================================================ */
+    .preview-bar {
+      position: sticky;
+      top: 0;
+      z-index: 500;
+      background: #0a1317;
+      color: #ffffff;
+      border-bottom: 1px solid #1f2b33;
+      padding: 0 16px;
+      height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+    }
+    .preview-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .preview-pill {
+      background: var(--cta);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 11px;
+      padding: 3px 8px;
+      letter-spacing: 0.02em;
+    }
+    .preview-title {
+      font-weight: 600;
+      color: #e5e7eb;
+    }
+    .preview-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .seg-group {
+      display: inline-flex;
+      border: 1px solid #334155;
+      background: #132028;
+    }
+    .seg-btn {
+      background: transparent;
+      color: #cbd5e1;
+      border: 0;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      transition: background 0.15s, color 0.15s;
+    }
+    .seg-btn.active {
+      background: #ffffff;
+      color: #0a1317;
+    }
+    .preview-select {
+      background: #132028;
+      color: #ffffff;
+      border: 1px solid #334155;
+      padding: 6px 10px;
+      font-size: 12px;
+      max-width: 300px;
+      height: 30px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .preview-link {
+      color: #cbd5e1;
+      border: 1px solid #334155;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .preview-link:hover { color: #ffffff; border-color: #94a3b8; }
+
+    /* ============================================================
+       SITE CANVAS SHELL (PC Full vs Mobile 390px Frame)
+       ============================================================ */
+    .canvas-stage {
+      min-height: calc(100vh - 48px);
+      display: flex;
+      justify-content: center;
+      padding: 0;
+      background: var(--bg);
+    }
+    .canvas-stage.mobile-stage {
+      padding: 20px 12px 48px;
+      background: #e5e9ee;
+    }
+    .site-canvas {
+      width: 100%;
+      background: var(--bg);
+      position: relative;
+      overflow-x: clip;
+    }
+    .site-canvas.is-mobile {
+      width: 390px;
+      max-width: 100%;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 24px 64px rgba(10, 19, 23, 0.16);
+      min-height: 820px;
+      padding-bottom: 84px;
+    }
+
+    /* ============================================================
+       MIGHTYGOLF OFFICIAL HEADER (Exact Live v1.6.3 Spec)
+       ============================================================ */
+    .mg-header {
+      background: #ffffff;
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 46px;
+      z-index: 120;
+    }
+    .mg-header-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 32px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .mg-logo-btn {
+      background: transparent;
+      border: 0;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .mg-logo-img {
+      height: 36px;
+      width: auto;
+      object-fit: contain;
+    }
+    .mg-nav {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      height: 100%;
+    }
+    .mg-nav-item {
+      height: 100%;
+      display: inline-flex;
+      align-items: center;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--ink-sub);
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      border-top: 0;
+      border-left: 0;
+      border-right: 0;
+      padding: 0 2px;
+    }
+    .mg-nav-item.active {
+      color: var(--ink);
+      font-weight: 800;
+      border-bottom-color: var(--ink);
+    }
+    .mg-nav-item:hover { color: var(--ink); }
+    .mg-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .mg-mypage-btn {
+      background: #ffffff;
+      color: var(--ink);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      height: 36px;
+      padding: 0 16px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .mg-mypage-btn:hover { border-color: var(--ink); }
+    .mg-mobile-menu {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--line-strong);
+      background: #ffffff;
+      color: var(--ink);
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    /* ============================================================
+       LISTING VIEW (/domestic — Exact S5-GRID/TYPE/PRC/MORE)
+       ============================================================ */
+    .list-hero-strip {
+      border-bottom: 1px solid var(--line);
+      background: #ffffff;
+    }
+    .list-hero-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 28px 32px 22px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .list-h1 {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+    .list-sub {
+      margin: 6px 0 0;
+      font-size: 14.5px;
+      color: var(--ink-sub);
+    }
+    .list-kpi-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .kpi-tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-sub);
+      border: 1px solid var(--line);
+      background: var(--surface);
+      padding: 5px 10px;
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      background: #ffffff;
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 114px;
+      z-index: 100;
+    }
+    .filter-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 14px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .filter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .filter-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      min-width: 38px;
+    }
+    .region-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip-btn {
+      border: 1px solid var(--line-strong);
+      background: #ffffff;
+      color: var(--ink-sub);
+      border-radius: var(--radius);
+      height: 36px;
+      padding: 0 14px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.14s ease;
+      white-space: nowrap;
+    }
+    .chip-btn:hover { border-color: var(--ink); color: var(--ink); }
+    .chip-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+    }
+    .chip-count {
+      font-size: 11.5px;
+      opacity: 0.75;
+      margin-left: 3px;
+      font-variant-numeric: tabular-nums;
+    }
+    .filter-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .search-input {
+      border: 1px solid var(--line-strong);
+      height: 36px;
+      padding: 0 12px;
+      font-size: 13px;
+      color: var(--ink);
+      width: 220px;
+      border-radius: var(--radius);
+    }
+    .search-input:focus { outline: 1px solid var(--ink); border-color: var(--ink); }
+    .sort-select {
+      border: 1px solid var(--line-strong);
+      height: 36px;
+      padding: 0 12px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      background: #ffffff;
+      border-radius: var(--radius);
+    }
+
+    /* Product Grid Container */
+    .list-container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 20px 32px 72px;
+    }
+    .list-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+    .list-meta-bar strong { color: var(--ink); font-weight: 800; }
+    .cal-live-pill {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--link);
+      background: var(--surface-warm);
+      border: 1px solid #f5c6b4;
+      padding: 4px 10px;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 28px 20px;
+    }
+    .p-card {
+      background: #ffffff;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      border: 0;
+      padding: 0;
+      transition: transform 0.16s ease;
+    }
+    .p-card:focus-visible { outline: 2px solid var(--cta); outline-offset: 4px; }
+    .p-thumb-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: #eef1f4;
+      border: 1px solid #eceff2;
+    }
+    .p-thumb {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+    .p-card:hover .p-thumb { transform: scale(1.035); }
+    .p-type-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--ink);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 8px;
+      letter-spacing: -0.01em;
+      border: 1px solid rgba(10, 19, 23, 0.08);
+    }
+    .p-photo-badge {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(10, 19, 23, 0.72);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 7px;
+      font-variant-numeric: tabular-nums;
+    }
+    .p-body {
+      padding: 13px 2px 4px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .p-loc {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .p-2course {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink);
+      background: #f3f4f6;
+      padding: 1px 6px;
+    }
+    .p-title {
+      margin: 5px 0 6px;
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.38;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 47px;
+    }
+    .p-meta {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .p-price-row {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid #f3f4f6;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .p-price {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+    .p-price-unit {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-sub);
+      margin-right: 4px;
+    }
+    .p-price-inquiry {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink-sub);
+    }
+    .p-cal-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--link);
+      background: var(--surface-warm);
+      border: 1px solid #f5c6b4;
+      padding: 2px 6px;
+      white-space: nowrap;
+    }
+
+    .more-wrap {
+      margin-top: 40px;
+      text-align: center;
+    }
+    .more-btn {
+      height: 48px;
+      padding: 0 40px;
+      background: #ffffff;
+      color: var(--ink);
+      border: 1px solid var(--ink);
+      font-size: 14.5px;
+      font-weight: 700;
+      border-radius: var(--radius);
+      transition: all 0.15s;
+    }
+    .more-btn:hover { background: var(--ink); color: #ffffff; }
+
+    /* ============================================================
+       DETAIL VIEW (/domestic/:id — S3-CAL/RNW + S6-BAR A안 + 4-Cat)
+       ============================================================ */
+    .detail-wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 20px 32px 88px;
+    }
+    .detail-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--line-strong);
+      background: #ffffff;
+      color: var(--ink);
+      height: 36px;
+      padding: 0 14px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .back-btn:hover { border-color: var(--ink); }
+    .breadcrumb {
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+    .breadcrumb strong { color: var(--ink); font-weight: 600; }
+
+    .detail-head {
+      margin-bottom: 18px;
+    }
+    .detail-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .d-badge {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border: 1px solid var(--line-strong);
+      background: #ffffff;
+      color: var(--ink);
+    }
+    .d-badge.accent {
+      border-color: #f5c6b4;
+      background: var(--surface-warm);
+      color: var(--link);
+    }
+    .detail-h1 {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.3;
+      color: var(--ink);
+    }
+    .detail-subline {
+      margin: 8px 0 0;
+      font-size: 14.5px;
+      color: var(--ink-sub);
+    }
+
+    /* 4-Category Official Gallery */
+    .gallery-section {
+      margin-bottom: 24px;
+    }
+    .cat-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+    .cat-tab-btn {
+      height: 36px;
+      padding: 0 13px;
+      border: 1px solid var(--line-strong);
+      background: #ffffff;
+      color: var(--ink-sub);
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .cat-tab-btn:hover { border-color: var(--ink); color: var(--ink); }
+    .cat-tab-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+    }
+    .cat-order-note {
+      margin-left: auto;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .gallery-mosaic {
+      display: grid;
+      grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+      gap: 8px;
+    }
+    .hero-frame {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background: #111827;
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+    .hero-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .hero-overlay-top {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .hero-cat-pill {
+      background: rgba(10, 19, 23, 0.82);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+    }
+    .hero-rep-pill {
+      background: var(--cta);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+    }
+    .hero-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--ink);
+      border: 1px solid rgba(10, 19, 23, 0.14);
+      font-size: 20px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-nav-btn:hover { background: #ffffff; border-color: var(--ink); }
+    .hero-nav-prev { left: 12px; }
+    .hero-nav-next { right: 12px; }
+    .hero-bottom-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(transparent, rgba(10, 19, 23, 0.78));
+      color: #ffffff;
+      padding: 20px 14px 10px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12.5px;
+    }
+    .hero-counter {
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .mosaic-side {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+      gap: 8px;
+    }
+    .side-tile {
+      position: relative;
+      overflow: hidden;
+      background: #e5e7eb;
+      border: 2px solid transparent;
+      padding: 0;
+    }
+    .side-tile.active { border-color: var(--cta); }
+    .side-tile img { width: 100%; height: 100%; object-fit: cover; }
+    .side-tile-cat {
+      position: absolute;
+      left: 6px;
+      bottom: 6px;
+      background: rgba(10, 19, 23, 0.75);
+      color: #ffffff;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 6px;
+    }
+    .side-more-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(10, 19, 23, 0.62);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 800;
+      gap: 2px;
+    }
+    .thumb-strip {
+      margin-top: 8px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .strip-item {
+      flex: 0 0 96px;
+      aspect-ratio: 16 / 10;
+      position: relative;
+      border: 2px solid transparent;
+      padding: 0;
+      overflow: hidden;
+      background: #e5e7eb;
+    }
+    .strip-item.active { border-color: var(--ink); }
+    .strip-item img { width: 100%; height: 100%; object-fit: cover; }
+    .strip-cat-dot {
+      position: absolute;
+      bottom: 3px;
+      left: 3px;
+      background: rgba(10, 19, 23, 0.78);
+      color: #ffffff;
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 1px 4px;
+    }
+
+    /* Sticky Section Tabs (Exact 소피아_실사시안3 Anchor Tabs) */
+    .anchor-tabs {
+      position: sticky;
+      top: 114px;
+      z-index: 95;
+      background: #ffffff;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      gap: 0;
+      margin-bottom: 28px;
+    }
+    .anchor-tab {
+      flex: 1;
+      height: 48px;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      background: #ffffff;
+      color: var(--ink-muted);
+      font-size: 14.5px;
+      font-weight: 600;
+    }
+    .anchor-tab.active {
+      color: var(--ink);
+      font-weight: 800;
+      border-bottom-color: var(--ink);
+    }
+
+    /* Detail 2-Column Layout */
+    .detail-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 360px;
+      gap: 36px;
+      align-items: start;
+    }
+    .detail-main { min-width: 0; }
+    .d-section {
+      padding-bottom: 36px;
+      margin-bottom: 36px;
+      border-bottom: 1px solid var(--line);
+      scroll-margin-top: 176px;
+    }
+    .d-section:last-child { border-bottom: 0; margin-bottom: 0; }
+    .d-sec-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .d-sec-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .d-sec-sub {
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    /* Core Spec Grid */
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .spec-box {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      padding: 12px 14px;
+    }
+    .spec-k {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+    .spec-v {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .intro-prose {
+      margin: 0;
+      font-size: 15px;
+      line-height: 1.78;
+      color: #374151;
+    }
+
+    /* ============================================================
+       2-MONTH DAILY PRICE CALENDAR (Exact S3-CAL & S3-RNW)
+       ============================================================ */
+    .cal-box {
+      border: 1px solid var(--line-strong);
+      background: #ffffff;
+      padding: 20px;
+    }
+    .cal-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .cal-arrow {
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--line-strong);
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 20px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius);
+    }
+    .cal-arrow:hover:not(:disabled) { border-color: var(--ink); background: var(--surface); }
+    .cal-arrow:disabled { opacity: 0.32; cursor: not-allowed; }
+    .cal-nav-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+    .cal-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 12px;
+      color: var(--ink-sub);
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    .leg-item { display: inline-flex; align-items: center; gap: 5px; }
+    .leg-dot { width: 8px; height: 8px; display: inline-block; border-radius: 50%; }
+    .leg-dot.open { background: var(--ink); }
+    .leg-dot.low { background: var(--cta); }
+    .leg-dot.prio { background: #6b7280; border-radius: 0; transform: rotate(45deg); width: 7px; height: 7px; }
+    .leg-dot.closed { background: #d1d5db; border-radius: 0; }
+
+    .cal-months-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .cal-month-card {
+      min-width: 0;
+    }
+    .cal-month-heading {
+      text-align: center;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+    .cal-dow-row, .cal-days-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 3px;
+    }
+    .cal-dow {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      padding: 6px 0;
+      background: var(--surface);
+    }
+    .cal-dow.sun { color: var(--sun); }
+    .cal-dow.sat { color: var(--sat); }
+
+    .cal-cell {
+      min-height: 52px;
+      border: 1px solid transparent;
+      background: #ffffff;
+      padding: 5px 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-variant-numeric: tabular-nums;
+      transition: border-color 0.12s, background 0.12s;
+    }
+    .cal-cell.empty { background: transparent; cursor: default; }
+    .cal-cell.disabled {
+      color: #cbd5e1;
+      cursor: default;
+    }
+    .cal-cell.is-open {
+      border-color: #eef0f3;
+      background: #ffffff;
+    }
+    .cal-cell.is-open:hover {
+      border-color: var(--ink);
+      background: var(--surface);
+    }
+    .cal-cell.is-low {
+      background: var(--surface-warm);
+      border-color: #f5c6b4;
+    }
+    .cal-cell.is-prio {
+      border-color: #f1f3f5;
+      background: #fafafa;
+    }
+    .cal-cell.is-prio:hover {
+      border-color: var(--ink-sub);
+    }
+    .cal-cell.selected {
+      border: 2px solid var(--ink) !important;
+      background: #fff4ef !important;
+    }
+    .cal-day {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+    .cal-cell.disabled .cal-day { color: #cbd5e1; font-weight: 500; }
+    .cal-cell.sun .cal-day { color: var(--sun); }
+    .cal-cell.sat .cal-day { color: var(--sat); }
+    .cal-cell.disabled.sun .cal-day,
+    .cal-cell.disabled.sat .cal-day { color: #d1d5db; }
+
+    .cal-price {
+      font-size: 11px;
+      font-weight: 800;
+      color: #1d4ed8;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+    .cal-cell.is-low .cal-price { color: var(--cta); }
+    .cal-prio-lbl {
+      font-size: 10px;
+      font-weight: 600;
+      color: #6b7280;
+      letter-spacing: -0.03em;
+      white-space: nowrap;
+    }
+
+    .cal-disclaimer {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+    /* S3-RNW: 요금 갱신 placed directly BELOW calendar box on bottom-left */
+    .cal-rnw-row {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .cal-rnw-left { font-weight: 600; color: var(--ink-sub); }
+    .cal-rnw-right { font-size: 11.5px; color: #9ca3af; }
+
+    .inquiry-cal-box {
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      padding: 24px 20px;
+      text-align: center;
+    }
+    .inquiry-cal-box h4 { margin: 0 0 6px; font-size: 16px; font-weight: 800; }
+    .inquiry-cal-box p { margin: 0 0 14px; font-size: 13.5px; color: var(--ink-sub); }
+    .inquiry-date-input {
+      border: 1px solid var(--line-strong);
+      height: 44px;
+      padding: 0 14px;
+      font-size: 14px;
+      background: #ffffff;
+    }
+
+    /* Itinerary */
+    .itin-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .itin-day {
+      border: 1px solid var(--line);
+      padding: 16px 18px;
+      background: #ffffff;
+    }
+    .itin-day-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .itin-badge {
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 9px;
+    }
+    .itin-day-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .itin-steps {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--ink-sub);
+      font-size: 14px;
+      line-height: 1.75;
+    }
+
+    /* Includes / Excludes + Onsite Fee Table */
+    .inc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .inc-card {
+      border: 1px solid var(--line);
+      padding: 16px 18px;
+      background: #ffffff;
+    }
+    .inc-card h4 {
+      margin: 0 0 10px;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .inc-card ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: var(--ink-sub);
+      line-height: 1.75;
+    }
+    .onsite-card {
+      border: 1px solid var(--ink);
+      background: #ffffff;
+      padding: 16px 18px;
+    }
+    .onsite-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .onsite-head h4 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .onsite-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--surface-warm);
+      color: var(--link);
+      border: 1px solid #f5c6b4;
+      padding: 3px 8px;
+    }
+    .onsite-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      font-variant-numeric: tabular-nums;
+    }
+    .onsite-table th, .onsite-table td {
+      border-top: 1px solid var(--line);
+      padding: 9px 8px;
+      text-align: left;
+    }
+    .onsite-table th {
+      color: var(--ink-muted);
+      font-weight: 700;
+      font-size: 12px;
+      background: var(--surface);
+    }
+    .onsite-note {
+      margin: 10px 0 0;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    /* ============================================================
+       PC STICKY BOOKING CARD (S6-BAR A안 Desktop Equivalent)
+       ============================================================ */
+    .sticky-card {
+      position: sticky;
+      top: 176px;
+      border: 1px solid var(--ink);
+      background: #ffffff;
+      padding: 22px;
+    }
+    .sc-date-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--link);
+      margin-bottom: 6px;
+    }
+    .sc-price-main {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.025em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+    .sc-price-sub {
+      margin-top: 6px;
+      font-size: 13px;
+      color: var(--ink-sub);
+      font-variant-numeric: tabular-nums;
+    }
+    .sc-divider {
+      height: 1px;
+      background: var(--line);
+      margin: 16px 0;
+    }
+    .sc-summary-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13px;
+      margin-bottom: 16px;
+    }
+    .sc-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .sc-row span:first-child { color: var(--ink-muted); white-space: nowrap; flex-shrink: 0; }
+    .sc-row span:last-child { font-weight: 700; color: var(--ink); text-align: right; word-break: keep-all; }
+    .sc-low-btn {
+      width: 100%;
+      height: 38px;
+      border: 1px solid #f5c6b4;
+      background: var(--surface-warm);
+      color: var(--link);
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .sc-low-btn:hover { background: #ffece4; }
+    .btn-cta-primary {
+      width: 100%;
+      height: 48px;
+      background: var(--cta);
+      color: #ffffff;
+      border: 0;
+      border-radius: var(--radius);
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      transition: background 0.15s;
+    }
+    .btn-cta-primary:hover { background: var(--cta-hover); }
+    .btn-cta-secondary {
+      width: 100%;
+      height: 46px;
+      background: #ffffff;
+      color: var(--ink);
+      border: 1px solid var(--ink);
+      border-radius: var(--radius);
+      font-size: 14.5px;
+      font-weight: 700;
+      margin-top: 8px;
+    }
+    .btn-cta-secondary:hover { background: var(--surface); }
+    .sc-trust {
+      margin: 14px 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: 12px;
+      color: var(--ink-muted);
+      line-height: 1.7;
+    }
+
+    /* ============================================================
+       MOBILE FIXED BOTTOM BAR (Exact S6-BAR A안)
+       ============================================================ */
+    .mobile-cta-bar {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 160;
+      background: #ffffff;
+      border-top: 1px solid var(--line-strong);
+      padding: 10px 14px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: 0 -6px 20px rgba(10, 19, 23, 0.08);
+    }
+    .site-canvas.is-mobile .mobile-cta-bar.visible {
+      display: flex;
+      position: sticky;
+      bottom: 0;
+    }
+    .m-cta-price {
+      min-width: 0;
+      flex: 0 0 auto;
+    }
+    .m-cta-sub {
+      font-size: 11px;
+      color: var(--ink-muted);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .m-cta-val {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .m-cta-btns {
+      display: flex;
+      gap: 6px;
+      flex: 1;
+      justify-content: flex-end;
+    }
+    .m-btn-sec {
+      height: 46px;
+      padding: 0 11px;
+      background: #ffffff;
+      color: var(--ink);
+      border: 1px solid var(--ink);
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .m-btn-pri {
+      height: 46px;
+      padding: 0 14px;
+      background: var(--cta);
+      color: #ffffff;
+      border: 0;
+      font-size: 13.5px;
+      font-weight: 800;
+      white-space: nowrap;
+      flex: 1;
+      max-width: 142px;
+    }
+
+    /* Floating Kakao Pill */
+    .kakao-fab {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 150;
+      background: var(--kakao);
+      color: var(--kakao-ink);
+      border: 0;
+      border-radius: 999px;
+      height: 46px;
+      padding: 0 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13.5px;
+      font-weight: 800;
+      box-shadow: 0 8px 20px rgba(10, 19, 23, 0.16);
+    }
+    .site-canvas.is-mobile .kakao-fab {
+      position: sticky;
+      float: right;
+      margin: 0 14px 14px 0;
+      right: auto;
+      bottom: 82px;
+    }
+    /* Hide floating Kakao pill on Mobile Detail view where S6-BAR A안 fixed CTA bar is active (prevents calendar overlap) */
+    .site-canvas.is-mobile.view-detail .kakao-fab {
+      display: none;
+    }
+    @media (max-width: 768px) {
+      .site-canvas.view-detail .kakao-fab { display: none; }
+    }
+
+    /* Footer */
+    .mg-footer {
+      border-top: 1px solid var(--line);
+      background: var(--surface);
+      padding: 28px 32px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+    .mg-footer-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* Lightbox & Quote Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 600;
+      background: rgba(10, 19, 23, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .quote-modal {
+      background: #ffffff;
+      width: 100%;
+      max-width: 460px;
+      border: 1px solid var(--ink);
+      padding: 24px;
+    }
+    .qm-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .qm-head h3 { margin: 0; font-size: 19px; font-weight: 800; }
+    .qm-close {
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--line-strong);
+      background: #ffffff;
+      font-size: 18px;
+    }
+    .qm-summary {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 14px;
+      font-size: 13.5px;
+      margin-bottom: 16px;
+      line-height: 1.65;
+    }
+    .qm-field { margin-bottom: 12px; }
+    .qm-field label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--ink);
+    }
+    .qm-field input, .qm-field select {
+      width: 100%;
+      height: 42px;
+      border: 1px solid var(--line-strong);
+      padding: 0 12px;
+      font-size: 14px;
+    }
+
+    .lightbox-card {
+      width: 100%;
+      max-width: 1020px;
+      background: #0a1317;
+      color: #ffffff;
+      padding: 18px;
+    }
+    .lb-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .lb-img-wrap {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background: #000000;
+      overflow: hidden;
+    }
+    .lb-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .lb-caption {
+      margin-top: 10px;
+      font-size: 13px;
+      color: #d1d5db;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      transform: translateX(-50%);
+      z-index: 700;
+      background: #0a1317;
+      color: #ffffff;
+      padding: 11px 18px;
+      font-size: 13.5px;
+      font-weight: 600;
+      display: none;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+    }
+    .toast.show { display: block; }
+
+    /* ============================================================
+       MOBILE RULES (Shared by .site-canvas.is-mobile AND @media <= 768px)
+       ============================================================ */
+    .site-canvas.is-mobile .mg-header-inner { padding: 0 14px; height: 56px; }
+    .site-canvas.is-mobile .mg-logo-img { height: 28px; }
+    .site-canvas.is-mobile .mg-nav { display: none; }
+    .site-canvas.is-mobile .mg-mypage-btn { height: 34px; padding: 0 10px; font-size: 12px; }
+    .site-canvas.is-mobile .mg-mobile-menu { display: inline-flex; }
+
+    .site-canvas.is-mobile .list-hero-inner { padding: 18px 16px 14px; }
+    .site-canvas.is-mobile .list-h1 { font-size: 21px; }
+    .site-canvas.is-mobile .list-sub { font-size: 13px; }
+    .site-canvas.is-mobile .filter-bar { top: 102px; }
+    .site-canvas.is-mobile .filter-inner { padding: 12px 14px; gap: 10px; }
+    .site-canvas.is-mobile .filter-group { width: 100%; }
+    .site-canvas.is-mobile .filter-label { width: 100%; font-size: 12px; }
+    /* Mobile 4x2 Full Grid Region Filter — ZERO Horizontal Scroll */
+    .site-canvas.is-mobile .region-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+      width: 100%;
+    }
+    .site-canvas.is-mobile .region-grid .chip-btn {
+      padding: 0 4px;
+      height: 38px;
+      font-size: 12px;
+      width: 100%;
+      text-align: center;
+    }
+    .site-canvas.is-mobile .price-chips {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      width: 100%;
+    }
+    .site-canvas.is-mobile .price-chips .chip-btn {
+      padding: 0 4px;
+      height: 36px;
+      font-size: 11.5px;
+      width: 100%;
+    }
+    .site-canvas.is-mobile .filter-right { width: 100%; }
+    .site-canvas.is-mobile .search-input { flex: 1; width: auto; min-width: 0; }
+    .site-canvas.is-mobile .list-container { padding: 16px 14px 48px; }
+    .site-canvas.is-mobile .product-grid { grid-template-columns: 1fr; gap: 24px; }
+    .site-canvas.is-mobile .p-title { min-height: auto; font-size: 16.5px; }
+
+    .site-canvas.is-mobile .detail-wrap { padding: 14px 14px 24px; }
+    .site-canvas.is-mobile .detail-h1 { font-size: 21px; }
+    .site-canvas.is-mobile .detail-subline { font-size: 13px; }
+    .site-canvas.is-mobile .cat-order-note { display: none; }
+    .site-canvas.is-mobile .cat-tab-btn { height: 34px; padding: 0 9px; font-size: 12px; }
+    .site-canvas.is-mobile .gallery-mosaic { grid-template-columns: 1fr; }
+    .site-canvas.is-mobile .mosaic-side { display: none; }
+    .site-canvas.is-mobile .anchor-tabs { top: 102px; margin-bottom: 20px; }
+    .site-canvas.is-mobile .anchor-tab { font-size: 13px; height: 44px; padding: 0 4px; }
+    .site-canvas.is-mobile .detail-grid { grid-template-columns: 1fr; gap: 20px; }
+    .site-canvas.is-mobile .sticky-card { display: none; }
+    .site-canvas.is-mobile .spec-grid { grid-template-columns: 1fr; }
+    .site-canvas.is-mobile .cal-box { padding: 14px 12px; }
+    .site-canvas.is-mobile .cal-months-grid { grid-template-columns: 1fr; }
+    .site-canvas.is-mobile .cal-month-heading { display: none; }
+    .site-canvas.is-mobile .cal-cell { min-height: 48px; padding: 4px 1px; }
+    .site-canvas.is-mobile .cal-price { font-size: 10.5px; }
+    .site-canvas.is-mobile .cal-prio-lbl { font-size: 9.5px; }
+    .site-canvas.is-mobile .inc-grid { grid-template-columns: 1fr; }
+    .site-canvas.is-mobile .mg-footer { padding: 20px 14px; }
+
+    @media (max-width: 1120px) {
+      .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .detail-grid { grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; }
+    }
+    @media (max-width: 768px) {
+      .preview-bar { display: none; }
+      .mg-header { top: 0; }
+      .mg-header-inner { padding: 0 14px; height: 56px; }
+      .mg-logo-img { height: 28px; }
+      .mg-nav { display: none; }
+      .mg-mobile-menu { display: inline-flex; }
+      .list-hero-inner { padding: 18px 16px 14px; }
+      .list-h1 { font-size: 21px; }
+      .filter-bar { top: 56px; }
+      .filter-inner { padding: 12px 14px; }
+      .filter-group { width: 100%; }
+      .region-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; }
+      .region-grid .chip-btn { padding: 0 4px; font-size: 12px; width: 100%; }
+      .list-container { padding: 16px 14px 72px; }
+      .product-grid { grid-template-columns: 1fr; }
+      .detail-wrap { padding: 14px 14px 96px; }
+      .detail-h1 { font-size: 21px; }
+      .gallery-mosaic { grid-template-columns: 1fr; }
+      .mosaic-side { display: none; }
+      .anchor-tabs { top: 56px; }
+      .anchor-tab { font-size: 13px; height: 44px; }
+      .detail-grid { grid-template-columns: 1fr; }
+      .sticky-card { display: none; }
+      .mobile-cta-bar.visible { display: flex; }
+      .spec-grid, .inc-grid { grid-template-columns: 1fr; }
+      .cal-months-grid { grid-template-columns: 1fr; }
+      .cal-month-heading { display: none; }
+      .kakao-fab { bottom: 78px; right: 14px; height: 42px; padding: 0 14px; font-size: 12.5px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Preview Control Bar (Separate from MightyGolf Site Canvas) -->
+  <div class="preview-bar" role="region" aria-label="시안 미리보기 도구">
+    <div class="preview-bar-left">
+      <span class="preview-pill">LIVE PREVIEW</span>
+      <span class="preview-title">마이티골프 국내 반영 시안 · 131건 실데이터</span>
+    </div>
+    <div class="preview-controls">
+      <div class="seg-group" role="group" aria-label="화면 전환">
+        <button type="button" class="seg-btn active" id="btnViewList">목록 (/domestic)</button>
+        <button type="button" class="seg-btn" id="btnViewDetail">상품 상세 (/detail)</button>
+      </div>
+      <div class="seg-group" role="group" aria-label="기기 전환">
+        <button type="button" class="seg-btn active" id="btnModePC">PC (1440px)</button>
+        <button type="button" class="seg-btn" id="btnModeMobile">모바일 (390px)</button>
+      </div>
+      <select class="preview-select" id="quickProductSelect" aria-label="상세 미리보기 상품 선택"></select>
+      <a class="preview-link" href="./index.html">내부 QA 카탈로그 ↗</a>
+    </div>
+  </div>
+
+  <!-- Main Stage -->
+  <div class="canvas-stage" id="canvasStage">
+    <div class="site-canvas" id="siteCanvas">
+      <!-- MightyGolf Official Header -->
+      <header class="mg-header">
+        <div class="mg-header-inner">
+          <button type="button" class="mg-logo-btn" id="logoHomeBtn" aria-label="마이티골프 국내 골프 목록">
+            <img src="./assets/brand/myteegolf_logo_on_light_trimmed.png" alt="MYTGOLF 마이티골프" class="mg-logo-img" />
+          </button>
+          <nav class="mg-nav" aria-label="주요 메뉴">
+            <button type="button" class="mg-nav-item" onclick="showToast('해외 골프 메뉴입니다. 현재 국내 골프 반영 시안을 보고 계십니다.')">해외 골프</button>
+            <button type="button" class="mg-nav-item active" id="navDomesticBtn">국내 골프</button>
+            <button type="button" class="mg-nav-item" onclick="showToast('단체·기업 맞춤 견적 메뉴입니다.')">단체·기업</button>
+          </nav>
+          <div class="mg-header-actions">
+            <button type="button" class="mg-mypage-btn" onclick="showToast('마이페이지 · 견적 및 예약 내역 조회 화면입니다.')">마이페이지</button>
+            <button type="button" class="mg-mobile-menu" aria-label="메뉴" onclick="showToast('모바일 메뉴: 해외 골프 · 국내 골프 · 단체·기업')">☰</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- ======================================================
+           VIEW 1: LISTING VIEW (/domestic)
+           ====================================================== -->
+      <main id="listView">
+        <section class="list-hero-strip">
+          <div class="list-hero-inner">
+            <div>
+              <h1 class="list-h1">국내 1박 2일 골프패키지</h1>
+              <p class="list-sub">구장 내 자체 골프텔·직영 리조트 숙박 · 4인 1팀 양일 캐디 동반 36홀 전용 상품만 엄선했어요.</p>
+            </div>
+            <div class="list-kpi-tags">
+              <span class="kpi-tag">공식 실사 사진 5~15장</span>
+              <span class="kpi-tag">출발일별 요금 달력</span>
+              <span class="kpi-tag">카트·캐디피 정상가 투명 공개</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="filter-bar" aria-label="상품 필터">
+          <div class="filter-inner">
+            <div class="filter-row">
+              <div class="filter-group">
+                <span class="filter-label">지역</span>
+                <div class="region-grid" id="regionFilterGrid"></div>
+              </div>
+            </div>
+            <div class="filter-row">
+              <div class="filter-group">
+                <span class="filter-label">가격대</span>
+                <div class="region-grid price-chips" id="priceFilterGrid">
+                  <button type="button" class="chip-btn active" data-price="all">전체</button>
+                  <button type="button" class="chip-btn" data-price="under30">~30만원</button>
+                  <button type="button" class="chip-btn" data-price="30to50">30~50만원</button>
+                  <button type="button" class="chip-btn" data-price="over50">50만원~</button>
+                  <button type="button" class="chip-btn" data-price="inquiry">별도문의</button>
+                </div>
+              </div>
+              <div class="filter-right">
+                <input type="search" id="searchInput" class="search-input" placeholder="골프장 · 지역 · 골프텔 검색" aria-label="상품 검색" />
+                <select id="sortSelect" class="sort-select" aria-label="정렬 기준">
+                  <option value="recommended">추천순</option>
+                  <option value="price_asc">낮은 가격순</option>
+                  <option value="price_desc">높은 가격순</option>
+                  <option value="photos_desc">사진 많은순</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="list-container">
+          <div class="list-meta-bar">
+            <div>국내 골프 상품 <strong id="totalMatchCount">0</strong>개 · 표시 가격은 1인 기준, 최종 금액은 견적으로 안내해요</div>
+            <span class="cal-live-pill" id="calCoveragePill">요금달력 연동 상품 로딩 중...</span>
+          </div>
+          <div class="product-grid" id="productGrid"></div>
+          <div class="more-wrap" id="moreWrap">
+            <button type="button" class="more-btn" id="loadMoreBtn">상품 더 보기</button>
+          </div>
+        </section>
+      </main>
+
+      <!-- ======================================================
+           VIEW 2: DETAIL VIEW (/domestic/:id)
+           ====================================================== -->
+      <main id="detailView" style="display: none;">
+        <div class="detail-wrap">
+          <div class="detail-topbar">
+            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+              <button type="button" class="back-btn" id="backToListBtn">← 국내 골프 목록</button>
+              <div class="breadcrumb" id="detailBreadcrumb"></div>
+            </div>
+            <button type="button" class="back-btn" id="shareBtn">링크 복사</button>
+          </div>
+
+          <div class="detail-head">
+            <div class="detail-badges" id="detailBadges"></div>
+            <h1 class="detail-h1" id="detailTitle"></h1>
+            <p class="detail-subline" id="detailSubline"></p>
+          </div>
+
+          <!-- 4-Category Official Photo Gallery -->
+          <section class="gallery-section" aria-label="시설 공식 사진 갤러리">
+            <div class="cat-tabs" id="galleryCatTabs"></div>
+            <div class="gallery-mosaic">
+              <div class="hero-frame" id="heroFrame">
+                <img id="heroImg" src="" alt="" width="1200" height="750" />
+                <div class="hero-overlay-top" id="heroOverlayTop"></div>
+                <button type="button" class="hero-nav-btn hero-nav-prev" id="heroPrevBtn" aria-label="이전 사진">‹</button>
+                <button type="button" class="hero-nav-btn hero-nav-next" id="heroNextBtn" aria-label="다음 사진">›</button>
+                <div class="hero-bottom-bar">
+                  <span id="heroCaption"></span>
+                  <span class="hero-counter" id="heroCounter">1 / 1</span>
+                </div>
+              </div>
+              <div class="mosaic-side" id="mosaicSide"></div>
+            </div>
+            <div class="thumb-strip" id="thumbStrip"></div>
+          </section>
+
+          <!-- Sticky 4-Anchor Navigation Tabs -->
+          <nav class="anchor-tabs" aria-label="상품 상세 탭">
+            <button type="button" class="anchor-tab active" data-target="secIntro">상품 소개</button>
+            <button type="button" class="anchor-tab" data-target="secCalendar">출발일·요금</button>
+            <button type="button" class="anchor-tab" data-target="secItinerary">여행 일정</button>
+            <button type="button" class="anchor-tab" data-target="secInclude">포함·불포함</button>
+          </nav>
+
+          <div class="detail-grid">
+            <!-- Left Content Column -->
+            <div class="detail-main">
+              <!-- Section 1: 상품 소개 -->
+              <section class="d-section" id="secIntro">
+                <div class="d-sec-head">
+                  <h2 class="d-sec-title">상품 소개</h2>
+                  <span class="d-sec-sub">마이티골프 자체 검증 상품</span>
+                </div>
+                <div class="spec-grid" id="detailSpecGrid"></div>
+                <p class="intro-prose" id="detailIntroCopy"></p>
+              </section>
+
+              <!-- Section 2: 출발일·요금 (2-Month PC / 1-Month Mobile Calendar) -->
+              <section class="d-section" id="secCalendar">
+                <div class="d-sec-head">
+                  <h2 class="d-sec-title">출발일 · 요금</h2>
+                  <span class="d-sec-sub" id="calSelectedHint">날짜를 선택하면 1인·4인 예상 요금이 바로 반영돼요</span>
+                </div>
+                <div id="calendarMount"></div>
+              </section>
+
+              <!-- Section 3: 여행 일정 -->
+              <section class="d-section" id="secItinerary">
+                <div class="d-sec-head">
+                  <h2 class="d-sec-title">여행 일정</h2>
+                  <span class="d-sec-sub">1박 2일 36홀 표준 일정</span>
+                </div>
+                <div class="itin-list" id="itineraryMount"></div>
+              </section>
+
+              <!-- Section 4: 포함·불포함 및 현장 지불 -->
+              <section class="d-section" id="secInclude">
+                <div class="d-sec-head">
+                  <h2 class="d-sec-title">포함 · 불포함 및 현장 지불</h2>
+                  <span class="d-sec-sub">골프장 공시 정상가 기준</span>
+                </div>
+                <div class="inc-grid" id="incExcMount"></div>
+                <div id="onsiteMount"></div>
+              </section>
+            </div>
+
+            <!-- Right Sticky Booking Card (PC) -->
+            <aside class="sticky-card" aria-label="견적 및 예약 요청">
+              <div class="sc-date-label" id="scDateLabel">최저가 기준 · 출발일을 선택해 보세요</div>
+              <div class="sc-price-main" id="scPriceMain">1인 0원~</div>
+              <div class="sc-price-sub" id="scPriceSub">4인 1팀 기준 예상 금액</div>
+              <div class="sc-divider"></div>
+              <div class="sc-summary-list" id="scSummaryList"></div>
+              <button type="button" class="sc-low-btn" id="scPickLowestBtn" style="display:none;">최저가 출발일 바로 선택하기</button>
+              <button type="button" class="btn-cta-primary" id="scPrimaryBtn">빠른 견적 요청</button>
+              <button type="button" class="btn-cta-secondary" id="scSecondaryBtn">상담 후 예약</button>
+              <ul class="sc-trust">
+                <li>✓ 구장 내 자체 골프텔·직영 리조트 확인 완료</li>
+                <li>✓ 4인 1팀 · 양일 캐디 동반 36홀 전용</li>
+                <li>✓ 최종 티타임·확정 금액은 전담 매니저가 안내해요</li>
+              </ul>
+            </aside>
+          </div>
+        </div>
+
+        <!-- Mobile Fixed Bottom Bar (S6-BAR A안: Right Primary #D94A14 빠른 견적 요청) -->
+        <div class="mobile-cta-bar visible" id="mobileCtaBar">
+          <div class="m-cta-price">
+            <div class="m-cta-sub" id="mCtaSub">1인 기준</div>
+            <div class="m-cta-val" id="mCtaVal">0원~</div>
+          </div>
+          <div class="m-cta-btns">
+            <button type="button" class="m-btn-sec" id="mSecondaryBtn">상담 후 예약</button>
+            <button type="button" class="m-btn-pri" id="mPrimaryBtn">빠른 견적 요청</button>
+          </div>
+        </div>
+      </main>
+
+      <!-- Floating Kakao Talk Consult Pill -->
+      <button type="button" class="kakao-fab" onclick="openQuoteModal('kakao')">
+        <span style="font-weight:900;font-size:11px;border:1.5px solid #191919;padding:1px 4px;border-radius:4px;">TALK</span>
+        <span>카톡 상담</span>
+      </button>
+
+      <!-- Footer -->
+      <footer class="mg-footer">
+        <div class="mg-footer-inner">
+          <div><strong>주식회사 마이스웨이브 · 마이티골프 (MYTGOLF)</strong> · 국내·해외 프리미엄 골프여행 전문</div>
+          <div>본 화면은 마이티골프 홈페이지 반영용 인터랙티브 실사 시안입니다 (131개 상품 실데이터 연동).</div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Quick Quote / Consult Modal -->
+  <div class="modal-backdrop" id="quoteModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="qmTitle">
+    <div class="quote-modal">
+      <div class="qm-head">
+        <h3 id="qmTitle">빠른 견적 요청</h3>
+        <button type="button" class="qm-close" id="qmCloseBtn" aria-label="닫기">×</button>
+      </div>
+      <div class="qm-summary" id="qmSummary"></div>
+      <div class="qm-field">
+        <label for="qmTeams">팀 수 (4인 1팀 기준)</label>
+        <select id="qmTeams">
+          <option value="1">1팀 (4명)</option>
+          <option value="2">2팀 (8명)</option>
+          <option value="3">3팀 (12명)</option>
+          <option value="4">4팀 이상 (단체 맞춤)</option>
+        </select>
+      </div>
+      <div class="qm-field">
+        <label for="qmName">성함</label>
+        <input type="text" id="qmName" placeholder="홍길동" />
+      </div>
+      <div class="qm-field">
+        <label for="qmPhone">연락처</label>
+        <input type="tel" id="qmPhone" placeholder="010-0000-0000" />
+      </div>
+      <button type="button" class="btn-cta-primary" id="qmSubmitBtn">견적 요청 접수하기 (시안 테스트)</button>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div class="modal-backdrop" id="lightboxBackdrop" role="dialog" aria-modal="true" aria-label="사진 크게 보기">
+    <div class="lightbox-card">
+      <div class="lb-top">
+        <div id="lbCatInfo" style="font-size:13.5px;font-weight:700;"></div>
+        <button type="button" class="qm-close" id="lbCloseBtn" style="background:#1f2937;color:#fff;border-color:#374151;" aria-label="닫기">×</button>
+      </div>
+      <div class="lb-img-wrap">
+        <img id="lbImg" src="" alt="" />
+        <button type="button" class="hero-nav-btn hero-nav-prev" id="lbPrevBtn" aria-label="이전 사진">‹</button>
+        <button type="button" class="hero-nav-btn hero-nav-next" id="lbNextBtn" aria-label="다음 사진">›</button>
+      </div>
+      <div class="lb-caption">
+        <span id="lbCaptionText"></span>
+        <span id="lbCounter"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const CAT_ORDER = ['clubhouse', 'course', 'golftel', 'facilities'];
+    const CAT_LABELS = {
+      all: '전체',
+      clubhouse: '1. 클럽하우스',
+      course: '2. 골프장',
+      golftel: '3. 골프텔(객실)',
+      facilities: '4. 부대시설'
+    };
+    const CAT_SHORT = {
+      clubhouse: '클럽하우스',
+      course: '골프장',
+      golftel: '골프텔',
+      facilities: '부대시설'
+    };
+    const REGION_ORDER = ['전체', '경기', '강원', '충청', '경상', '전라', '제주'];
+    const DOW_KR = ['일', '월', '화', '수', '목', '금', '토'];
+
+    const state = {
+      items: [],
+      view: 'list',      // 'list' | 'detail'
+      device: 'pc',      // 'pc' | 'mobile'
+      region: '전체',
+      priceBand: 'all',
+      search: '',
+      sort: 'recommended',
+      visibleCount: 16,
+      currentItem: null,
+      // Detail gallery state
+      galleryPhotos: [],
+      activeCat: 'all',
+      activePhotoIdx: 0,
+      // Calendar state
+      calMonths: [],     // ['2026-12', '2027-01', ...]
+      calOffset: 0,
+      selectedDate: null // 'YYYY-MM-DD'
+    };
+
+    function fmtWon(num) {
+      if (num == null || isNaN(num)) return '';
+      return Number(num).toLocaleString('ko-KR') + '원';
+    }
+
+    function cleanTitle(item) {
+      let t = (item.title || '').replace(/CC1박/g, 'CC 1박').replace(/GC1박/g, 'GC 1박').replace(/1박2일/g, '1박 2일').replace(/\s+/g, ' ').trim();
+      return t;
+    }
+
+    function formatUpdatedAt(iso) {
+      if (!iso) return '12.04 20:47';
+      const m = String(iso).match(/(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);
+      if (!m) return '12.04 20:47';
+      return `${m[2]}.${m[3]} ${m[4]}:${m[5]}`;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function isMobileView() {
+      return state.device === 'mobile' || window.innerWidth <= 768;
+    }
+
+    function getFlagshipScore(item) {
+      const cats = new Set(item.gallery_categories || []).size;
+      const dp = item.daily_prices || {};
+      const openCnt = Object.values(dp).filter(v => v && v.s === 'open' && v.p).length;
+      const prioCnt = Object.values(dp).filter(v => v && v.s === 'priority').length;
+      return cats * 1000 + (openCnt > 0 ? 500 : 0) + (prioCnt > 0 ? 200 : 0) + Math.min(openCnt, 60) + (item.gallery_urls || []).length * 10;
+    }
+
+    async function init() {
+      try {
+        const res = await fetch('./data/products.json', { cache: 'no-store' });
+        const data = await res.json();
+        state.items = Array.isArray(data) ? data : (data.items || []);
+        const withCal = state.items.filter(x => x.daily_prices && Object.keys(x.daily_prices).length > 0).length;
+        document.getElementById('calCoveragePill').textContent = `출발일 요금달력 연동 ${withCal} / ${state.items.length}개`;
+
+        populateQuickSelector();
+        renderRegionChips();
+        renderList();
+
+        // Default flagship product ready if user clicks Detail View directly
+        const flagship = state.items.find(x => x.uid === 'giantgolf_83')
+          || [...state.items].sort((a, b) => getFlagshipScore(b) - getFlagshipScore(a))[0];
+        if (flagship) {
+          state.currentItem = flagship;
+          document.getElementById('quickProductSelect').value = flagship.uid;
+        }
+
+        // Support deep link ?view=detail&uid=...&device=mobile
+        const qs = new URLSearchParams(location.search);
+        if (qs.get('device') === 'mobile') setDevice('mobile');
+        if (qs.get('uid')) {
+          const found = state.items.find(x => x.uid === qs.get('uid'));
+          if (found) state.currentItem = found;
+        }
+        if (qs.get('view') === 'detail' && state.currentItem) {
+          openDetail(state.currentItem);
+        }
+      } catch (err) {
+        console.error(err);
+        showToast('상품 데이터를 불러오지 못했습니다.');
+      }
+    }
+
+    function populateQuickSelector() {
+      const sel = document.getElementById('quickProductSelect');
+      const sorted = [...state.items].sort((a, b) => getFlagshipScore(b) - getFlagshipScore(a));
+      sel.innerHTML = sorted.map(it => {
+        const cats = new Set(it.gallery_categories || []).size;
+        const dpCount = Object.keys(it.daily_prices || {}).length;
+        const tag = dpCount > 0 ? `달력${dpCount}일` : '별도문의';
+        return `<option value="${it.uid}">[${it.region}] ${cleanTitle(it)} (사진${(it.gallery_urls||[]).length} · ${cats}분류 · ${tag})</option>`;
+      }).join('');
+    }
+
+    function renderRegionChips() {
+      const counts = { '전체': state.items.length };
+      for (const it of state.items) counts[it.region] = (counts[it.region] || 0) + 1;
+      const grid = document.getElementById('regionFilterGrid');
+      grid.innerHTML = REGION_ORDER.map(reg => `
+        <button type="button" class="chip-btn ${state.region === reg ? 'active' : ''}" data-region="${reg}">
+          ${reg}<span class="chip-count">${counts[reg] || 0}</span>
+        </button>
+      `).join('');
+      grid.querySelectorAll('.chip-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.region = btn.dataset.region;
+          state.visibleCount = 16;
+          renderRegionChips();
+          renderList();
+        });
+      });
+    }
+
+    function getFilteredItems() {
+      const q = state.search.trim().toLowerCase();
+      let list = state.items.filter(it => {
+        if (state.region !== '전체' && it.region !== state.region) return false;
+        const p = it.price_min;
+        if (state.priceBand === 'under30' && !(p != null && p < 300000)) return false;
+        if (state.priceBand === '30to50' && !(p != null && p >= 300000 && p <= 500000)) return false;
+        if (state.priceBand === 'over50' && !(p != null && p > 500000)) return false;
+        if (state.priceBand === 'inquiry' && p != null) return false;
+        if (q) {
+          const hay = [it.title, it.region, it.sub_region, it.hotel, ...(it.golf_courses || [])].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (state.sort === 'recommended') {
+        list.sort((a, b) => getFlagshipScore(b) - getFlagshipScore(a));
+      } else if (state.sort === 'price_asc') {
+        list.sort((a, b) => (a.price_min ?? 99999999) - (b.price_min ?? 99999999));
+      } else if (state.sort === 'price_desc') {
+        list.sort((a, b) => (b.price_min ?? -1) - (a.price_min ?? -1));
+      } else if (state.sort === 'photos_desc') {
+        list.sort((a, b) => (b.gallery_urls?.length || 0) - (a.gallery_urls?.length || 0));
+      }
+      return list;
+    }
+
+    function renderList() {
+      const filtered = getFilteredItems();
+      document.getElementById('totalMatchCount').textContent = filtered.length;
+      const slice = filtered.slice(0, state.visibleCount);
+      const grid = document.getElementById('productGrid');
+
+      if (slice.length === 0) {
+        grid.innerHTML = `<div style="grid-column:1/-1;padding:64px 20px;text-align:center;border:1px solid var(--line);color:var(--ink-muted);">조건에 맞는 국내 골프 상품이 없습니다. 필터를 조정해 보세요.</div>`;
+        document.getElementById('moreWrap').style.display = 'none';
+        return;
+      }
+
+      grid.innerHTML = slice.map(it => {
+        const subLoc = it.sub_region ? `${it.region} ${it.sub_region}` : it.region;
+        const isTwoCourse = (it.golf_courses || []).length >= 2;
+        const hasCal = it.daily_prices && Object.values(it.daily_prices).some(v => v && v.s === 'open' && v.p);
+        const photoCnt = (it.gallery_urls || []).length;
+        const hotelLabel = it.hotel || '자체 골프텔';
+        const priceHtml = it.price_min != null
+          ? `<div class="p-price"><span class="p-price-unit">1인</span>${Number(it.price_min).toLocaleString('ko-KR')}원~</div>`
+          : `<div class="p-price-inquiry">별도 문의</div>`;
+
+        return `
+          <button type="button" class="p-card" data-uid="${it.uid}">
+            <div class="p-thumb-wrap">
+              <img class="p-thumb" src="${it.thumbnail_url}" alt="${(it.thumbnail_alt || cleanTitle(it)).replace(/"/g, '&quot;')}" loading="lazy" width="1200" height="750" />
+              <span class="p-type-tag">골프+숙박</span>
+              <span class="p-photo-badge">사진 ${photoCnt}장</span>
+            </div>
+            <div class="p-body">
+              <div class="p-loc">
+                <span>국내 · ${subLoc}</span>
+                ${isTwoCourse ? '<span class="p-2course">2색</span>' : ''}
+              </div>
+              <div class="p-title">${cleanTitle(it)}</div>
+              <div class="p-meta">1박 2일 · 36홀 · ${hotelLabel}</div>
+              <div class="p-price-row">
+                ${priceHtml}
+                ${hasCal ? '<span class="p-cal-tag">요금달력</span>' : ''}
+              </div>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.p-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const item = state.items.find(x => x.uid === card.dataset.uid);
+          if (item) openDetail(item);
+        });
+      });
+
+      const moreWrap = document.getElementById('moreWrap');
+      if (filtered.length > slice.length) {
+        moreWrap.style.display = 'block';
+        document.getElementById('loadMoreBtn').textContent = `상품 더 보기 (${slice.length} / ${filtered.length})`;
+      } else {
+        moreWrap.style.display = 'none';
+      }
+    }
+
+    /* ============================================================
+       DETAIL VIEW RENDERER
+       ============================================================ */
+    function setView(viewName) {
+      state.view = viewName;
+      document.getElementById('listView').style.display = viewName === 'list' ? 'block' : 'none';
+      document.getElementById('detailView').style.display = viewName === 'detail' ? 'block' : 'none';
+      document.getElementById('siteCanvas').classList.toggle('view-detail', viewName === 'detail');
+      document.getElementById('btnViewList').classList.toggle('active', viewName === 'list');
+      document.getElementById('btnViewDetail').classList.toggle('active', viewName === 'detail');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function openDetail(item) {
+      state.currentItem = item;
+      document.getElementById('quickProductSelect').value = item.uid;
+      state.activeCat = 'all';
+      state.activePhotoIdx = 0;
+      state.selectedDate = null;
+
+      // Build photo array preserving 4-category order & representative flag
+      const urls = item.gallery_urls || [item.thumbnail_url];
+      const cats = item.gallery_categories || urls.map(() => 'course');
+      const alts = item.gallery_alts || urls.map(() => cleanTitle(item));
+      state.galleryPhotos = urls.map((u, idx) => ({
+        url: u,
+        cat: cats[idx] || 'course',
+        alt: alts[idx] || cleanTitle(item),
+        isRep: u === item.thumbnail_url
+      }));
+
+      // Jump initial view to representative photo if exists
+      const repIdx = state.galleryPhotos.findIndex(p => p.isRep);
+      state.activePhotoIdx = repIdx >= 0 ? repIdx : 0;
+
+      // Header & Breadcrumb
+      const locStr = item.sub_region ? `${item.region} · ${item.sub_region}` : item.region;
+      document.getElementById('detailBreadcrumb').innerHTML = `국내 골프 › ${locStr} › <strong>${(item.golf_courses || [cleanTitle(item)]).join(' + ')}</strong>`;
+
+      const badges = ['골프+숙박', '자체 골프텔·직영 리조트', '4인 1팀 · 양일 캐디'];
+      if ((item.golf_courses || []).length >= 2) badges.push('2색 라운드');
+      document.getElementById('detailBadges').innerHTML = badges.map((b, i) =>
+        `<span class="d-badge ${i === 1 ? 'accent' : ''}">${b}</span>`
+      ).join('');
+
+      document.getElementById('detailTitle').textContent = cleanTitle(item);
+      document.getElementById('detailSubline').textContent = `${locStr} · 1박 2일 36홀 · ${item.hotel || '구장 내 자체 골프텔'}`;
+
+      // Gallery
+      renderGalleryCategoryTabs();
+      renderGalleryVisuals();
+
+      // Section 1: Spec + Intro
+      const feeSummary = item.onsite_fee_summary
+        ? item.onsite_fee_summary.replace(/^현장 지불\s*·\s*/, '')
+        : '골프장 정상가 기준 현장 지불';
+      document.getElementById('detailSpecGrid').innerHTML = `
+        <div class="spec-box">
+          <div class="spec-k">골프장 (36홀)</div>
+          <div class="spec-v">${(item.golf_courses || []).join(' + ') || cleanTitle(item)}</div>
+        </div>
+        <div class="spec-box">
+          <div class="spec-k">숙소 (자체 골프텔·직영 리조트)</div>
+          <div class="spec-v">${item.hotel || '구장 내 자체 골프텔'}</div>
+        </div>
+        <div class="spec-box">
+          <div class="spec-k">라운드 조건</div>
+          <div class="spec-v">${item.team_size || '4인 1팀'} · ${item.caddie_condition || '양일 캐디 동반'}</div>
+        </div>
+        <div class="spec-box">
+          <div class="spec-k">현장 지불 (18홀/팀 정상가)</div>
+          <div class="spec-v">${feeSummary}</div>
+        </div>
+      `;
+      document.getElementById('detailIntroCopy').textContent = item.intro_copy || '1박 2일 36홀과 구장 내 자체 골프텔 숙박이 결합된 마이티골프 엄선 국내 골프패키지입니다.';
+
+      // Section 2: Calendar
+      setupCalendarData(item);
+      renderCalendar();
+
+      // Section 3: Itinerary
+      const courses = item.golf_courses && item.golf_courses.length ? item.golf_courses : [cleanTitle(item)];
+      const day1Course = courses[0];
+      const day2Course = courses[1] || courses[0];
+      const hotelName = item.hotel || '구장 내 자체 골프텔';
+      document.getElementById('itineraryMount').innerHTML = `
+        <div class="itin-day">
+          <div class="itin-day-head">
+            <span class="itin-badge">1일차</span>
+            <span class="itin-day-title">${day1Course} 18홀 라운드 + ${hotelName} 투숙</span>
+          </div>
+          <ul class="itin-steps">
+            <li>${day1Course} 클럽하우스 도착 및 개별 체크인 (티오프 40분 전 도착 권장)</li>
+            <li>1일차 18홀 라운드 진행 (4인 1팀 · 캐디 동반)</li>
+            <li>라운드 종료 후 구장 내 <strong>${hotelName}</strong> 체크인 및 자유 휴식</li>
+          </ul>
+        </div>
+        <div class="itin-day">
+          <div class="itin-day-head">
+            <span class="itin-badge">2일차</span>
+            <span class="itin-day-title">${day2Course} 18홀 라운드 및 귀가</span>
+          </div>
+          <ul class="itin-steps">
+            <li>${hotelName} 체크아웃 및 클럽하우스 이동</li>
+            <li>2일차 18홀 라운드 진행 (4인 1팀 · 캐디 동반 · 총 36홀 완주)</li>
+            <li>라운드 종료 후 사우나 이용 및 개별 귀가</li>
+          </ul>
+        </div>
+      `;
+
+      // Section 4: Includes / Excludes + Onsite Fees
+      const roomTxt = item.room_assignment ? ` (${item.room_assignment})` : '';
+      const mealIncluded = (item.badges || []).some(b => /조식|석식|식사/.test(b)) || /조식/.test(item.title || '');
+      document.getElementById('incExcMount').innerHTML = `
+        <div class="inc-card">
+          <h4>포함 사항</h4>
+          <ul>
+            <li>36홀 그린피 (1박 2일 양일 18홀 × 2회)</li>
+            <li>${hotelName} 1박 숙박${roomTxt}</li>
+            <li>4인 1팀 · 전 일정 캐디 동반 라운드 배정</li>
+            ${mealIncluded ? '<li>일정표 기준 포함 식사 (상품 상세 조건 따름)</li>' : ''}
+          </ul>
+        </div>
+        <div class="inc-card">
+          <h4>불포함 사항</h4>
+          <ul>
+            <li>카트비 · 캐디피 (골프장 현장 지불)</li>
+            <li>${mealIncluded ? '포함 표기 외 식사 및 식음료' : '전 일정 식사 및 식음료'}</li>
+            <li>그늘집, 프로샵, 개인 경비 및 여행자보험</li>
+          </ul>
+        </div>
+      `;
+
+      const fees = item.onsite_fees || [];
+      if (fees.length > 0) {
+        const rows = fees.map(f => {
+          const cart = f.cart_fee_18h != null ? fmtWon(f.cart_fee_18h) : '확인 필요';
+          const cad = f.caddie_fee_18h != null ? fmtWon(f.caddie_fee_18h) : '확인 필요';
+          const tot = (f.cart_fee_18h != null && f.caddie_fee_18h != null) ? fmtWon(f.cart_fee_18h + f.caddie_fee_18h) : '-';
+          return `
+            <tr>
+              <td><strong>${f.course}</strong></td>
+              <td>${cart}</td>
+              <td>${cad}</td>
+              <td><strong>${tot}</strong></td>
+              <td style="color:var(--ink-muted);font-size:12px;">${f.source || '공식 확인'}</td>
+            </tr>
+          `;
+        }).join('');
+        document.getElementById('onsiteMount').innerHTML = `
+          <div class="onsite-card">
+            <div class="onsite-head">
+              <h4>현장 지불 정상가 안내 (18홀 · 4인 1팀 기준)</h4>
+              <span class="onsite-tag">현장 지불</span>
+            </div>
+            <table class="onsite-table">
+              <thead>
+                <tr>
+                  <th>골프장</th>
+                  <th>카트비</th>
+                  <th>캐디피</th>
+                  <th>18홀 합계</th>
+                  <th>출처</th>
+                </tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+            <p class="onsite-note">※ 1박 2일 36홀(18홀 × 2회) 이용 시 골프장 프런트에서 2회분 정상가가 현장 결제됩니다.</p>
+          </div>
+        `;
+      } else {
+        document.getElementById('onsiteMount').innerHTML = `
+          <div class="onsite-card">
+            <div class="onsite-head">
+              <h4>현장 지불 안내</h4>
+              <span class="onsite-tag">현장 지불</span>
+            </div>
+            <p class="onsite-note" style="margin:0;">카트비 및 캐디피는 골프장 정상가 기준으로 현장에서 지불하며, 견적 안내 시 정확한 요금을 함께 보내드립니다.</p>
+          </div>
+        `;
+      }
+
+      updateBookingPanel();
+      setView('detail');
+    }
+
+    /* ============================================================
+       GALLERY CONTROLS (4-Category Strict Order)
+       ============================================================ */
+    function getFilteredGalleryIndices() {
+      if (state.activeCat === 'all') return state.galleryPhotos.map((_, i) => i);
+      return state.galleryPhotos.map((p, i) => p.cat === state.activeCat ? i : -1).filter(i => i >= 0);
+    }
+
+    function renderGalleryCategoryTabs() {
+      const counts = { all: state.galleryPhotos.length };
+      for (const p of state.galleryPhotos) counts[p.cat] = (counts[p.cat] || 0) + 1;
+      const tabs = ['all', ...CAT_ORDER.filter(c => (counts[c] || 0) > 0)];
+      const wrap = document.getElementById('galleryCatTabs');
+      wrap.innerHTML = tabs.map(c => `
+        <button type="button" class="cat-tab-btn ${state.activeCat === c ? 'active' : ''}" data-cat="${c}">
+          ${CAT_LABELS[c]} <span style="opacity:.72;">(${counts[c]})</span>
+        </button>
+      `).join('') + `<span class="cat-order-note">정렬 기준: 클럽하우스 → 골프장 → 골프텔(객실) → 부대시설</span>`;
+
+      wrap.querySelectorAll('.cat-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeCat = btn.dataset.cat;
+          const indices = getFilteredGalleryIndices();
+          if (indices.length > 0) state.activePhotoIdx = indices[0];
+          renderGalleryCategoryTabs();
+          renderGalleryVisuals();
+        });
+      });
+    }
+
+    function renderGalleryVisuals() {
+      const indices = getFilteredGalleryIndices();
+      if (indices.length === 0) return;
+      if (!indices.includes(state.activePhotoIdx)) state.activePhotoIdx = indices[0];
+
+      const photo = state.galleryPhotos[state.activePhotoIdx];
+      const posInView = indices.indexOf(state.activePhotoIdx) + 1;
+
+      const heroImg = document.getElementById('heroImg');
+      heroImg.src = photo.url;
+      heroImg.alt = photo.alt;
+      document.getElementById('heroCaption').textContent = photo.alt;
+      document.getElementById('heroCounter').textContent = `${posInView} / ${indices.length}`;
+
+      document.getElementById('heroOverlayTop').innerHTML = `
+        <span class="hero-cat-pill">${CAT_SHORT[photo.cat] || '공식 사진'}</span>
+        ${photo.isRep ? '<span class="hero-rep-pill">★ 대표 썸네일</span>' : ''}
+      `;
+
+      // Side 2x2 Mosaic (4 next preview photos)
+      const sideIndices = indices.filter(i => i !== state.activePhotoIdx).slice(0, 4);
+      const remaining = Math.max(0, indices.length - 5);
+      const mosaic = document.getElementById('mosaicSide');
+      mosaic.innerHTML = sideIndices.map((gi, idx) => {
+        const p = state.galleryPhotos[gi];
+        const isLast = idx === sideIndices.length - 1 && remaining > 0;
+        return `
+          <button type="button" class="side-tile ${gi === state.activePhotoIdx ? 'active' : ''}" data-gi="${gi}" data-open-lb="${isLast ? '1' : '0'}">
+            <img src="${p.url}" alt="${p.alt.replace(/"/g, '&quot;')}" loading="lazy" />
+            <span class="side-tile-cat">${CAT_SHORT[p.cat] || ''}</span>
+            ${isLast ? `<div class="side-more-overlay"><span>+${remaining}장</span><span style="font-size:11.5px;font-weight:600;">전체 보기</span></div>` : ''}
+          </button>
+        `;
+      }).join('');
+
+      mosaic.querySelectorAll('.side-tile').forEach(tile => {
+        tile.addEventListener('click', () => {
+          const gi = Number(tile.dataset.gi);
+          state.activePhotoIdx = gi;
+          renderGalleryVisuals();
+          if (tile.dataset.openLb === '1') openLightbox();
+        });
+      });
+
+      // Bottom Thumbnail Strip
+      const strip = document.getElementById('thumbStrip');
+      strip.innerHTML = indices.map(gi => {
+        const p = state.galleryPhotos[gi];
+        return `
+          <button type="button" class="strip-item ${gi === state.activePhotoIdx ? 'active' : ''}" data-gi="${gi}" aria-label="${p.alt.replace(/"/g, '&quot;')}">
+            <img src="${p.url}" alt="" loading="lazy" />
+            <span class="strip-cat-dot">${p.isRep ? '★' : (CAT_SHORT[p.cat] || '')}</span>
+          </button>
+        `;
+      }).join('');
+      strip.querySelectorAll('.strip-item').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activePhotoIdx = Number(btn.dataset.gi);
+          renderGalleryVisuals();
+        });
+      });
+    }
+
+    function stepPhoto(delta) {
+      const indices = getFilteredGalleryIndices();
+      if (!indices.length) return;
+      const curPos = indices.indexOf(state.activePhotoIdx);
+      const nextPos = (curPos + delta + indices.length) % indices.length;
+      state.activePhotoIdx = indices[nextPos];
+      renderGalleryVisuals();
+      if (document.getElementById('lightboxBackdrop').classList.contains('open')) {
+        syncLightbox();
+      }
+    }
+
+    function openLightbox() {
+      syncLightbox();
+      document.getElementById('lightboxBackdrop').classList.add('open');
+    }
+
+    function syncLightbox() {
+      const indices = getFilteredGalleryIndices();
+      const photo = state.galleryPhotos[state.activePhotoIdx];
+      const pos = indices.indexOf(state.activePhotoIdx) + 1;
+      document.getElementById('lbImg').src = photo.url;
+      document.getElementById('lbImg').alt = photo.alt;
+      document.getElementById('lbCatInfo').textContent = `${CAT_LABELS[photo.cat] || '공식 사진'} ${photo.isRep ? '· ★ 대표 썸네일' : ''}`;
+      document.getElementById('lbCaptionText').textContent = photo.alt;
+      document.getElementById('lbCounter').textContent = `${pos} / ${indices.length}`;
+    }
+
+    /* ============================================================
+       2-MONTH PC / 1-MONTH MOBILE DAILY PRICE CALENDAR
+       ============================================================ */
+    function setupCalendarData(item) {
+      const dp = item.daily_prices || {};
+      const keys = Object.keys(dp).sort();
+      const monthSet = new Set(keys.map(k => k.slice(0, 7)));
+      state.calMonths = Array.from(monthSet).sort();
+      state.calOffset = 0;
+
+      // Auto-select first open priced date? Keep null initially so lowest price shows until clicked, OR highlight lowest
+      state.selectedDate = null;
+    }
+
+    function renderMonthGrid(ym, dp) {
+      const [yStr, mStr] = ym.split('-');
+      const year = Number(yStr);
+      const month = Number(mStr); // 1-12
+      const firstDow = new Date(year, month - 1, 1).getDay();
+      const daysInMonth = new Date(year, month, 0).getDate();
+
+      // Compute lowest price in this month
+      let minP = Infinity;
+      for (let d = 1; d <= daysInMonth; d++) {
+        const key = `${yStr}-${mStr}-${String(d).padStart(2, '0')}`;
+        const cell = dp[key];
+        if (cell && cell.s === 'open' && cell.p && cell.p < minP) minP = cell.p;
+      }
+
+      let cellsHtml = '';
+      for (let i = 0; i < firstDow; i++) {
+        cellsHtml += `<div class="cal-cell empty"></div>`;
+      }
+      for (let d = 1; d <= daysInMonth; d++) {
+        const key = `${yStr}-${mStr}-${String(d).padStart(2, '0')}`;
+        const dow = (firstDow + d - 1) % 7;
+        const dowCls = dow === 0 ? 'sun' : (dow === 6 ? 'sat' : '');
+        const entry = dp[key];
+        const isSel = state.selectedDate === key;
+
+        if (entry && entry.s === 'open' && entry.p) {
+          const isLow = entry.p === minP;
+          const label = entry.l || `${Math.round(entry.p / 1000) / 10}만`;
+          cellsHtml += `
+            <button type="button" class="cal-cell is-open ${dowCls} ${isLow ? 'is-low' : ''} ${isSel ? 'selected' : ''}" data-date="${key}">
+              <span class="cal-day">${String(d).padStart(2, '0')}</span>
+              <span class="cal-price">${label}</span>
+            </button>
+          `;
+        } else if (entry && entry.s === 'priority') {
+          cellsHtml += `
+            <button type="button" class="cal-cell is-prio ${dowCls} ${isSel ? 'selected' : ''}" data-date="${key}">
+              <span class="cal-day">${String(d).padStart(2, '0')}</span>
+              <span class="cal-prio-lbl">우선예약</span>
+            </button>
+          `;
+        } else {
+          cellsHtml += `
+            <div class="cal-cell disabled ${dowCls}">
+              <span class="cal-day">${String(d).padStart(2, '0')}</span>
+            </div>
+          `;
+        }
+      }
+
+      return `
+        <div class="cal-month-card">
+          <div class="cal-month-heading">${year}년 ${month}월</div>
+          <div class="cal-dow-row">
+            ${DOW_KR.map((w, i) => `<div class="cal-dow ${i === 0 ? 'sun' : i === 6 ? 'sat' : ''}">${w}</div>`).join('')}
+          </div>
+          <div class="cal-days-grid">${cellsHtml}</div>
+        </div>
+      `;
+    }
+
+    function renderCalendar() {
+      const item = state.currentItem;
+      const mount = document.getElementById('calendarMount');
+      const dp = item.daily_prices || {};
+      const months = state.calMonths;
+
+      if (!months.length) {
+        mount.innerHTML = `
+          <div class="inquiry-cal-box">
+            <h4>실시간 티타임 · 별도 문의 상품</h4>
+            <p>시즌 및 티타임에 따라 요금이 수시 변동되는 상품입니다. 희망 출발일을 선택해 빠른 견적을 요청해 주세요.</p>
+            <input type="date" id="inquiryDateInput" class="inquiry-date-input" value="${state.selectedDate || '2026-12-12'}" />
+          </div>
+          <div class="cal-rnw-row">
+            <span class="cal-rnw-left">요금 갱신 ${formatUpdatedAt(item.daily_prices_updated_at)}</span>
+            <span class="cal-rnw-right">실시간 유선·카톡 견적 안내</span>
+          </div>
+        `;
+        const inp = document.getElementById('inquiryDateInput');
+        inp.addEventListener('change', () => {
+          state.selectedDate = inp.value;
+          updateBookingPanel();
+        });
+        return;
+      }
+
+      const mobile = isMobileView();
+      const span = mobile ? 1 : Math.min(2, months.length);
+      const maxOffset = Math.max(0, months.length - span);
+      if (state.calOffset > maxOffset) state.calOffset = maxOffset;
+
+      const shownMonths = months.slice(state.calOffset, state.calOffset + span);
+      const titleLabel = shownMonths.map(ym => {
+        const [y, m] = ym.split('-');
+        return `${y}년 ${Number(m)}월`;
+      }).join('  —  ');
+
+      mount.innerHTML = `
+        <div class="cal-box">
+          <div class="cal-nav">
+            <button type="button" class="cal-arrow" id="calPrevBtn" ${state.calOffset <= 0 ? 'disabled' : ''} aria-label="이전 달">‹</button>
+            <div class="cal-nav-title">${titleLabel}</div>
+            <button type="button" class="cal-arrow" id="calNextBtn" ${state.calOffset >= maxOffset ? 'disabled' : ''} aria-label="다음 달">›</button>
+          </div>
+          <div class="cal-legend">
+            <span class="leg-item"><span class="leg-dot open"></span>예약 가능 (1인 만 원)</span>
+            <span class="leg-item"><span class="leg-dot low"></span>해당 월 최저가</span>
+            <span class="leg-item"><span class="leg-dot prio"></span>우선예약 (견적 문의)</span>
+            <span class="leg-item"><span class="leg-dot closed"></span>마감 · 미오픈</span>
+          </div>
+          <div class="cal-months-grid">
+            ${shownMonths.map(ym => renderMonthGrid(ym, dp)).join('')}
+          </div>
+          <div class="cal-disclaimer">
+            성인 1인 요금(만 원)이에요. 하루 한 번 갱신되어 실제와 다를 수 있고, 최종 금액은 견적으로 안내해요.
+          </div>
+        </div>
+        <div class="cal-rnw-row">
+          <span class="cal-rnw-left">요금 갱신 ${formatUpdatedAt(item.daily_prices_updated_at)}</span>
+          <span class="cal-rnw-right">참고 시세 연동 · 마이티골프 직계약/제휴가 전환 예정</span>
+        </div>
+      `;
+
+      document.getElementById('calPrevBtn').addEventListener('click', () => {
+        if (state.calOffset > 0) { state.calOffset--; renderCalendar(); }
+      });
+      document.getElementById('calNextBtn').addEventListener('click', () => {
+        if (state.calOffset < maxOffset) { state.calOffset++; renderCalendar(); }
+      });
+      mount.querySelectorAll('.cal-cell[data-date]').forEach(cell => {
+        cell.addEventListener('click', () => {
+          state.selectedDate = cell.dataset.date;
+          renderCalendar();
+          updateBookingPanel();
+        });
+      });
+    }
+
+    function formatKorDate(isoDate) {
+      if (!isoDate) return '';
+      const [y, m, d] = isoDate.split('-').map(Number);
+      const dow = DOW_KR[new Date(y, m - 1, d).getDay()];
+      return `${y}.${String(m).padStart(2, '0')}.${String(d).padStart(2, '0')}(${dow})`;
+    }
+
+    function findCheapestDate(item) {
+      const dp = item.daily_prices || {};
+      let bestKey = null;
+      let bestP = Infinity;
+      for (const [k, v] of Object.entries(dp)) {
+        if (v && v.s === 'open' && v.p && v.p < bestP) {
+          bestP = v.p;
+          bestKey = k;
+        }
+      }
+      return bestKey ? { date: bestKey, price: bestP } : null;
+    }
+
+    function updateBookingPanel() {
+      const item = state.currentItem;
+      if (!item) return;
+      const dp = item.daily_prices || {};
+      const selEntry = state.selectedDate ? dp[state.selectedDate] : null;
+      const cheapest = findCheapestDate(item);
+
+      const scDateLabel = document.getElementById('scDateLabel');
+      const scPriceMain = document.getElementById('scPriceMain');
+      const scPriceSub = document.getElementById('scPriceSub');
+      const mCtaSub = document.getElementById('mCtaSub');
+      const mCtaVal = document.getElementById('mCtaVal');
+      const hint = document.getElementById('calSelectedHint');
+
+      if (state.selectedDate && selEntry && selEntry.s === 'open' && selEntry.p) {
+        const dStr = formatKorDate(state.selectedDate);
+        const shortD = dStr.slice(5);
+        scDateLabel.textContent = `선택 출발일 · ${dStr} (1박 2일)`;
+        scPriceMain.textContent = `1인 ${fmtWon(selEntry.p)}`;
+        scPriceSub.textContent = `4인 1팀 예상 합계 ${fmtWon(selEntry.p * 4)} (현장 지불 별도)`;
+        mCtaSub.textContent = `${shortD} 1인`;
+        mCtaVal.textContent = fmtWon(selEntry.p);
+        hint.textContent = `선택일 ${dStr} · 1인 ${fmtWon(selEntry.p)}`;
+      } else if (state.selectedDate && selEntry && selEntry.s === 'priority') {
+        const dStr = formatKorDate(state.selectedDate);
+        const shortD = dStr.slice(5);
+        scDateLabel.textContent = `선택 출발일 · ${dStr} (우선예약)`;
+        scPriceMain.textContent = `우선예약 · 견적 확인`;
+        scPriceSub.textContent = `희망일 티타임·1인 확정가를 빠르게 안내해 드려요.`;
+        mCtaSub.textContent = `${shortD} 우선예약`;
+        mCtaVal.textContent = `견적 확인`;
+        hint.textContent = `선택일 ${dStr} · 우선예약(견적 문의)`;
+      } else if (item.price_min != null) {
+        scDateLabel.textContent = state.selectedDate
+          ? `희망 출발일 · ${formatKorDate(state.selectedDate)}`
+          : `1박 2일 최저가 기준 · 날짜를 선택해 보세요`;
+        scPriceMain.textContent = `1인 ${fmtWon(item.price_min)}~`;
+        scPriceSub.textContent = `4인 1팀 기준 ${fmtWon(item.price_min * 4)}~ (현장 지불 별도)`;
+        mCtaSub.textContent = `1인 기준`;
+        mCtaVal.textContent = `${fmtWon(item.price_min)}~`;
+        hint.textContent = `날짜를 선택하면 1인·4인 예상 요금이 바로 반영돼요`;
+      } else {
+        scDateLabel.textContent = state.selectedDate
+          ? `희망 출발일 · ${formatKorDate(state.selectedDate)}`
+          : `실시간 티타임 · 별도 문의 상품`;
+        scPriceMain.textContent = `별도 견적 문의`;
+        scPriceSub.textContent = `출발일과 팀 수를 남겨주시면 빠르게 안내해요.`;
+        mCtaSub.textContent = `1박 2일 36홀`;
+        mCtaVal.textContent = `별도 문의`;
+      }
+
+      // Summary rows
+      const feeText = item.onsite_fee_summary
+        ? item.onsite_fee_summary.replace(/^현장 지불\s*·\s*/, '')
+        : '골프장 정상가';
+      document.getElementById('scSummaryList').innerHTML = `
+        <div class="sc-row"><span>일정 · 라운드</span><span>1박 2일 · 36홀</span></div>
+        <div class="sc-row"><span>숙소</span><span>${item.hotel || '구장 내 골프텔'}</span></div>
+        <div class="sc-row"><span>진행 조건</span><span>4인 1팀 · 양일 캐디</span></div>
+        <div class="sc-row"><span>현장 지불</span><span>${feeText}</span></div>
+      `;
+
+      const pickLowBtn = document.getElementById('scPickLowestBtn');
+      if (cheapest && state.selectedDate !== cheapest.date) {
+        pickLowBtn.style.display = 'block';
+        pickLowBtn.textContent = `최저가 날짜 바로 선택 (${formatKorDate(cheapest.date).slice(5)} · ${fmtWon(cheapest.price)})`;
+        pickLowBtn.onclick = () => {
+          state.selectedDate = cheapest.date;
+          const targetYm = cheapest.date.slice(0, 7);
+          const idx = state.calMonths.indexOf(targetYm);
+          if (idx >= 0) state.calOffset = Math.min(idx, Math.max(0, state.calMonths.length - (isMobileView() ? 1 : 2)));
+          renderCalendar();
+          updateBookingPanel();
+          document.getElementById('secCalendar').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        };
+      } else {
+        pickLowBtn.style.display = 'none';
+      }
+    }
+
+    /* ============================================================
+       QUOTE MODAL & DEVICE SWITCHER
+       ============================================================ */
+    function openQuoteModal(mode) {
+      const item = state.currentItem;
+      const titleEl = document.getElementById('qmTitle');
+      const sumEl = document.getElementById('qmSummary');
+      if (mode === 'kakao') {
+        titleEl.textContent = '카카오톡 1:1 빠른 상담 (시안)';
+      } else if (mode === 'consult') {
+        titleEl.textContent = '상담 후 예약 요청';
+      } else {
+        titleEl.textContent = '빠른 견적 요청';
+      }
+
+      if (item && state.view === 'detail') {
+        const dp = item.daily_prices || {};
+        const entry = state.selectedDate ? dp[state.selectedDate] : null;
+        const dateTxt = state.selectedDate ? formatKorDate(state.selectedDate) : '미선택 (상담 시 조율)';
+        const priceTxt = entry && entry.p
+          ? `1인 ${fmtWon(entry.p)} (4인 1팀 ${fmtWon(entry.p * 4)})`
+          : (entry && entry.s === 'priority' ? '우선예약 일정 (확정가 안내)' : (item.price_min ? `1인 ${fmtWon(item.price_min)}~` : '별도 문의'));
+        sumEl.innerHTML = `
+          <div><strong>${cleanTitle(item)}</strong></div>
+          <div>숙소: ${item.hotel || '구장 내 골프텔'} · 36홀 4인 1팀</div>
+          <div>출발일: <strong>${dateTxt}</strong></div>
+          <div>예상 요금: <strong style="color:var(--cta);">${priceTxt}</strong></div>
+        `;
+      } else {
+        sumEl.innerHTML = `<div><strong>마이티골프 국내 1박 2일 맞춤 견적</strong></div><div>원하시는 지역·출발일·팀 수를 남겨주시면 전담 매니저가 안내해 드려요.</div>`;
+      }
+      document.getElementById('quoteModalBackdrop').classList.add('open');
+    }
+
+    function setDevice(mode) {
+      state.device = mode;
+      const stage = document.getElementById('canvasStage');
+      const canvas = document.getElementById('siteCanvas');
+      stage.classList.toggle('mobile-stage', mode === 'mobile');
+      canvas.classList.toggle('is-mobile', mode === 'mobile');
+      document.getElementById('btnModePC').classList.toggle('active', mode === 'pc');
+      document.getElementById('btnModeMobile').classList.toggle('active', mode === 'mobile');
+      if (state.view === 'detail') {
+        renderCalendar();
+        updateBookingPanel();
+      }
+    }
+
+    // Event Wiring
+    document.getElementById('btnViewList').addEventListener('click', () => setView('list'));
+    document.getElementById('btnViewDetail').addEventListener('click', () => {
+      if (state.currentItem) openDetail(state.currentItem);
+    });
+    document.getElementById('btnModePC').addEventListener('click', () => setDevice('pc'));
+    document.getElementById('btnModeMobile').addEventListener('click', () => setDevice('mobile'));
+    document.getElementById('quickProductSelect').addEventListener('change', e => {
+      const found = state.items.find(x => x.uid === e.target.value);
+      if (found) openDetail(found);
+    });
+    document.getElementById('logoHomeBtn').addEventListener('click', () => setView('list'));
+    document.getElementById('navDomesticBtn').addEventListener('click', () => setView('list'));
+    document.getElementById('backToListBtn').addEventListener('click', () => setView('list'));
+    document.getElementById('shareBtn').addEventListener('click', () => {
+      const url = `${location.origin}${location.pathname}?view=detail&uid=${state.currentItem?.uid || ''}`;
+      navigator.clipboard?.writeText(url).catch(() => {});
+      showToast('상품 시안 링크가 복사되었습니다.');
+    });
+
+    document.getElementById('priceFilterGrid').querySelectorAll('.chip-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.priceBand = btn.dataset.price;
+        state.visibleCount = 16;
+        document.getElementById('priceFilterGrid').querySelectorAll('.chip-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderList();
+      });
+    });
+    document.getElementById('searchInput').addEventListener('input', e => {
+      state.search = e.target.value;
+      state.visibleCount = 16;
+      renderList();
+    });
+    document.getElementById('sortSelect').addEventListener('change', e => {
+      state.sort = e.target.value;
+      renderList();
+    });
+    document.getElementById('loadMoreBtn').addEventListener('click', () => {
+      state.visibleCount += 16;
+      renderList();
+    });
+
+    document.getElementById('heroPrevBtn').addEventListener('click', e => { e.stopPropagation(); stepPhoto(-1); });
+    document.getElementById('heroNextBtn').addEventListener('click', e => { e.stopPropagation(); stepPhoto(1); });
+    document.getElementById('heroFrame').addEventListener('click', () => openLightbox());
+    document.getElementById('lbPrevBtn').addEventListener('click', () => stepPhoto(-1));
+    document.getElementById('lbNextBtn').addEventListener('click', () => stepPhoto(1));
+    document.getElementById('lbCloseBtn').addEventListener('click', () => document.getElementById('lightboxBackdrop').classList.remove('open'));
+    document.getElementById('lightboxBackdrop').addEventListener('click', e => {
+      if (e.target.id === 'lightboxBackdrop') document.getElementById('lightboxBackdrop').classList.remove('open');
+    });
+
+    document.querySelectorAll('.anchor-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.anchor-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const target = document.getElementById(tab.dataset.target);
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    document.getElementById('scPrimaryBtn').addEventListener('click', () => openQuoteModal('quote'));
+    document.getElementById('scSecondaryBtn').addEventListener('click', () => openQuoteModal('consult'));
+    document.getElementById('mPrimaryBtn').addEventListener('click', () => openQuoteModal('quote'));
+    document.getElementById('mSecondaryBtn').addEventListener('click', () => openQuoteModal('consult'));
+    document.getElementById('qmCloseBtn').addEventListener('click', () => document.getElementById('quoteModalBackdrop').classList.remove('open'));
+    document.getElementById('quoteModalBackdrop').addEventListener('click', e => {
+      if (e.target.id === 'quoteModalBackdrop') document.getElementById('quoteModalBackdrop').classList.remove('open');
+    });
+    document.getElementById('qmSubmitBtn').addEventListener('click', () => {
+      document.getElementById('quoteModalBackdrop').classList.remove('open');
+      showToast('시안 테스트: 빠른 견적 요청이 접수된 흐름을 확인했습니다.');
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        document.getElementById('quoteModalBackdrop').classList.remove('open');
+        document.getElementById('lightboxBackdrop').classList.remove('open');
+      } else if (state.view === 'detail' && e.key === 'ArrowLeft') {
+        stepPhoto(-1);
+      } else if (state.view === 'detail' && e.key === 'ArrowRight') {
+        stepPhoto(1);
+      }
+    });
+
+    init();
+  </script>
+</body>
+</html>
