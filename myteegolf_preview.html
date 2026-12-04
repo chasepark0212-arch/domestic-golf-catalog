@@ -520,15 +520,6 @@
       font-weight: 700;
       color: var(--ink-sub);
     }
-    .p-cal-tag {
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--link);
-      background: var(--surface-warm);
-      border: 1px solid #f5c6b4;
-      padding: 2px 6px;
-      white-space: nowrap;
-    }
 
     .more-wrap {
       margin-top: 40px;
@@ -2095,7 +2086,6 @@
       grid.innerHTML = slice.map(it => {
         const subLoc = it.sub_region ? `${it.region} ${it.sub_region}` : it.region;
         const isTwoCourse = (it.golf_courses || []).length >= 2;
-        const hasCal = it.daily_prices && Object.values(it.daily_prices).some(v => v && v.s === 'open' && v.p);
         const photoCnt = (it.gallery_urls || []).length;
         const hotelLabel = it.hotel || '자체 골프텔';
         const priceHtml = it.price_min != null
@@ -2118,7 +2108,6 @@
               <div class="p-meta">1박 2일 · 36홀 · ${hotelLabel}</div>
               <div class="p-price-row">
                 ${priceHtml}
-                ${hasCal ? '<span class="p-cal-tag">요금달력</span>' : ''}
               </div>
             </div>
           </button>
