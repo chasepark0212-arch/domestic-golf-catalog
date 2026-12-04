@@ -1617,7 +1617,7 @@
   <div class="preview-bar" role="region" aria-label="시안 미리보기 도구">
     <div class="preview-bar-left">
       <span class="preview-pill">LIVE PREVIEW</span>
-      <span class="preview-title">마이티골프 국내 반영 시안 · 131건 실데이터</span>
+      <span class="preview-title">마이티골프 국내 반영 시안 · 중복 통합 86건 실데이터</span>
     </div>
     <div class="preview-controls">
       <div class="seg-group" role="group" aria-label="화면 전환">
@@ -1707,7 +1707,6 @@
         <section class="list-container">
           <div class="list-meta-bar">
             <div>국내 골프 상품 <strong id="totalMatchCount">0</strong>개 · 표시 가격은 1인 기준, 최종 금액은 견적으로 안내해요</div>
-            <span class="cal-live-pill" id="calCoveragePill">요금달력 연동 상품 로딩 중...</span>
           </div>
           <div class="product-grid" id="productGrid"></div>
           <div class="more-wrap" id="moreWrap">
@@ -1846,7 +1845,7 @@
       <footer class="mg-footer">
         <div class="mg-footer-inner">
           <div><strong>주식회사 마이스웨이브 · 마이티골프 (MYTGOLF)</strong> · 국내·해외 프리미엄 골프여행 전문</div>
-          <div>본 화면은 마이티골프 홈페이지 반영용 인터랙티브 실사 시안입니다 (131개 상품 실데이터 연동).</div>
+          <div>본 화면은 마이티골프 홈페이지 반영용 인터랙티브 실사 시안입니다 (중복 통합 86개 고유 상품 연동).</div>
         </div>
       </footer>
     </div>
@@ -1979,11 +1978,9 @@
 
     async function init() {
       try {
-        const res = await fetch('./data/products.json', { cache: 'no-store' });
+        const res = await fetch('./data/myteegolf_products.json', { cache: 'no-store' });
         const data = await res.json();
         state.items = Array.isArray(data) ? data : (data.items || []);
-        const withCal = state.items.filter(x => x.daily_prices && Object.keys(x.daily_prices).length > 0).length;
-        document.getElementById('calCoveragePill').textContent = `출발일 요금달력 연동 ${withCal} / ${state.items.length}개`;
 
         populateQuickSelector();
         renderRegionChips();
@@ -2097,7 +2094,6 @@
             <div class="p-thumb-wrap">
               <img class="p-thumb" src="${it.thumbnail_url}" alt="${(it.thumbnail_alt || cleanTitle(it)).replace(/"/g, '&quot;')}" loading="lazy" width="1200" height="750" />
               <span class="p-type-tag">골프+숙박</span>
-              <span class="p-photo-badge">사진 ${photoCnt}장</span>
             </div>
             <div class="p-body">
               <div class="p-loc">
@@ -2331,7 +2327,7 @@
         <button type="button" class="cat-tab-btn ${state.activeCat === c ? 'active' : ''}" data-cat="${c}">
           ${CAT_LABELS[c]} <span style="opacity:.72;">(${counts[c]})</span>
         </button>
-      `).join('') + `<span class="cat-order-note">정렬 기준: 클럽하우스 → 골프장 → 골프텔(객실) → 부대시설</span>`;
+      `).join('');
 
       wrap.querySelectorAll('.cat-tab-btn').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -2369,7 +2365,6 @@
 
       document.getElementById('heroOverlayTop').innerHTML = `
         <span class="hero-cat-pill">${CAT_SHORT[photo.cat] || '시설 사진'}</span>
-        ${photo.isRep ? '<span class="hero-rep-pill">★ 대표 썸네일</span>' : ''}
       `;
 
       // Side 2x2 Mosaic (4 next preview photos)
@@ -2404,7 +2399,7 @@
         return `
           <button type="button" class="strip-item ${gi === state.activePhotoIdx ? 'active' : ''}" data-gi="${gi}" aria-label="${p.alt.replace(/"/g, '&quot;')}">
             <img src="${p.url}" alt="" loading="lazy" />
-            <span class="strip-cat-dot">${p.isRep ? '★' : (CAT_SHORT[p.cat] || '')}</span>
+            <span class="strip-cat-dot">${CAT_SHORT[p.cat] || ''}</span>
           </button>
         `;
       }).join('');
@@ -2440,7 +2435,7 @@
       const caption = cleanCaption(photo.alt);
       document.getElementById('lbImg').src = photo.url;
       document.getElementById('lbImg').alt = caption;
-      document.getElementById('lbCatInfo').textContent = `${CAT_LABELS[photo.cat] || '시설 사진'} ${photo.isRep ? '· ★ 대표 썸네일' : ''}`;
+      document.getElementById('lbCatInfo').textContent = `${CAT_LABELS[photo.cat] || '시설 사진'}`;
       document.getElementById('lbCaptionText').textContent = caption;
       document.getElementById('lbCounter').textContent = `${pos} / ${indices.length}`;
     }
@@ -2580,7 +2575,6 @@
         </div>
         <div class="cal-rnw-row">
           <span class="cal-rnw-left">요금 갱신 ${formatUpdatedAt(item.daily_prices_updated_at)}</span>
-          <span class="cal-rnw-right">참고 시세 연동 · 마이티골프 직계약/제휴가 전환 예정</span>
         </div>
       `;
 
