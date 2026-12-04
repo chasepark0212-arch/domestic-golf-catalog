@@ -480,11 +480,19 @@
       line-height: 1.38;
       letter-spacing: -0.02em;
       color: var(--ink);
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
+      word-break: keep-all;
+    }
+    .p-title-line1 {
+      display: block;
+      white-space: nowrap;
       overflow: hidden;
-      min-height: 47px;
+      text-overflow: ellipsis;
+    }
+    .p-title-line2 {
+      display: block;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #1f2937;
     }
     .p-meta {
       font-size: 13.5px;
@@ -1944,9 +1952,27 @@
       return Number(num).toLocaleString('ko-KR') + '원';
     }
 
+    function formatFacilityName(item) {
+      const courses = item.golf_courses || [];
+      if (courses.length > 0) {
+        const cleaned = courses.map(c =>
+          String(c)
+            .replace(/오로라골프앤리조트\(오로라CC\)/g, '오로라CC')
+            .replace(/\([^)]*\)/g, '')
+            .replace(/\s+/g, ' ')
+            .trim()
+        );
+        return cleaned.join(' + ');
+      }
+      return (item.title || '')
+        .replace(/1박\s*2일.*$/g, '')
+        .replace(/골프\s*$/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
     function cleanTitle(item) {
-      let t = (item.title || '').replace(/CC1박/g, 'CC 1박').replace(/GC1박/g, 'GC 1박').replace(/1박2일/g, '1박 2일').replace(/\s+/g, ' ').trim();
-      return t;
+      return `${formatFacilityName(item)} 1박 2일 골프패키지`;
     }
 
     function formatUpdatedAt(iso) {
@@ -2100,7 +2126,10 @@
                 <span>국내 · ${subLoc}</span>
                 ${isTwoCourse ? '<span class="p-2course">2색</span>' : ''}
               </div>
-              <div class="p-title">${cleanTitle(it)}</div>
+              <div class="p-title">
+                <span class="p-title-line1">${formatFacilityName(it)}</span>
+                <span class="p-title-line2">1박 2일 골프패키지</span>
+              </div>
               <div class="p-meta">1박 2일 · 36홀 · ${hotelLabel}</div>
               <div class="p-price-row">
                 ${priceHtml}
