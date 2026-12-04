@@ -24,9 +24,9 @@
 - summary: 전체/신규/종료/변동/미변동/금지제외/리샷필요 건수 요약
 - excluded_by_rules: 수집 금지 규칙(20만원 미만, 2인 단독, 버스모객, 3+1/특가, 노캐디, 단체 등)에 걸린 신규 항목
 - need_detail_fetch: 상세페이지 진입이 필요한 항목 (new + price_or_title_changed)
-- need_reshoot: 신규 썸네일 리샷이 필요한 항목 (new 또는 original_thumbnail_url 변경 건)
+- need_official_photo: 골프장·호텔 공식 홈페이지 사진 확보가 필요한 항목 (D-2026-12-02-02 준수, APPROVED_LOCKED 보호)
 - removed: 기존 카탈로그에 있었으나 신규 목록에서 사라진 상품 목록
-- unchanged_uids: 상세 재방문·재촬영 없이 기존 데이터/이미지/소개문구를 100% 재사용할 UID 목록
+- unchanged_uids: 상세 재방문·사진 재수집 없이 기존 데이터/공식사진/소개문구를 100% 재사용할 UID 목록
 """
 
 import argparse
@@ -37,6 +37,7 @@ import sys
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_CURRENT = os.path.join(BASE_DIR, "data", "products.json")
+DEFAULT_IMAGE_MASTER = os.path.join(BASE_DIR, "data", "image_master.json")
 
 FORBIDDEN_TITLE_PATTERNS = [
     ("BUS_GROUP", re.compile(r"버스\s*모객|\[버스모객\]|단체\s*모객|모객\s*출발", re.I)),
@@ -66,8 +67,30 @@ def check_forbidden(item):
     return reasons
 
 
-def compute_diff(current_items, scanned_items):
+def load_locked_keys(image_master_path):
+    if not image_master_path or not os.path.exists(image_master_path):
+        return set(), set()
+    try:
+        with open(image_master_path, "r", encoding="utf-8") as f:
+            master = json.load(f)
+    except Exception:
+        return set(), set()
+    entries = master.get("images", master) if isinstance(master, dict) else {}
+    locked_paths = set()
+    locked_uids = set()
+    for k, v in (entries.items() if isinstance(entries, dict) else []):
+        if isinstance(v, dict) and v.get("status") in ("APPROVED_LOCKED", "OFFICIAL_REPLACED"):
+            if v.get("local_url"):
+                locked_paths.add(v["local_url"])
+            for uid in v.get("uids", []) or []:
+                locked_uids.add(uid)
+            locked_paths.add(k)
+    return locked_paths, locked_uids
+
+
+def compute_diff(current_items, scanned_items, image_master_path=None):
     curr_by_uid = {x["uid"]: x for x in current_items}
+    locked_paths, locked_uids = load_locked_keys(image_master_path)
     seen_scanned = {}
     excluded_by_rules = []
 
@@ -96,16 +119,18 @@ def compute_diff(current_items, scanned_items):
     new_items = []
     changed_items = []
     unchanged_uids = []
-    need_reshoot = []
+    need_official_photo = []
+    locked_protected_count = 0
 
     for uid, sc in seen_scanned.items():
         if uid not in curr_by_uid:
             new_items.append(sc)
-            need_reshoot.append({
+            need_official_photo.append({
                 "uid": uid,
                 "reason": "NEW_PRODUCT",
                 "title": sc.get("title"),
-                "thumbnail_url": sc.get("thumbnail_url"),
+                "region": sc.get("region"),
+                "target_spec": "1200x750 WebP official golf course/hotel photo + semantic filename + descriptive alt",
             })
             continue
 
@@ -120,24 +145,20 @@ def compute_diff(current_items, scanned_items):
         if sc_price != cur_price:
             changes.append(f"price_min: {cur_price} -> {sc_price}")
 
-        cur_orig_thumb = norm_url(cur.get("original_thumbnail_url") or cur.get("thumbnail_url"))
-        sc_thumb = norm_url(sc.get("thumbnail_url"))
-        thumb_changed = bool(sc_thumb and cur_orig_thumb and sc_thumb != cur_orig_thumb)
-        if thumb_changed:
-            changes.append("thumbnail_url_changed")
-            need_reshoot.append({
+        cur_local = str(cur.get("thumbnail_url") or "")
+        is_locked = (uid in locked_uids) or (cur_local in locked_paths)
+        is_seo_webp = cur_local.startswith("./assets/images/") and cur_local.endswith(".webp")
+
+        if is_locked:
+            locked_protected_count += 1
+        elif not is_seo_webp:
+            need_official_photo.append({
                 "uid": uid,
-                "reason": "THUMBNAIL_CHANGED",
-                "title": sc.get("title"),
-                "old_original_thumbnail_url": cur.get("original_thumbnail_url"),
-                "thumbnail_url": sc.get("thumbnail_url"),
-            })
-        elif not str(cur.get("thumbnail_url") or "").startswith("./assets/images/"):
-            need_reshoot.append({
-                "uid": uid,
-                "reason": "PENDING_INITIAL_RESHOOT",
+                "reason": "UPGRADE_TO_OFFICIAL_WEBP_1200x750",
                 "title": cur.get("title"),
-                "thumbnail_url": cur.get("original_thumbnail_url") or cur.get("thumbnail_url"),
+                "region": cur.get("region"),
+                "current_thumbnail": cur_local,
+                "target_spec": "1200x750 WebP official golf course/hotel photo + semantic filename + descriptive alt",
             })
 
         if changes:
@@ -180,11 +201,12 @@ def compute_diff(current_items, scanned_items):
             "removed_count": len(removed_items),
             "unchanged_reused_count": len(unchanged_uids),
             "need_detail_fetch_count": len(need_detail_fetch),
-            "need_reshoot_count": len(need_reshoot),
+            "need_official_photo_count": len(need_official_photo),
+            "locked_protected_count": locked_protected_count,
         },
         "excluded_by_rules": excluded_by_rules,
         "need_detail_fetch": need_detail_fetch,
-        "need_reshoot": need_reshoot,
+        "need_official_photo": need_official_photo,
         "removed": removed_items,
         "unchanged_uids": unchanged_uids,
     }
@@ -250,6 +272,7 @@ def main():
     parser = argparse.ArgumentParser(description="국내 1박 2일 골프상품 증분 수집 목록 비교(Diff) 스크립트")
     parser.add_argument("--listing", help="새로 스캔한 목록 JSON 파일 경로")
     parser.add_argument("--current", default=DEFAULT_CURRENT, help="기존 products.json 경로")
+    parser.add_argument("--image-master", default=DEFAULT_IMAGE_MASTER, help="이미지 마스터(APPROVED_LOCKED) JSON 경로")
     parser.add_argument("--out", help="비교 결과 sync_plan.json 저장 경로")
     parser.add_argument("--self-test", action="store_true", help="현재 products.json 대상 자가 검증 실행")
     args = parser.parse_args()
@@ -266,7 +289,7 @@ def main():
     with open(args.listing, "r", encoding="utf-8") as f:
         scanned_items = json.load(f)
 
-    plan = compute_diff(current_items, scanned_items)
+    plan = compute_diff(current_items, scanned_items, image_master_path=args.image_master)
     if args.out:
         with open(args.out, "w", encoding="utf-8") as f:
             json.dump(plan, f, ensure_ascii=False, indent=2)
