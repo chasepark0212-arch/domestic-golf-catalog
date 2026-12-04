@@ -42,7 +42,7 @@
 - `robots.txt` 확인 후 비허용 경로·회원/로그인 전용 페이지·PLK 회원가에는 일절 접근하지 않고 **비회원 1인 기본가**만 수집했습니다.
 - 페이지 간 **3~6초 대기**, 권역 전환 시 **30초 휴식**, 사이트 전환 시 **60초 휴식** 규칙을 준수했습니다.
 - 백엔드 API/XHR(`/overseas/AjaxDetailCalendar`, `/goods/get_lists`, `/api/` 등) 직접 호출 및 크롤러 스크립트를 일절 사용하지 않았습니다.
-- 이미지는 다운로드·재업로드하지 않고 원본 URL만 기록했습니다(투어링스 썸네일 워터마크는 `image_notes`에 플래그 기록).
+- 이미지는 **`[D-2026-12-04-01]` · `D-052` 기준**에 따라 공급사 AI 재촬영을 중단하고 **골프장·외부 호텔 공식 홈페이지 사진**만 확보해 **`1200×750px` WebP (16:10)**, 지역·시설 기반 **시맨틱 영문 파일명**, **서술형 한글 `alt`**로 자체 호스팅하며, 전체 출처 URL과 잠금 상태는 `data/image_master.json`에 관리합니다 *(사용 허가는 대표 별도 진행 · `permission_status: ceo_managed`)*.
 
 ### 수집 금지 대상 (목록/상세 단계에서 즉시 제외)
 1. **20만원 미만 저가 상품** (`price_min < 200,000원`)
@@ -60,8 +60,8 @@
 - 객실 배정(2인실/4인실 선택·랜덤 등)은 자체 골프텔/직영 리조트면 정상(`PASS`), 외부 숙소인 경우만 `정보 보류`로 유지합니다.
 
 ### 증분 수집 및 정기 업데이트 규칙 (주간 증분 + 월간 정밀)
-- **주간 증분 수집 (약 15~25분):** 목록 페이지만 스캔한 뒤 `python scripts/diff_listing_sync.py --listing <목록.json> --out sync_plan.json`으로 기존 `data/products.json`과 비교해 **신규·가격/제목 변동 상품만** 상세 진입하고, 미변동 상품은 기존 리샷 이미지(`assets/images/`), 정상가(`data/golf_course_fees.json`), 공식 골프텔(`data/golf_course_golftels.json`), 마이티골프 소개문구를 100% 재사용합니다.
-- **월간 정밀 점검 (월 1회):** 시즌 전환기에 맞춰 `실시간요금문의`·캘린더·포함사항 변동만 재확인합니다(기존 이미지·소개문구 재사용).
+- **주간 증분 수집 (약 15~25분):** 목록 페이지만 스캔한 뒤 `python scripts/diff_listing_sync.py --listing <목록.json> --out sync_plan.json`으로 기존 `data/products.json` 및 `data/image_master.json`과 비교해 **신규·가격/제목 변동 상품만** 상세 진입하고, 미변동 상품은 기존 공식 홈페이지 사진 WebP(`assets/images/official/` · `APPROVED_LOCKED`/`OFFICIAL_REPLACED` 보호), 정상가(`data/golf_course_fees.json`), 공식 골프텔(`data/golf_course_golftels.json`), 마이티골프 소개문구를 100% 재사용합니다.
+- **월간 정밀 점검 (월 1회):** 시즌 전환기에 맞춰 `실시간요금문의`·캘린더·포함사항 변동만 재확인합니다(기존 공식 사진·소개문구 100% 재사용).
 
 ### 현장 지불 비용(카트비·캐디피) 표기 및 정상가 조회 규칙
 - 상세페이지에 `카트비·캐디피 별도`로 표기된 비용은 **`현장 지불`** 문구로 통일해 표시합니다.
@@ -70,8 +70,10 @@
 ---
 
 ## 4. 저장소 구조 및 데이터 필드 설명
-- `index.html` · `style.css` : 순수 HTML/CSS/Vanilla JS 정적 카탈로그 (권역 탭, 출처·가격대·D-053·캐디/인원 필터, 정렬, 실시간 검색, 스냅샷 날짜 선택, CSV 다운로드)
+- `index.html` · `style.css` : 순수 HTML/CSS/Vanilla JS 정적 카탈로그 (권역 탭, 출처·가격대·D-053·캐디/인원 필터, 정렬, 실시간 검색, 스냅샷 날짜 선택, 공급사 원본 vs 공식 홈페이지 사진 좌·우 비교 모달, CSV 다운로드)
 - `assets/fonts/` : 자체 호스팅 G마켓 산스(`Gmarket Sans`) WOFF2 웹폰트 (`Light` · `Medium` · `Bold`)
+- `assets/images/official/` : 골프장·외부 호텔 공식 홈페이지 사진 `1200×750px` WebP (시맨틱 영문 파일명)
+- `data/image_master.json` : 전체 공식 사진 출처 URL·해상도·서술형 `alt`·연결 상품 UID 마스터 (`OFFICIAL_REPLACED`/`APPROVED_LOCKED` 보호)
 - `data/snapshots.json` : 날짜별 수집 스냅샷 목록 (최신순)
 - `data/products.json` · `data/products.csv` : 최신 수집일 전체 데이터 (CSV는 Excel 호환 UTF-8 BOM)
 - `data/history/YYYY-MM-DD/` : 날짜별 누적 스냅샷 JSON / CSV

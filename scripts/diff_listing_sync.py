@@ -258,7 +258,7 @@ def run_self_test(current_path):
         },
     ])
 
-    plan = compute_diff(current, simulated)
+    plan = compute_diff(current, simulated, image_master_path=DEFAULT_IMAGE_MASTER)
     s = plan["summary"]
     assert s["new_count"] == 1, s
     assert s["changed_count"] == 1, s

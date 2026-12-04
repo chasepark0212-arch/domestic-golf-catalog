@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
   <title>국내 1박 2일 골프상품 카탈로그 (내부 참고용)</title>
-  <link rel="stylesheet" href="./style.css?v=20261202-compare" />
+  <link rel="stylesheet" href="./style.css?v=20261204-official" />
 </head>
 <body>
   <header class="site-header">
@@ -14,13 +14,13 @@
         <div class="brand-mark" aria-hidden="true">G</div>
         <div class="brand-text">
           <h1 class="brand-title">국내 1박 2일 골프상품 카탈로그</h1>
-          <div class="brand-sub">투어링스 · 자이언트골프 국내 6개 권역 통합 비교 · 원본/재촬영 퀄리티 검수</div>
+          <div class="brand-sub">투어링스 · 자이언트골프 국내 6개 권역 통합 비교 · 공식 홈페이지 사진 검수 (1200×750 WebP)</div>
         </div>
       </div>
       <div class="header-actions">
         <div class="view-toggle" role="group" aria-label="이미지 보기 모드">
-          <button type="button" class="toggle-btn active" data-view="reshoot">재촬영본</button>
-          <button type="button" class="toggle-btn" data-view="original">원본</button>
+          <button type="button" class="toggle-btn active" data-view="official">공식 사진</button>
+          <button type="button" class="toggle-btn" data-view="original">공급사 원본</button>
         </div>
         <div class="snapshot-wrap">
           <label class="snapshot-label" for="snapshotSelect">수집일</label>
@@ -52,7 +52,7 @@
         <div id="statSplitSub" class="stat-sub">가격 표기 상품 기준</div>
       </div>
       <div class="stat-card">
-        <div class="stat-label">재촬영 진행률 (대표 / 갤러리)</div>
+        <div class="stat-label">공식 사진 확보율 (대표 / 갤러리)</div>
         <div id="statReshoot" class="stat-value accent">-</div>
         <div id="statReshootSub" class="stat-sub">-</div>
       </div>
@@ -109,8 +109,8 @@
       <div class="sort-left">
         <div id="resultSummary" class="result-summary">데이터를 불러오는 중입니다...</div>
         <div class="qa-toolbar" id="qaToolbar">
-          <button type="button" class="btn-qa-filter" id="qaFilterBtn" title="재촬영 필요로 표시한 상품만 보기">
-            재촬영 필요 <strong id="qaFlagCount">0</strong>건
+          <button type="button" class="btn-qa-filter" id="qaFilterBtn" title="교체 필요로 표시한 상품만 보기">
+            교체 필요 <strong id="qaFlagCount">0</strong>건
           </button>
           <button type="button" class="btn-qa-copy" id="qaCopyBtn" disabled>목록 복사</button>
           <button type="button" class="btn-qa-clear" id="qaClearBtn" hidden>전체 해제</button>
@@ -134,11 +134,11 @@
         <span> · </span>
         <span id="footerDate">수집일: -</span>
       </div>
-      <div class="footer-notice">마이티골프 자체 소개 · 현장 지불 정상가 · 카드를 클릭하면 원본 vs 재촬영본 비교 모달이 열립니다</div>
+      <div class="footer-notice">마이티골프 자체 소개 · 현장 지불 정상가 · 골프장/호텔 공식 홈페이지 사진 (1200×750 WebP) · 카드 클릭 시 비교 모달</div>
     </div>
   </footer>
 
-  <!-- 원본 vs 재촬영본 비교 + 상품 상세 통합 모달 -->
+  <!-- 공급사 원본 vs 공식 홈페이지 사진 비교 + 상품 상세 통합 모달 -->
   <div class="detail-modal-backdrop" id="detailModalBackdrop" aria-hidden="true">
     <div class="detail-modal compare-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <div class="modal-header">
@@ -147,7 +147,8 @@
           <h2 class="modal-title" id="modalTitle"></h2>
         </div>
         <div class="modal-header-actions">
-          <a class="btn-origin-link" id="modalDetailLink" href="#" target="_blank" rel="noopener noreferrer">원본 페이지 ↗</a>
+          <a class="btn-origin-link" id="modalOfficialLink" href="#" target="_blank" rel="noopener noreferrer" hidden>공식 홈페이지 ↗</a>
+          <a class="btn-origin-link" id="modalDetailLink" href="#" target="_blank" rel="noopener noreferrer">공급사 페이지 ↗</a>
           <button type="button" class="modal-close" id="modalCloseBtn" aria-label="닫기">&times;</button>
         </div>
       </div>
@@ -157,13 +158,13 @@
           <div class="compare-photo-meta">
             <span class="photo-index-pill" id="photoIndexPill">1 / 1</span>
             <span class="photo-role-pill" id="photoRolePill">대표 썸네일</span>
-            <code class="photo-key-code" id="photoKeyCode">img_001</code>
-            <span class="photo-status-pill" id="photoStatusPill">재촬영 완료</span>
+            <code class="photo-key-code" id="photoKeyCode">official-01</code>
+            <span class="photo-status-pill" id="photoStatusPill">공식 사진</span>
           </div>
           <div class="compare-actions">
             <button type="button" class="btn-flag-photo" id="modalFlagBtn">
               <span class="flag-icon" aria-hidden="true">⚑</span>
-              <span id="modalFlagBtnText">재촬영 필요 표시</span>
+              <span id="modalFlagBtnText">교체 필요 표시</span>
             </button>
             <button type="button" class="btn-nav-photo" id="prevPhotoBtn" aria-label="이전 사진">← 이전</button>
             <button type="button" class="btn-nav-photo" id="nextPhotoBtn" aria-label="다음 사진">다음 →</button>
@@ -173,24 +174,24 @@
         <div class="compare-stage">
           <figure class="compare-pane">
             <figcaption class="pane-header">
-              <span class="pane-badge orig">원본 (Original)</span>
+              <span class="pane-badge orig">공급사 원본 (참고)</span>
               <a class="pane-raw-link" id="origRawLink" href="#" target="_blank" rel="noopener noreferrer">새 탭 크게 보기</a>
             </figcaption>
             <div class="pane-img-box">
-              <img id="compareOrigImg" src="" alt="원본 사진" referrerpolicy="no-referrer" />
+              <img id="compareOrigImg" src="" alt="공급사 원본 사진" referrerpolicy="no-referrer" />
             </div>
           </figure>
 
           <figure class="compare-pane">
             <figcaption class="pane-header">
-              <span class="pane-badge reshoot" id="reshootPaneBadge">재촬영본 (Multi-Angle)</span>
+              <span class="pane-badge reshoot" id="reshootPaneBadge">공식 홈페이지 사진 (1200×750 WebP)</span>
               <a class="pane-raw-link" id="reshootRawLink" href="#" target="_blank" rel="noopener noreferrer">새 탭 크게 보기</a>
             </figcaption>
             <div class="pane-img-box" id="reshootImgBox">
-              <img id="compareReshootImg" src="" alt="재촬영본 사진" />
+              <img id="compareReshootImg" src="" width="1200" height="750" alt="공식 홈페이지 사진" />
               <div class="pane-pending-state" id="reshootPendingState" hidden>
-                <strong>재촬영 대기 중</strong>
-                <span>예약된 배치에서 자동으로 다른 각도 촬영·워터마크 제거가 진행됩니다.</span>
+                <strong>공식 사진 확보 대기</strong>
+                <span>해당 시설의 공식 홈페이지 고화질 사진 확보 예정입니다.</span>
               </div>
             </div>
           </figure>
@@ -200,9 +201,9 @@
           <div class="filmstrip-head">
             <span class="filmstrip-label">이 상품의 전체 사진 (<span id="filmstripCount">0</span>장) · 키보드 <code>←</code> <code>→</code> 이동 / <code>ESC</code> 닫기</span>
             <div class="filmstrip-legend">
-              <span><i class="dot done"></i>재촬영 완료</span>
-              <span><i class="dot pending"></i>대기 중</span>
-              <span><i class="dot flagged"></i>재촬영 필요</span>
+              <span><i class="dot done"></i>공식 사진</span>
+              <span><i class="dot pending"></i>미확보</span>
+              <span><i class="dot flagged"></i>교체 필요</span>
             </div>
           </div>
           <div class="filmstrip" id="modalFilmstrip"></div>
@@ -223,6 +224,7 @@
           <div class="modal-seo-box">
             <div><strong>Title:</strong> <span id="modalSeoTitle"></span></div>
             <div><strong>Description:</strong> <span id="modalSeoDesc"></span></div>
+            <div><strong>대표 이미지 ALT:</strong> <span id="modalSeoAlt"></span></div>
           </div>
         </div>
       </div>
@@ -230,7 +232,7 @@
       <div class="modal-footer">
         <div class="modal-footer-info" id="modalFooterInfo"></div>
         <div class="modal-footer-actions">
-          <button type="button" class="btn-qa-copy" id="modalCopyFlagsBtn" disabled>재촬영 필요 목록 복사 (<span id="modalFlagTotal">0</span>건)</button>
+          <button type="button" class="btn-qa-copy" id="modalCopyFlagsBtn" disabled>교체 필요 목록 복사 (<span id="modalFlagTotal">0</span>건)</button>
           <button type="button" class="btn-modal-close" id="modalCloseFooterBtn">닫기</button>
         </div>
       </div>
@@ -241,7 +243,7 @@
 
   <script>
     const REGIONS = ['전체', '경기', '강원', '충청', '경상', '전라', '제주'];
-    const QA_STORAGE_KEY = 'domestic_golf_qa_reshoot_flags_v1';
+    const QA_STORAGE_KEY = 'domestic_golf_qa_official_flags_v2';
 
     const D053_LABELS = {
       PASS: 'D-053 통과',
@@ -285,7 +287,7 @@
       condition: 'all',
       search: '',
       sort: 'price_asc',
-      viewMode: 'reshoot', // 'reshoot' | 'original'
+      viewMode: 'official', // 'official' | 'original'
       flaggedOnly: false,
       flags: loadFlags(),
       modalProduct: null,
@@ -374,25 +376,28 @@
         isReshot: thumbReshot,
         localUrl: thumbReshot ? thumbLocal : '',
         origUrl: thumbOrig,
+        alt: p.thumbnail_alt || p.title || '',
         uid: p.uid,
         title: p.title
       });
 
       const gals = Array.isArray(p.gallery_urls) ? p.gallery_urls : [];
-      const origGals = Array.isArray(p.original_gallery_urls) ? p.original_gallery_urls : gals;
+      const galAlts = Array.isArray(p.gallery_alts) ? p.gallery_alts : [];
+      const origGals = Array.isArray(p.original_gallery_urls) ? p.original_gallery_urls : [];
 
       gals.forEach((gUrl, idx) => {
-        const oUrl = origGals[idx] || gUrl;
+        const oUrl = origGals[idx] || thumbOrig || gUrl;
         const reshot = isLocalReshoot(gUrl);
         const key = extractPhotoKey(gUrl, `pending_${p.uid}_g${idx + 1}`);
         if (seenKeys.has(key)) return;
         seenKeys.add(key);
         photos.push({
           key,
-          role: `갤러리 #${idx + 1}`,
+          role: `공식 갤러리 #${idx + 1}`,
           isReshot: reshot,
           localUrl: reshot ? gUrl : '',
           origUrl: oUrl,
+          alt: galAlts[idx] || p.title || '',
           uid: p.uid,
           title: p.title
         });
@@ -424,13 +429,13 @@
       if (!entries.length) return;
       entries.sort((a, b) => a.key.localeCompare(b.key));
       const lines = [
-        `[국내골프 재촬영 필요 목록 (${entries.length}건)]`,
+        `[국내골프 공식 사진 교체 필요 목록 (${entries.length}건)]`,
         ...entries.map((e) => `- ${e.key} | ${e.role} | ${e.title} (UID: ${e.uid})`)
       ];
       const text = lines.join('\n');
       try {
         await navigator.clipboard.writeText(text);
-        showToast(`재촬영 필요 ${entries.length}건 목록을 클립보드에 복사했습니다.`);
+        showToast(`교체 필요 ${entries.length}건 목록을 클립보드에 복사했습니다.`);
       } catch (_) {
         const ta = document.createElement('textarea');
         ta.value = text;
@@ -438,7 +443,7 @@
         ta.select();
         document.execCommand('copy');
         document.body.removeChild(ta);
-        showToast(`재촬영 필요 ${entries.length}건 목록을 복사했습니다.`);
+        showToast(`교체 필요 ${entries.length}건 목록을 복사했습니다.`);
       }
     }
 
@@ -582,8 +587,8 @@
       els.statReshoot.textContent = `${thumbDone}/${total} (${thumbPct}%)`;
       els.statReshootSub.textContent = `대표 ${thumbDone}/${total} · 갤러리 ${galDone}/${galTotal} (${galPct}%)`;
 
-      const modeLabel = state.viewMode === 'original' ? '원본 보기' : '재촬영본 보기';
-      els.resultSummary.innerHTML = `전체 ${state.products.length}개 중 <strong>${total}개</strong> 상품 · <span class="mode-tag ${state.viewMode}">${modeLabel}</span>`;
+      const modeLabel = state.viewMode === 'original' ? '공급사 원본 보기' : '공식 사진 보기';
+      els.resultSummary.innerHTML = `전체 ${state.products.length}개 중 <strong>${total}개</strong> 상품 · <span class="mode-tag ${state.viewMode === 'original' ? 'original' : 'reshoot'}">${modeLabel}</span>`;
     }
 
     function renderCards(list) {
@@ -609,11 +614,11 @@
         const origThumb = item.original_thumbnail_url || item.thumbnail_url;
         const displayImg = state.viewMode === 'original' ? origThumb : item.thumbnail_url;
         const imgBadgeClass = state.viewMode === 'original' ? 'orig' : (thumbReshot ? 'reshoot' : 'pending');
-        const imgBadgeText = state.viewMode === 'original' ? '원본' : (thumbReshot ? '재촬영본' : '대기');
+        const imgBadgeText = state.viewMode === 'original' ? '공급사 원본' : (thumbReshot ? '공식 사진' : '대기');
 
         const pStats = getProductPhotoStats(item);
         const flagPill = pStats.flagged > 0
-          ? `<span class="card-flag-pill">⚑ 재촬영 필요 ${pStats.flagged}</span>`
+          ? `<span class="card-flag-pill">⚑ 교체 필요 ${pStats.flagged}</span>`
           : '';
 
         const chips = [];
@@ -639,14 +644,14 @@
         const onsiteTooltip = onsiteSources ? `현장 지불 정상가 (18홀/팀 기준)\n${onsiteSources}` : onsiteSummaryRaw;
 
         return `
-          <article class="product-card ${pStats.flagged > 0 ? 'has-flag' : ''}" role="button" tabindex="0" data-uid="${escapeHtml(item.uid)}" aria-label="${escapeHtml(item.title)} 원본·재촬영 비교 및 상세 열기">
+          <article class="product-card ${pStats.flagged > 0 ? 'has-flag' : ''}" role="button" tabindex="0" data-uid="${escapeHtml(item.uid)}" aria-label="${escapeHtml(item.title)} 공식 사진 비교 및 상세 열기">
             <div class="card-thumb-wrap">
-              <img class="card-thumb" src="${escapeHtml(displayImg)}" alt="${escapeHtml(item.title)}" loading="lazy" referrerpolicy="no-referrer" />
+              <img class="card-thumb" src="${escapeHtml(displayImg)}" width="1200" height="750" alt="${escapeHtml(item.thumbnail_alt || item.title)}" loading="lazy" referrerpolicy="no-referrer" />
               <span class="badge-region-source source-${escapeHtml(item.source_site)}">${escapeHtml(regionBadge)}</span>
               <span class="badge-d053 status-${escapeHtml(item.d053_status)}" title="${escapeHtml(flagTitle)}">${escapeHtml(statusLabel)}</span>
               ${flagPill}
               <div class="card-compare-hint">
-                <span>클릭해 원본·재촬영 비교 (${pStats.done}/${pStats.total}장)</span>
+                <span>클릭해 공식 사진 비교 (${pStats.done}/${pStats.total}장)</span>
                 <span class="hint-mode-badge ${imgBadgeClass}">${imgBadgeText}</span>
               </div>
             </div>
@@ -725,7 +730,15 @@
       document.getElementById('modalIntro').textContent = item.intro_copy || '소개 문구가 등록되지 않았습니다.';
       document.getElementById('modalSeoTitle').textContent = item.seo_title || '-';
       document.getElementById('modalSeoDesc').textContent = item.seo_description || '-';
+      document.getElementById('modalSeoAlt').textContent = item.thumbnail_alt || '-';
       document.getElementById('modalDetailLink').href = item.detail_url || '#';
+      const offLink = document.getElementById('modalOfficialLink');
+      if (item.image_source_url) {
+        offLink.href = item.image_source_url;
+        offLink.hidden = false;
+      } else {
+        offLink.hidden = true;
+      }
       const copyBtn = document.getElementById('modalCopyBtn');
       copyBtn.textContent = '문구 복사';
       copyBtn.dataset.copyText = item.intro_copy || '';
@@ -748,12 +761,12 @@
       document.getElementById('photoKeyCode').textContent = cur.key;
 
       const statusPill = document.getElementById('photoStatusPill');
-      statusPill.textContent = cur.isReshot ? '재촬영 완료' : '재촬영 대기';
+      statusPill.textContent = cur.isReshot ? '공식 사진 확보' : '미확보';
       statusPill.className = `photo-status-pill ${cur.isReshot ? 'done' : 'pending'}`;
 
       const flagBtn = document.getElementById('modalFlagBtn');
       flagBtn.classList.toggle('flagged', isFlagged);
-      document.getElementById('modalFlagBtnText').textContent = isFlagged ? '재촬영 필요 표시됨 (해제)' : '재촬영 필요 표시';
+      document.getElementById('modalFlagBtnText').textContent = isFlagged ? '교체 필요 표시됨 (해제)' : '교체 필요 표시';
 
       document.getElementById('prevPhotoBtn').disabled = state.modalIndex === 0;
       document.getElementById('nextPhotoBtn').disabled = state.modalIndex === photos.length - 1;
@@ -769,25 +782,26 @@
 
       if (cur.isReshot) {
         reshootImg.src = cur.localUrl;
+        reshootImg.alt = cur.alt || '공식 홈페이지 사진';
         reshootImg.hidden = false;
         pendingState.hidden = true;
         reshootRawLink.href = cur.localUrl;
         reshootRawLink.hidden = false;
-        reshootBadge.textContent = '재촬영본 (Multi-Angle)';
+        reshootBadge.textContent = '공식 홈페이지 사진 (1200×750 WebP)';
         reshootBadge.className = 'pane-badge reshoot';
       } else {
         reshootImg.hidden = true;
         reshootImg.src = '';
         pendingState.hidden = false;
         reshootRawLink.hidden = true;
-        reshootBadge.textContent = '재촬영 대기 중';
+        reshootBadge.textContent = '공식 사진 대기 중';
         reshootBadge.className = 'pane-badge pending';
       }
 
       document.getElementById('filmstripCount').textContent = String(photos.length);
       const doneCount = photos.filter((x) => x.isReshot).length;
       document.getElementById('modalFooterInfo').textContent =
-        `이 상품 사진 ${doneCount}/${photos.length}장 재촬영 완료 · 아쉽거나 워터마크가 남은 사진은 '재촬영 필요 표시' 후 한 번에 복사하세요.`;
+        `공식 사진 ${doneCount}/${photos.length}장 확보 · 다른 구도나 교체할 사진이 있으면 '교체 필요 표시' 후 한 번에 복사하세요.`;
 
       const strip = document.getElementById('modalFilmstrip');
       strip.innerHTML = photos.map((ph, idx) => {
@@ -825,7 +839,7 @@
       if (!cur) return;
       if (state.flags[cur.key]) {
         delete state.flags[cur.key];
-        showToast(`${cur.key} 재촬영 필요 표시를 해제했습니다.`);
+        showToast(`${cur.key} 교체 필요 표시를 해제했습니다.`);
       } else {
         state.flags[cur.key] = {
           key: cur.key,
@@ -835,7 +849,7 @@
           localUrl: cur.localUrl,
           origUrl: cur.origUrl
         };
-        showToast(`${cur.key}을(를) 재촬영 필요 목록에 추가했습니다.`);
+        showToast(`${cur.key}을(를) 교체 필요 목록에 추가했습니다.`);
       }
       saveFlags();
       renderModalCompareView();
@@ -909,7 +923,7 @@
       state.flaggedOnly = false;
       saveFlags();
       renderAll();
-      showToast('재촬영 필요 목록을 모두 해제했습니다.');
+      showToast('교체 필요 목록을 모두 해제했습니다.');
     });
 
     els.snapshotSelect.addEventListener('change', (e) => {
