@@ -206,7 +206,7 @@ def run_self_test(current_path):
             "product_id": x["product_id"],
             "region": x["region"],
             "title": x["title"],
-            "price_min": x["price_min"] + (10000 if idx == 0 and x["price_min"] else 0),
+            "price_min": (x["price_min"] + 10000) if (idx == 0 and x["price_min"] is not None) else x["price_min"],
             "price_raw": x["price_raw"],
             "thumbnail_url": x.get("original_thumbnail_url") or x["thumbnail_url"],
             "detail_url": x["detail_url"],
