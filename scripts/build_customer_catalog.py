@@ -26,6 +26,7 @@ def norm_course(name: str) -> str:
         "오션힐스": "오션힐스포항",
         "통영동원로얄": "동원로얄",
         "카운티선운": "골프존카운티선운",
+        "강동디아너스": "블루원디아너스",
     }
     return alias_map.get(s, s).lower()
 

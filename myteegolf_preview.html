@@ -1736,7 +1736,7 @@
   <div class="preview-bar" role="region" aria-label="시안 미리보기 도구">
     <div class="preview-bar-left">
       <span class="preview-pill">LIVE PREVIEW</span>
-      <span class="preview-title">마이티골프 국내 반영 시안 · 중복 통합 86건 실데이터</span>
+      <span class="preview-title" id="previewBarTitle">마이티골프 국내 반영 시안 · 중복 통합 84건 실데이터</span>
     </div>
     <div class="preview-controls">
       <div class="seg-group" role="group" aria-label="화면 전환">
@@ -1953,7 +1953,7 @@
       <footer class="mg-footer">
         <div class="mg-footer-inner">
           <div><strong>주식회사 마이스웨이브 · 마이티골프 (MYTGOLF)</strong> · 국내·해외 프리미엄 골프여행 전문</div>
-          <div>본 화면은 마이티골프 홈페이지 반영용 인터랙티브 실사 시안입니다 (중복 통합 86개 고유 상품 연동).</div>
+          <div id="footerPreviewNote">본 화면은 마이티골프 홈페이지 반영용 인터랙티브 실사 시안입니다 (중복 통합 84개 고유 상품 연동).</div>
         </div>
       </footer>
     </div>
@@ -2101,6 +2101,10 @@
         const res = await fetch('./data/myteegolf_products.json', { cache: 'no-store' });
         const data = await res.json();
         state.items = Array.isArray(data) ? data : (data.items || []);
+        const pbt = document.getElementById('previewBarTitle');
+        if (pbt) pbt.textContent = `마이티골프 국내 반영 시안 · 중복 통합 ${state.items.length}건 실데이터`;
+        const fpn = document.getElementById('footerPreviewNote');
+        if (fpn) fpn.textContent = `본 화면은 마이티골프 홈페이지 반영용 인터랙티브 실사 시안입니다 (중복 통합 ${state.items.length}개 고유 상품 연동).`;
 
         populateQuickSelector();
         renderRegionChips();
