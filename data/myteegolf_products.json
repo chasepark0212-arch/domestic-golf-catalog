@@ -15,7 +15,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": "스카이밸리 밸리빌리지 (가든하임 / 스카이빌리지)",
+    "hotel": "구장 내 골프텔",
     "room_assignment": "4인실 1객",
     "price_min": 210000,
     "price_raw": "210,000원 ~",
@@ -723,6 +723,7 @@
     },
     "daily_prices_source": "tourlinks",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "스카이밸리 밸리빌리지 (가든하임 / 스카이빌리지)",
     "hotel_variants": [
       "스카이밸리 밸리빌리지 (가든하임 / 스카이빌리지)",
       "스카이밸리 밸리빌리지"
@@ -752,7 +753,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": "힐마루 골프앤리조트 포천 골프텔",
+    "hotel": "구장 내 골프텔",
     "room_assignment": "4인실 1객",
     "price_min": 306000,
     "price_raw": "306,000원 ~",
@@ -986,6 +987,7 @@
     },
     "daily_prices_source": "tourlinks",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "힐마루 골프앤리조트 포천 골프텔",
     "merged_sources": [
       "tourlinks"
     ],
@@ -1784,6 +1786,7 @@
     },
     "daily_prices_source": "giantgolf",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "더 헤븐 리조트",
     "merged_sources": [
       "giantgolf"
     ],
@@ -1807,7 +1810,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": "비콘힐스 골프텔",
+    "hotel": "구장 내 골프텔",
     "room_assignment": "슈퍼싱글(트윈) 2인1실",
     "price_min": 213000,
     "price_raw": "213,000원 ~",
@@ -2567,6 +2570,7 @@
     },
     "daily_prices_source": "giantgolf",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "비콘힐스 골프텔",
     "merged_sources": [
       "giantgolf"
     ],
@@ -2590,7 +2594,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": "설악썬밸리골프리조트",
+    "hotel": "구장 내 골프텔",
     "room_assignment": "32평 4인1실",
     "price_min": 220000,
     "price_raw": "220,000원 ~",
@@ -3554,6 +3558,7 @@
     },
     "daily_prices_source": "giantgolf",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "설악썬밸리골프리조트",
     "hotel_variants": [
       "설악썬밸리골프리조트",
       "설악썬밸리 리조트 (콘도미니엄)"
@@ -3583,7 +3588,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": "알펜시아 홀리데이 인 스위트 콘도",
+    "hotel": "알펜시아 홀리데이 인 콘도",
     "room_assignment": "33평 4인1실 (온돌+1베드)",
     "price_min": 225000,
     "price_raw": "225,000원 ~",
@@ -4178,6 +4183,7 @@
     },
     "daily_prices_source": "giantgolf",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "알펜시아 홀리데이 인 스위트 콘도",
     "merged_sources": [
       "giantgolf"
     ],
@@ -4201,7 +4207,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": "파인밸리 게스트하우스 (골프텔)",
+    "hotel": "구장 내 골프텔",
     "room_assignment": "10평 온돌 4인1실",
     "price_min": 260000,
     "price_raw": "260,000원 ~",
@@ -4938,6 +4944,7 @@
     },
     "daily_prices_source": "tourlinks",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "파인밸리 게스트하우스 (골프텔)",
     "hotel_variants": [
       "파인밸리 게스트하우스",
       "파인밸리 게스트하우스 (골프텔)"
@@ -4967,7 +4974,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": "오로라리조트",
+    "hotel": "구장 내 골프텔",
     "room_assignment": "4인실 1객",
     "price_min": 264000,
     "price_raw": "264,000원 ~",
@@ -5655,6 +5662,7 @@
     },
     "daily_prices_source": "tourlinks",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "오로라리조트",
     "hotel_variants": [
       "오로라리조트",
       "오로라골프앤리조트"
@@ -5684,7 +5692,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": "파인리즈 리조트 빌라",
+    "hotel": "구장 내 골프텔",
     "room_assignment": "4인실",
     "price_min": 266000,
     "price_raw": "266,000원 ~",
@@ -6412,6 +6420,7 @@
     },
     "daily_prices_source": "tourlinks",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "파인리즈 리조트 빌라",
     "hotel_variants": [
       "파인리즈리조트",
       "파인리즈 리조트 빌라"
@@ -6834,6 +6843,7 @@
     },
     "daily_prices_source": "tourlinks",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "메이플비치 호텔",
     "hotel_variants": [
       "메이플비치골프텔",
       "메이플비치 호텔"
@@ -6863,7 +6873,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": "센추리21CC 골프텔 (밸리텔)",
+    "hotel": "구장 내 골프텔",
     "room_assignment": "밸리텔 15평 2인1실 또는 30평 4인1실",
     "price_min": 280000,
     "price_raw": "280,000원 ~",
@@ -7042,6 +7052,7 @@
     },
     "daily_prices_source": "giantgolf",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "센추리21CC 골프텔 (밸리텔)",
     "merged_sources": [
       "giantgolf"
     ],
@@ -7066,7 +7077,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": "오로라골프앤리조트",
+    "hotel": "오로라CC 골프텔",
     "room_assignment": "오로라리조트 별관(5인) / AI요약 본관 2인실 또는 4인실 표기 상이",
     "price_min": 285000,
     "price_raw": "285,000원 ~",
@@ -7863,6 +7874,7 @@
     },
     "daily_prices_source": "giantgolf",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "오로라골프앤리조트",
     "merged_sources": [
       "giantgolf"
     ],
@@ -7886,7 +7898,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": "오크밸리콘도",
+    "hotel": "오크밸리 콘도",
     "room_assignment": "30평 4인1실",
     "price_min": 312500,
     "price_raw": "312,500원 ~",
@@ -8658,6 +8670,7 @@
     },
     "daily_prices_source": "giantgolf",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "오크밸리콘도",
     "merged_sources": [
       "giantgolf"
     ],
@@ -8682,7 +8695,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": "홀리데이인콘도",
+    "hotel": "알펜시아 홀리데이 인 콘도",
     "room_assignment": "4인실 1객",
     "price_min": 335000,
     "price_raw": "335,000원 ~",
@@ -8843,6 +8856,7 @@
     "daily_prices": {},
     "daily_prices_source": "tourlinks",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "홀리데이인콘도",
     "merged_sources": [
       "tourlinks"
     ],
@@ -9598,6 +9612,7 @@
     },
     "daily_prices_source": "tourlinks",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "라카이 샌드파인",
     "hotel_variants": [
       "라카이 샌드파인리조트",
       "라카이 샌드파인"
@@ -10218,6 +10233,7 @@
     },
     "daily_prices_source": "giantgolf",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "휘닉스 콘도",
     "hotel_variants": [
       "휘닉스 콘도",
       "휘닉스호텔 (일정표상 휘닉스콘도 병기)"
@@ -10247,7 +10263,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": "웰리힐리파크 콘도 / 히든힐스",
+    "hotel": "웰리힐리파크 콘도",
     "room_assignment": "4인실 1객",
     "price_min": 376000,
     "price_raw": "376,000원 ~",
@@ -10829,6 +10845,7 @@
     },
     "daily_prices_source": "tourlinks",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "웰리힐리파크 콘도 / 히든힐스",
     "hotel_variants": [
       "웰리힐리파크 콘도 / 히든힐스",
       "히든힐스 페어웨이 빌라(웰리힐리)",
@@ -10861,7 +10878,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": "오크밸리콘도",
+    "hotel": "오크밸리 콘도",
     "room_assignment": "30평 4인1실",
     "price_min": 382500,
     "price_raw": "382,500원 ~",
@@ -11655,6 +11672,7 @@
     },
     "daily_prices_source": "giantgolf",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "오크밸리콘도",
     "merged_sources": [
       "giantgolf"
     ],
@@ -11847,6 +11865,7 @@
     "daily_prices": {},
     "daily_prices_source": "tourlinks",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "드래곤밸리호텔",
     "merged_sources": [
       "giantgolf",
       "tourlinks"
@@ -12470,6 +12489,7 @@
     },
     "daily_prices_source": "tourlinks",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "하이원 팰리스호텔",
     "merged_sources": [
       "giantgolf",
       "tourlinks"
@@ -12495,7 +12515,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": "세이지우드 홍천 로얄 스위트",
+    "hotel": "세이지우드 홍천",
     "room_assignment": "4인실 1객 (로얄 스위트: 침실3/욕실2/거실1)",
     "price_min": 652000,
     "price_raw": "652,000원 ~",
@@ -13088,6 +13108,7 @@
     },
     "daily_prices_source": "tourlinks",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "세이지우드 홍천 로얄 스위트",
     "hotel_variants": [
       "세이지우드 홍천 로얄 스위트",
       "세이지우드 홍천"
@@ -13117,7 +13138,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": "알펜시아 홀리데이 인 스위트 콘도",
+    "hotel": "알펜시아 홀리데이 인 콘도",
     "room_assignment": "33평 4인1실 (온돌+1베드)",
     "price_min": null,
     "price_raw": "별도 문의",
@@ -13722,6 +13743,7 @@
     },
     "daily_prices_source": "giantgolf",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "알펜시아 홀리데이 인 스위트 콘도",
     "merged_sources": [
       "giantgolf"
     ],
@@ -13745,7 +13767,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": "엘리시안강촌 리조트",
+    "hotel": "엘리시안 강촌 리조트",
     "room_assignment": "콘도 4인1실",
     "price_min": null,
     "price_raw": "별도 문의",
@@ -14342,6 +14364,7 @@
     },
     "daily_prices_source": "giantgolf",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "엘리시안강촌 리조트",
     "merged_sources": [
       "giantgolf"
     ],
@@ -14445,6 +14468,7 @@
     "daily_prices": {},
     "daily_prices_source": "giantgolf",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "오투리조트",
     "merged_sources": [
       "giantgolf"
     ],
@@ -14767,6 +14791,7 @@
     },
     "daily_prices_source": "tourlinks",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "롯데리조트 부여",
     "hotel_variants": [
       "롯데리조트 부여",
       "롯데부여리조트"
@@ -14796,7 +14821,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": "골프존카운티 천안 골프텔",
+    "hotel": "구장 내 골프텔",
     "room_assignment": "2인1실",
     "price_min": 190000,
     "price_raw": "190,000원 ~",
@@ -15580,6 +15605,7 @@
     },
     "daily_prices_source": "giantgolf",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "골프존카운티 천안 골프텔",
     "hotel_variants": [
       "골프존카운티 천안 골프텔",
       "스테이 천안 (STAY CHEONAN)"
@@ -16301,6 +16327,7 @@
     },
     "daily_prices_source": "tourlinks",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "일라이트 호텔",
     "merged_sources": [
       "giantgolf",
       "tourlinks"
@@ -16326,7 +16353,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": "예미지스테이",
+    "hotel": "구장 내 골프텔",
     "room_assignment": "2인1실 or 4인1실",
     "price_min": 250000,
     "price_raw": "250,000원 ~",
@@ -17113,6 +17140,7 @@
     },
     "daily_prices_source": "giantgolf",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "예미지스테이",
     "merged_sources": [
       "giantgolf"
     ],
@@ -17136,7 +17164,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": "서산수 골프앤리조트 (스카이하임/오핑하임/로젠하임/레이크하임)",
+    "hotel": "구장 내 골프텔",
     "room_assignment": "4인실 1객",
     "price_min": 300000,
     "price_raw": "300,000원 ~",
@@ -17376,6 +17404,7 @@
     },
     "daily_prices_source": "tourlinks",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "서산수 골프앤리조트 (스카이하임/오핑하임/로젠하임/레이크하임)",
     "merged_sources": [
       "tourlinks"
     ],
@@ -17399,7 +17428,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": "아름다운 리조트",
+    "hotel": "구장 내 골프텔",
     "room_assignment": "골드A 42평 4인1실",
     "price_min": 325000,
     "price_raw": "325,000원 ~",
@@ -18196,6 +18225,7 @@
     },
     "daily_prices_source": "giantgolf",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "아름다운 리조트",
     "hotel_variants": [
       "아름다운 리조트",
       "SG아름다운 골프&리조트 (아름다운 리조트)"
@@ -18225,7 +18255,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": "투스칸빌리지 (Tuscan Village)",
+    "hotel": "구장 내 골프텔",
     "room_assignment": "4인실 1객",
     "price_min": 333000,
     "price_raw": "333,000원 ~",
@@ -18947,6 +18977,7 @@
     },
     "daily_prices_source": "tourlinks",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "투스칸빌리지 (Tuscan Village)",
     "hotel_variants": [
       "투스칸빌리지 (Tuscan Village)",
       "골든베이골프텔"
@@ -18976,7 +19007,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": "미호안",
+    "hotel": "구장 내 골프텔",
     "room_assignment": "4인실 1객",
     "price_min": 180000,
     "price_raw": "180,000원 ~",
@@ -19398,6 +19429,7 @@
     },
     "daily_prices_source": "tourlinks",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "미호안",
     "merged_sources": [
       "tourlinks"
     ],
@@ -19421,7 +19453,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": "거제뷰골프텔",
+    "hotel": "구장 내 골프텔",
     "room_assignment": "거제뷰 골프텔 - 4인1실",
     "price_min": 210000,
     "price_raw": "210,000원 ~",
@@ -20365,6 +20397,7 @@
     },
     "daily_prices_source": "giantgolf",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "거제뷰골프텔",
     "hotel_variants": [
       "거제뷰골프텔",
       "거제뷰 골프텔"
@@ -20394,7 +20427,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": "오션힐스 포항 리조트 (오션힐스 골프텔)",
+    "hotel": "구장 내 골프텔",
     "room_assignment": "4인실 1객",
     "price_min": 210000,
     "price_raw": "210,000원 ~",
@@ -21115,6 +21148,7 @@
     },
     "daily_prices_source": "tourlinks",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "오션힐스 포항 리조트 (오션힐스 골프텔)",
     "hotel_variants": [
       "오션힐스 포항 리조트 (오션힐스 골프텔)",
       "오션힐스포항골프텔"
@@ -21144,7 +21178,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": "오션비치 리조트 (오션비치 콘도미니엄)",
+    "hotel": "구장 내 골프텔",
     "room_assignment": "4인실 1객",
     "price_min": 215000,
     "price_raw": "215,000원 ~",
@@ -21539,6 +21573,7 @@
     },
     "daily_prices_source": "tourlinks",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "오션비치 리조트 (오션비치 콘도미니엄)",
     "merged_sources": [
       "tourlinks"
     ],
@@ -21562,7 +21597,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": "타니스테이",
+    "hotel": "구장 내 골프텔",
     "room_assignment": "타니스테이 4인1실 (차량 약 10분)",
     "price_min": 222000,
     "price_raw": "222,000원 ~",
@@ -22341,6 +22376,7 @@
     },
     "daily_prices_source": "giantgolf",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "타니스테이",
     "merged_sources": [
       "giantgolf",
       "tourlinks"
@@ -22366,7 +22402,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": "포항 골프텔",
+    "hotel": "구장 내 골프텔",
     "room_assignment": "포항 골프텔 - 2인1실 or 4인1실",
     "price_min": 240000,
     "price_raw": "240,000원 ~",
@@ -23129,6 +23165,7 @@
     },
     "daily_prices_source": "giantgolf",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "포항 골프텔",
     "merged_sources": [
       "giantgolf"
     ],
@@ -23152,7 +23189,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": "경주마우나오션콘도",
+    "hotel": "경주 마우나오션 리조트",
     "room_assignment": "마우나오션 콘도 - 30평 4인1실",
     "price_min": 245000,
     "price_raw": "245,000원 ~",
@@ -23922,6 +23959,7 @@
     },
     "daily_prices_source": "giantgolf",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "경주마우나오션콘도",
     "hotel_variants": [
       "경주마우나오션콘도",
       "마우나오션리조트 (콘도)"
@@ -23952,7 +23990,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": "오션힐스포항골프텔",
+    "hotel": "오션힐스포항CC 골프텔",
     "room_assignment": "오션힐스 골프텔 - 4인1실",
     "price_min": 260000,
     "price_raw": "260,000원 ~",
@@ -24749,6 +24787,7 @@
     },
     "daily_prices_source": "giantgolf",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "오션힐스포항골프텔",
     "merged_sources": [
       "giantgolf"
     ],
@@ -24772,7 +24811,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": "동원로얄 리조트(2인1실)",
+    "hotel": "구장 내 골프텔",
     "room_assignment": "동원로얄 리조트 - 2인1실",
     "price_min": 260000,
     "price_raw": "260,000원 ~",
@@ -25557,6 +25596,7 @@
     },
     "daily_prices_source": "giantgolf",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "동원로얄 리조트(2인1실)",
     "hotel_variants": [
       "동원로얄 리조트(2인1실)",
       "통영 동원리조트 & 유스호스텔"
@@ -25586,7 +25626,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": "세븐스테이 & 세븐빌리지 (SEVEN STAY & VILLAGE)",
+    "hotel": "구장 내 골프텔",
     "room_assignment": "2인실 2객",
     "price_min": 266000,
     "price_raw": "266,000원 ~",
@@ -25734,6 +25774,7 @@
     "daily_prices": {},
     "daily_prices_source": "tourlinks",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "세븐스테이 & 세븐빌리지 (SEVEN STAY & VILLAGE)",
     "merged_sources": [
       "tourlinks"
     ],
@@ -25757,7 +25798,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": "노벨골프텔",
+    "hotel": "구장 내 골프텔",
     "room_assignment": "골프텔 - 온돌 4인1실",
     "price_min": 272000,
     "price_raw": "272,000원 ~",
@@ -26691,6 +26732,7 @@
     },
     "daily_prices_source": "giantgolf",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "노벨골프텔",
     "merged_sources": [
       "giantgolf"
     ],
@@ -26714,7 +26756,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": "강동리조트(패밀리콘도36평)",
+    "hotel": "구장 내 골프텔",
     "room_assignment": "강동리조트 패밀리콘도 - 36평 4인1실",
     "price_min": 284000,
     "price_raw": "284,000원 ~",
@@ -27171,6 +27213,7 @@
     },
     "daily_prices_source": "giantgolf",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "강동리조트(패밀리콘도36평)",
     "hotel_variants": [
       "강동리조트(패밀리콘도36평)",
       "강동리조트 (강동 패밀리콘도·프라이빗콘도)"
@@ -27200,7 +27243,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": "힐마루골프텔",
+    "hotel": "구장 내 골프텔",
     "room_assignment": "힐마루 골프텔 - 4인1실",
     "price_min": 305000,
     "price_raw": "305,000원 ~",
@@ -27985,6 +28028,7 @@
     },
     "daily_prices_source": "giantgolf",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "힐마루골프텔",
     "hotel_variants": [
       "힐마루 골프텔",
       "힐마루골프텔"
@@ -28014,7 +28058,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": "해운대비치 리조트",
+    "hotel": "구장 내 골프텔",
     "room_assignment": "오션테라스 4인1실(더블룸2+거실+화장실2)",
     "price_min": 320000,
     "price_raw": "320,000원 ~",
@@ -28799,6 +28843,7 @@
     },
     "daily_prices_source": "giantgolf",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "해운대비치 리조트",
     "hotel_variants": [
       "해운대비치 리조트",
       "해운대비치 레스트필드 (더캐슬 해운대비치 골프빌리지)"
@@ -28828,7 +28873,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": "블루원상주(콘도20평)",
+    "hotel": "구장 내 골프텔",
     "room_assignment": "블루원상주 콘도 - 20평 2인1실 (빌라45평 옵션 별도)",
     "price_min": 333000,
     "price_raw": "333,000원 ~",
@@ -29613,6 +29658,7 @@
     },
     "daily_prices_source": "giantgolf",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "블루원상주(콘도20평)",
     "hotel_variants": [
       "블루원상주(콘도20평)",
       "블루원 상주 골프텔"
@@ -29642,7 +29688,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": "아난티남해 펜트하우스A",
+    "hotel": "아난티 남해",
     "room_assignment": "펜트하우스A 4인1실",
     "price_min": 525000,
     "price_raw": "525,000원 ~",
@@ -30603,6 +30649,7 @@
     },
     "daily_prices_source": "giantgolf",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "아난티남해 펜트하우스A",
     "merged_sources": [
       "giantgolf"
     ],
@@ -30627,7 +30674,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": "아난티남해 펜트하우스A",
+    "hotel": "아난티 남해",
     "room_assignment": "펜트하우스A 4인실",
     "price_min": 600000,
     "price_raw": "600,000원 ~",
@@ -31502,6 +31549,7 @@
     },
     "daily_prices_source": "giantgolf",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "아난티남해 펜트하우스A",
     "merged_sources": [
       "giantgolf"
     ],
@@ -31525,7 +31573,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": "사우스케이프 리니어 스위트",
+    "hotel": "구장 내 골프텔",
     "room_assignment": "가든스위트 2인1실 (골프텔 등 5개 객실 옵션)",
     "price_min": 660000,
     "price_raw": "660,000원 ~",
@@ -32384,6 +32432,7 @@
     },
     "daily_prices_source": "giantgolf",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "사우스케이프 리니어 스위트",
     "merged_sources": [
       "giantgolf"
     ],
@@ -32991,6 +33040,7 @@
     },
     "daily_prices_source": "giantgolf",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "문경새재리조트",
     "merged_sources": [
       "giantgolf"
     ],
@@ -33401,6 +33451,7 @@
     },
     "daily_prices_source": "tourlinks",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "호텔 다향",
     "merged_sources": [
       "tourlinks"
     ],
@@ -33424,7 +33475,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": "함평 엘리체 골프텔",
+    "hotel": "구장 내 골프텔",
     "room_assignment": "2인1실",
     "price_min": 210000,
     "price_raw": "210,000원 ~",
@@ -34187,6 +34238,7 @@
     },
     "daily_prices_source": "giantgolf",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "함평 엘리체 골프텔",
     "merged_sources": [
       "giantgolf"
     ],
@@ -34210,7 +34262,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": "스테이 선운",
+    "hotel": "구장 내 골프텔",
     "room_assignment": "2인1실 or 4인1실",
     "price_min": 215000,
     "price_raw": "215,000원 ~",
@@ -34998,6 +35050,7 @@
     },
     "daily_prices_source": "giantgolf",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "스테이 선운",
     "hotel_variants": [
       "Stay 선운 (스테이 선운)",
       "스테이 선운"
@@ -35027,7 +35080,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": "아크로골프텔",
+    "hotel": "구장 내 골프텔",
     "room_assignment": "2인1실",
     "price_min": 225000,
     "price_raw": "225,000원 ~",
@@ -35992,6 +36045,7 @@
     },
     "daily_prices_source": "giantgolf",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "아크로골프텔",
     "hotel_variants": [
       "아크로골프텔",
       "아크로 컨트리 클럽 호텔"
@@ -36021,7 +36075,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": "웨스트오션CC 골프텔",
+    "hotel": "구장 내 골프텔",
     "room_assignment": "4인실 or 2인실 현장배정",
     "price_min": 225000,
     "price_raw": "225,000원 ~",
@@ -36255,6 +36309,7 @@
     },
     "daily_prices_source": "tourlinks",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "웨스트오션CC 골프텔",
     "merged_sources": [
       "tourlinks"
     ],
@@ -36278,7 +36333,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": "석정힐골프텔",
+    "hotel": "구장 내 골프텔",
     "room_assignment": "원룸형 4인1실",
     "price_min": 227000,
     "price_raw": "227,000원 ~",
@@ -37053,6 +37108,7 @@
     },
     "daily_prices_source": "giantgolf",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "석정힐골프텔",
     "merged_sources": [
       "giantgolf"
     ],
@@ -37076,7 +37132,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": "르오네뜨CC SUITE & VILLA 골프텔",
+    "hotel": "구장 내 골프텔",
     "room_assignment": "2인실 2객",
     "price_min": 245000,
     "price_raw": "245,000원 ~",
@@ -37810,6 +37866,7 @@
     },
     "daily_prices_source": "tourlinks",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "르오네뜨CC SUITE & VILLA 골프텔",
     "hotel_variants": [
       "르오네뜨 골프텔",
       "르오네뜨CC SUITE & VILLA 골프텔"
@@ -37839,7 +37896,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": "다산베아채 리조트",
+    "hotel": "구장 내 골프텔",
     "room_assignment": "4인1실",
     "price_min": 248000,
     "price_raw": "248,000원 ~",
@@ -38807,6 +38864,7 @@
     },
     "daily_prices_source": "giantgolf",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "다산베아채 리조트",
     "merged_sources": [
       "giantgolf",
       "tourlinks"
@@ -38832,7 +38890,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": "담양골프텔",
+    "hotel": "구장 내 골프텔",
     "room_assignment": "원룸형 온돌 4인1실",
     "price_min": 255000,
     "price_raw": "255,000원 ~",
@@ -39616,6 +39674,7 @@
     },
     "daily_prices_source": "giantgolf",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "담양골프텔",
     "merged_sources": [
       "giantgolf"
     ],
@@ -39639,7 +39698,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": "시티파크골프텔",
+    "hotel": "구장 내 골프텔",
     "room_assignment": "4인1실",
     "price_min": 257000,
     "price_raw": "257,000원 ~",
@@ -40597,6 +40656,7 @@
     },
     "daily_prices_source": "giantgolf",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "시티파크골프텔",
     "merged_sources": [
       "giantgolf"
     ],
@@ -40620,7 +40680,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": "베르힐 골프텔",
+    "hotel": "구장 내 골프텔",
     "room_assignment": "스탠다드 2인1실",
     "price_min": 265000,
     "price_raw": "265,000원 ~",
@@ -41756,6 +41816,7 @@
     },
     "daily_prices_source": "giantgolf",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "베르힐 골프텔",
     "hotel_variants": [
       "베르힐 골프텔",
       "베르힐CC 골프텔"
@@ -41785,7 +41846,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": "군산 골프텔",
+    "hotel": "구장 내 골프텔",
     "room_assignment": "23평 4인1실",
     "price_min": 268000,
     "price_raw": "268,000원 ~",
@@ -42734,6 +42795,7 @@
     },
     "daily_prices_source": "giantgolf",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "군산 골프텔",
     "merged_sources": [
       "giantgolf"
     ],
@@ -42757,7 +42819,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": "골프존카운티 순천 골프텔",
+    "hotel": "구장 내 골프텔",
     "room_assignment": "2인1실 or 원룸형 4인1실",
     "price_min": 270000,
     "price_raw": "270,000원 ~",
@@ -43535,6 +43597,7 @@
     },
     "daily_prices_source": "giantgolf",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "골프존카운티 순천 골프텔",
     "merged_sources": [
       "giantgolf"
     ],
@@ -43558,7 +43621,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": "내장산골프&리조트",
+    "hotel": "구장 내 골프텔",
     "room_assignment": "4인실",
     "price_min": 275000,
     "price_raw": "275,000원 ~",
@@ -44355,6 +44418,7 @@
     },
     "daily_prices_source": "giantgolf",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "내장산골프&리조트",
     "hotel_variants": [
       "내장산골프&리조트",
       "내장산골프앤리조트 리조트(Village)"
@@ -45361,6 +45425,7 @@
     },
     "daily_prices_source": "giantgolf",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "디오션호텔",
     "hotel_variants": [
       "디오션호텔",
       "디오션 호텔 & 콘도"
@@ -45391,7 +45456,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": "파인힐스골프텔",
+    "hotel": "파인힐스CC 골프텔",
     "room_assignment": "스탠다드 2인1실",
     "price_min": 305000,
     "price_raw": "305,000원 ~",
@@ -45724,6 +45789,7 @@
     },
     "daily_prices_source": "giantgolf",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "파인힐스골프텔",
     "merged_sources": [
       "giantgolf"
     ],
@@ -45747,7 +45813,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": "무주덕유산리조트 가족호텔 · 호텔티롤",
+    "hotel": "무주덕유산리조트",
     "room_assignment": "2인실 2객 (4인실 변경시 요금 인하)",
     "price_min": 347750,
     "price_raw": "347,750원 ~",
@@ -46347,6 +46413,7 @@
     },
     "daily_prices_source": "tourlinks",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "무주덕유산리조트 가족호텔 · 호텔티롤",
     "hotel_variants": [
       "무주덕유산리조트 가족호텔 · 호텔티롤",
       "덕유산리조트"
@@ -46376,7 +46443,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": "포라이즌 골프텔 (힐링하우스)",
+    "hotel": "구장 내 골프텔",
     "room_assignment": "2인실 2객",
     "price_min": 370000,
     "price_raw": "370,000원 ~",
@@ -47071,6 +47138,7 @@
     },
     "daily_prices_source": "tourlinks",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "포라이즌 골프텔 (힐링하우스)",
     "hotel_variants": [
       "포라이즌 골프텔 (힐링하우스)",
       "포라이즌골프텔"
@@ -48082,6 +48150,7 @@
     },
     "daily_prices_source": "giantgolf",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "디오션호텔",
     "merged_sources": [
       "giantgolf",
       "tourlinks"
@@ -48107,7 +48176,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": "세이지우드 여수경도 콘도미니엄",
+    "hotel": "세이지우드 여수경도",
     "room_assignment": "4인실 1객",
     "price_min": 429000,
     "price_raw": "429,000원 ~",
@@ -48833,6 +48902,7 @@
     },
     "daily_prices_source": "tourlinks",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "세이지우드 여수경도 콘도미니엄",
     "hotel_variants": [
       "경도리조트",
       "세이지우드 여수경도 콘도미니엄"
@@ -48862,7 +48932,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": "라온 골프텔",
+    "hotel": "구장 내 골프텔",
     "room_assignment": "34PY 4인실 또는 19PY 2인1실",
     "price_min": 225000,
     "price_raw": "225,000원 ~",
@@ -49446,6 +49516,7 @@
     },
     "daily_prices_source": "tourlinks",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "라온 골프텔",
     "merged_sources": [
       "giantgolf",
       "tourlinks"
@@ -49471,7 +49542,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": "아덴힐골프텔",
+    "hotel": "구장 내 골프텔",
     "room_assignment": "35평 4인1실",
     "price_min": 234000,
     "price_raw": "234,000원 ~",
@@ -50619,6 +50690,7 @@
     },
     "daily_prices_source": "giantgolf",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "아덴힐골프텔",
     "hotel_variants": [
       "아덴힐골프텔",
       "아덴힐 골프텔"
@@ -50648,7 +50720,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": "라헨느골프텔",
+    "hotel": "구장 내 골프텔",
     "room_assignment": "37평 4인1실",
     "price_min": 247500,
     "price_raw": "247,500원 ~",
@@ -51424,6 +51496,7 @@
     },
     "daily_prices_source": "giantgolf",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "라헨느골프텔",
     "hotel_variants": [
       "라헨느골프텔",
       "라헨느 골프텔"
@@ -51453,7 +51526,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": "캐슬렉스 골프텔",
+    "hotel": "구장 내 골프텔",
     "room_assignment": "34평 4인1실",
     "price_min": 256000,
     "price_raw": "256,000원 ~",
@@ -52232,6 +52305,7 @@
     },
     "daily_prices_source": "giantgolf",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "캐슬렉스 골프텔",
     "merged_sources": [
       "giantgolf",
       "tourlinks"
@@ -52258,7 +52332,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": "라헨느골프텔",
+    "hotel": "라헨느CC 골프텔",
     "room_assignment": "37평 4인1실",
     "price_min": 262500,
     "price_raw": "262,500원 ~",
@@ -53049,6 +53123,7 @@
     },
     "daily_prices_source": "giantgolf",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "라헨느골프텔",
     "merged_sources": [
       "giantgolf"
     ],
@@ -53072,7 +53147,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀 (5인 플레이 가능)",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": "사이프러스 골프텔",
+    "hotel": "구장 내 골프텔",
     "room_assignment": "38평 4인1실",
     "price_min": 270000,
     "price_raw": "270,000원 ~",
@@ -53861,6 +53936,7 @@
     },
     "daily_prices_source": "giantgolf",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "사이프러스 골프텔",
     "hotel_variants": [
       "사이프러스 골프텔",
       "사이프러스리조트"
@@ -53890,7 +53966,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": "에버리스 골프텔",
+    "hotel": "구장 내 골프텔",
     "room_assignment": "4인1실",
     "price_min": 280000,
     "price_raw": "280,000원 ~",
@@ -54678,6 +54754,7 @@
     },
     "daily_prices_source": "giantgolf",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "에버리스 골프텔",
     "merged_sources": [
       "giantgolf",
       "tourlinks"
@@ -54703,7 +54780,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": "타미우스 골프텔",
+    "hotel": "구장 내 골프텔",
     "room_assignment": "42평 4인실",
     "price_min": 282500,
     "price_raw": "282,500원 ~",
@@ -55839,6 +55916,7 @@
     },
     "daily_prices_source": "giantgolf",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "타미우스 골프텔",
     "merged_sources": [
       "giantgolf"
     ],
@@ -55862,7 +55940,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": "크라운골프텔",
+    "hotel": "구장 내 골프텔",
     "room_assignment": "42평 4인1실",
     "price_min": 297500,
     "price_raw": "297,500원 ~",
@@ -55970,6 +56048,7 @@
     "daily_prices": {},
     "daily_prices_source": "tourlinks",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "크라운골프텔",
     "merged_sources": [
       "tourlinks"
     ],
@@ -55993,7 +56072,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": "서귀포팬텀 골프텔(우리들 골프텔)",
+    "hotel": "구장 내 골프텔",
     "room_assignment": "44PY A타입 4인실",
     "price_min": 300000,
     "price_raw": "300,000원 ~",
@@ -56150,6 +56229,7 @@
     "daily_prices": {},
     "daily_prices_source": "tourlinks",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "서귀포팬텀 골프텔(우리들 골프텔)",
     "merged_sources": [
       "tourlinks"
     ],
@@ -56173,7 +56253,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": "엘리시안 골프텔",
+    "hotel": "구장 내 골프텔",
     "room_assignment": "40PY 4인실",
     "price_min": 337000,
     "price_raw": "337,000원 ~",
@@ -56732,6 +56812,7 @@
     },
     "daily_prices_source": "tourlinks",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "엘리시안 골프텔",
     "hotel_variants": [
       "엘리시안 골프텔",
       "엘리시안 리조트"
@@ -56761,7 +56842,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": "아난티 클럽 제주 콘도",
+    "hotel": "아난티 클럽 제주",
     "room_assignment": "A타입 53평 4인1실",
     "price_min": 393500,
     "price_raw": "393,500원 ~",
@@ -57549,6 +57630,7 @@
     },
     "daily_prices_source": "giantgolf",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "아난티 클럽 제주 콘도",
     "hotel_variants": [
       "아난티 클럽 제주 콘도",
       "아난티골프텔"
@@ -57745,6 +57827,7 @@
     "daily_prices": {},
     "daily_prices_source": "tourlinks",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "해비치호텔",
     "merged_sources": [
       "tourlinks"
     ],
@@ -57768,7 +57851,7 @@
     "duration": "1박 2일",
     "team_size": "4인 1팀",
     "caddie_condition": "양일 캐디 동반",
-    "hotel": "머큐어엠버서더제주",
+    "hotel": "머큐어 앰배서더 제주",
     "room_assignment": "2인1실",
     "price_min": 534500,
     "price_raw": "534,500원 ~",
@@ -57898,6 +57981,7 @@
     "daily_prices": {},
     "daily_prices_source": "tourlinks",
     "daily_prices_updated_at": "2026-12-04T20:47:21+09:00",
+    "hotel_official": "머큐어엠버서더제주",
     "merged_sources": [
       "tourlinks"
     ],

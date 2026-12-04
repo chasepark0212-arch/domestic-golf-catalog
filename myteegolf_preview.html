@@ -2565,7 +2565,10 @@
       const courses = item.golf_courses && item.golf_courses.length ? item.golf_courses : [formatFacilityName(item)];
       const day1Course = courses[0];
       const day2Course = courses[1] || courses[0];
-      const hotelName = item.hotel || '구장 내 자체 골프텔';
+      const hotelName = item.hotel || '구장 내 골프텔';
+      const hotelCheckinLabel = hotelName.startsWith('구장 내')
+        ? `<strong>${hotelName}</strong>`
+        : `구장 내 <strong>${hotelName}</strong>`;
       const checkoutIso = addDaysIso(state.selectedDate, 1);
       const d1Label = state.selectedDate ? `1일차 · ${formatKorDate(state.selectedDate).slice(5)} 체크인` : '1일차';
       const d2Label = checkoutIso ? `2일차 · ${formatKorDate(checkoutIso).slice(5)} 체크아웃` : '2일차';
@@ -2579,7 +2582,7 @@
           <ul class="itin-steps">
             <li>${day1Course} 클럽하우스 도착 및 개별 체크인 (티오프 40분 전 도착 권장)</li>
             <li>1일차 18홀 라운드 진행 (4인 1팀 · 캐디 동반)</li>
-            <li>라운드 종료 후 구장 내 <strong>${hotelName}</strong> 체크인 및 자유 휴식</li>
+            <li>라운드 종료 후 ${hotelCheckinLabel} 체크인 및 자유 휴식</li>
           </ul>
         </div>
         <div class="itin-day">

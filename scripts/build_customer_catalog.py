@@ -49,19 +49,58 @@ def pick_score(it: dict) -> tuple:
     return (pass_flag, 1 if open_cnt > 0 else 0, open_cnt, prio_cnt, has_price, cats, imgs)
 
 
-def clean_display_hotel(group: list[dict], primary: dict) -> tuple[str, list[str]]:
+# Famous hotel/resort brands & 2-course stay disambiguation (A-plan hybrid rule, 2026-12-04 CEO approved)
+BRAND_HOTEL_MAP = {
+    ("더헤븐",): "더 헤븐 리조트",
+    ("평창명문",): "알펜시아 홀리데이 인 콘도",
+    ("알펜시아700",): "알펜시아 홀리데이 인 콘도",
+    ("알펜시아", "알펜시아700"): "알펜시아 홀리데이 인 콘도",
+    ("오크밸리",): "오크밸리 콘도",
+    ("성문안", "오크밸리"): "오크밸리 콘도",
+    ("샌드파인",): "라카이 샌드파인",
+    ("휘닉스",): "휘닉스 콘도",
+    ("웰리힐리",): "웰리힐리파크 콘도",
+    ("버치힐", "용평"): "드래곤밸리호텔",
+    ("하이원",): "하이원 팰리스호텔",
+    ("세이지우드홍천",): "세이지우드 홍천",
+    ("엘리시안강촌",): "엘리시안 강촌 리조트",
+    ("오투",): "오투리조트",
+    ("롯데스카이힐부여",): "롯데리조트 부여",
+    ("일라이트",): "일라이트 호텔",
+    ("메이플비치",): "메이플비치 호텔",
+    ("마우나오션",): "경주 마우나오션 리조트",
+    ("아난티남해",): "아난티 남해",
+    ("사우스케이프", "아난티남해"): "아난티 남해",
+    ("문경",): "문경새재리조트",
+    ("보성",): "호텔 다향",
+    ("디오션",): "디오션호텔",
+    ("디오션", "세이지우드여수경도"): "디오션호텔",
+    ("덕유산",): "무주덕유산리조트",
+    ("세이지우드여수경도",): "세이지우드 여수경도",
+    ("아난티제주",): "아난티 클럽 제주",
+    ("사이프러스", "해비치"): "해비치호텔",
+    ("테디밸리",): "머큐어 앰배서더 제주",
+    # 2-course packages staying at one of the two courses' golftel
+    ("오로라", "킹즈락"): "오로라CC 골프텔",
+    ("마린", "오션힐스포항"): "오션힐스포항CC 골프텔",
+    ("디오션", "파인힐스"): "파인힐스CC 골프텔",
+    ("라헨느", "오라"): "라헨느CC 골프텔",
+}
+
+
+def clean_display_hotel(group: list[dict], primary: dict, course_key: tuple) -> tuple[str, str, list[str]]:
     raw_hotels = []
     for it in group:
         h = (it.get("hotel") or "").strip()
         if h and h not in raw_hotels:
             raw_hotels.append(h)
-    # Prefer cleaner concise hotel name (without verbose parenthetical notes)
-    primary_h = (primary.get("hotel") or "").strip()
-    primary_h = re.sub(r"\s*\(일정표상[^)]*\)", "", primary_h).strip()
-    return primary_h or (raw_hotels[0] if raw_hotels else "구장 내 골프텔"), raw_hotels
+    official_h = (primary.get("hotel") or "").strip()
+    official_h = re.sub(r"\s*\(일정표상[^)]*\)", "", official_h).strip()
+    display_h = BRAND_HOTEL_MAP.get(course_key, "구장 내 골프텔")
+    return display_h, official_h or display_h, raw_hotels
 
 
-def merge_group(group: list[dict]) -> dict:
+def merge_group(group: list[dict], course_key: tuple) -> dict:
     ranked = sorted(group, key=pick_score, reverse=True)
     base = copy.deepcopy(ranked[0])
 
@@ -117,9 +156,10 @@ def merge_group(group: list[dict]) -> dict:
                 base["onsite_fee_summary"] = it.get("onsite_fee_summary")
                 break
 
-    # Clean hotel & preserve source merge traceability
-    clean_h, all_h = clean_display_hotel(group, base)
+    # Clean hotel (A-plan hybrid display name) & preserve official name + source traceability
+    clean_h, official_h, all_h = clean_display_hotel(group, base, course_key)
     base["hotel"] = clean_h
+    base["hotel_official"] = official_h
     if len(all_h) > 1:
         base["hotel_variants"] = all_h
     base["merged_sources"] = sorted(set(it["source_site"] for it in group))
@@ -134,7 +174,7 @@ def main():
         key = tuple(sorted(norm_course(c) for c in (it.get("golf_courses") or [it.get("title", "")])))
         groups[key].append(it)
 
-    merged = [merge_group(g) for g in groups.values()]
+    merged = [merge_group(g, k) for k, g in groups.items()]
 
     # Deduplicate representative thumbnails across all customer products
     # Process single-course products first so they claim their primary signature thumbnail,
