@@ -46,6 +46,7 @@ FORBIDDEN_TITLE_PATTERNS = [
     ("NO_CADDIE", re.compile(r"노캐디|셀프\s*라운드|셀프\s*골프", re.I)),
     ("NON_1N2D", re.compile(r"2박\s*3일|3박\s*4일|당일|54홀|72홀|파크골프", re.I)),
     ("GROUP_ONLY", re.compile(r"8인\s*이상|12인\s*이상|2팀\s*이상|3팀\s*이상|30명\s*출발", re.I)),
+    ("EXTERNAL_HOTEL", re.compile(r"외부\s*숙소|외부\s*호텔|시내\s*호텔|비즈니스\s*호텔|관광\s*호텔|어반스테이|켄싱턴|라한|신안비치|에어시티|에이본|로제니아|카세로지|마티에|용암온천|빨강치마|홈포레스트|이던스테이|가조아이|중흥골드스파|중흥스파골드|호텔더베이스", re.I)),
 ]
 
 
@@ -58,11 +59,13 @@ def norm_url(url):
 def check_forbidden(item):
     reasons = []
     title = str(item.get("title") or "")
+    hotel = str(item.get("hotel") or "")
+    combined = f"{title} {hotel}".strip()
     price_min = item.get("price_min")
     if isinstance(price_min, (int, float)) and price_min < 200000:
         reasons.append(f"UNDER_200K({int(price_min)})")
     for code, pat in FORBIDDEN_TITLE_PATTERNS:
-        if pat.search(title):
+        if pat.search(combined):
             reasons.append(code)
     return reasons
 
