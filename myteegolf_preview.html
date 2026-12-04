@@ -1665,7 +1665,7 @@
               <p class="list-sub">구장 내 자체 골프텔·직영 리조트 숙박 · 4인 1팀 양일 캐디 동반 36홀 전용 상품만 엄선했어요.</p>
             </div>
             <div class="list-kpi-tags">
-              <span class="kpi-tag">공식 실사 사진 5~15장</span>
+              <span class="kpi-tag">시설 실사 사진 5~15장</span>
               <span class="kpi-tag">출발일별 요금 달력</span>
               <span class="kpi-tag">카트·캐디피 정상가 투명 공개</span>
             </div>
@@ -1735,8 +1735,8 @@
             <p class="detail-subline" id="detailSubline"></p>
           </div>
 
-          <!-- 4-Category Official Photo Gallery -->
-          <section class="gallery-section" aria-label="시설 공식 사진 갤러리">
+          <!-- 4-Category Photo Gallery -->
+          <section class="gallery-section" aria-label="시설 사진 갤러리">
             <div class="cat-tabs" id="galleryCatTabs"></div>
             <div class="gallery-mosaic">
               <div class="hero-frame" id="heroFrame">
@@ -2275,7 +2275,6 @@
               <td>${cart}</td>
               <td>${cad}</td>
               <td><strong>${tot}</strong></td>
-              <td style="color:var(--ink-muted);font-size:12px;">${f.source || '공식 확인'}</td>
             </tr>
           `;
         }).join('');
@@ -2292,7 +2291,6 @@
                   <th>카트비</th>
                   <th>캐디피</th>
                   <th>18홀 합계</th>
-                  <th>출처</th>
                 </tr>
               </thead>
               <tbody>${rows}</tbody>
@@ -2346,6 +2344,14 @@
       });
     }
 
+    function cleanCaption(text) {
+      return String(text || '')
+        .replace(/\s*\(\d+\)\s*$/g, '')
+        .replace(/\s*공식\s+/g, ' ')
+        .replace(/\s{2,}/g, ' ')
+        .trim();
+    }
+
     function renderGalleryVisuals() {
       const indices = getFilteredGalleryIndices();
       if (indices.length === 0) return;
@@ -2353,15 +2359,16 @@
 
       const photo = state.galleryPhotos[state.activePhotoIdx];
       const posInView = indices.indexOf(state.activePhotoIdx) + 1;
+      const caption = cleanCaption(photo.alt);
 
       const heroImg = document.getElementById('heroImg');
       heroImg.src = photo.url;
-      heroImg.alt = photo.alt;
-      document.getElementById('heroCaption').textContent = photo.alt;
+      heroImg.alt = caption;
+      document.getElementById('heroCaption').textContent = caption;
       document.getElementById('heroCounter').textContent = `${posInView} / ${indices.length}`;
 
       document.getElementById('heroOverlayTop').innerHTML = `
-        <span class="hero-cat-pill">${CAT_SHORT[photo.cat] || '공식 사진'}</span>
+        <span class="hero-cat-pill">${CAT_SHORT[photo.cat] || '시설 사진'}</span>
         ${photo.isRep ? '<span class="hero-rep-pill">★ 대표 썸네일</span>' : ''}
       `;
 
@@ -2430,10 +2437,11 @@
       const indices = getFilteredGalleryIndices();
       const photo = state.galleryPhotos[state.activePhotoIdx];
       const pos = indices.indexOf(state.activePhotoIdx) + 1;
+      const caption = cleanCaption(photo.alt);
       document.getElementById('lbImg').src = photo.url;
-      document.getElementById('lbImg').alt = photo.alt;
-      document.getElementById('lbCatInfo').textContent = `${CAT_LABELS[photo.cat] || '공식 사진'} ${photo.isRep ? '· ★ 대표 썸네일' : ''}`;
-      document.getElementById('lbCaptionText').textContent = photo.alt;
+      document.getElementById('lbImg').alt = caption;
+      document.getElementById('lbCatInfo').textContent = `${CAT_LABELS[photo.cat] || '시설 사진'} ${photo.isRep ? '· ★ 대표 썸네일' : ''}`;
+      document.getElementById('lbCaptionText').textContent = caption;
       document.getElementById('lbCounter').textContent = `${pos} / ${indices.length}`;
     }
 
